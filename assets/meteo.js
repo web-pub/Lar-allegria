@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-059
+// Projet : Larallegria — Version V01-060
 // ==========================================================================
 // Météo — Grâce-Hollogne (4460), via Open-Meteo (gratuit, sans clé)
 // ==========================================================================

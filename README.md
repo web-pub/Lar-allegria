@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-059)
+# Lar'Allegria by Lara Rossoux — site du club (V01-060)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -266,3 +266,17 @@ membres, nettoyage des box, tarifs, boutique, stages/spectacles). Des
 notifications par e-mail (nécessiterait des Cloud Functions, donc le plan
 Firebase payant à l'usage "Blaze"), ou une page publique listant les
 prochains stages/spectacles ouverts au public.
+
+## V01-060 — Blog et menu
+
+- **Blog** : présenté comme celui des Cabots. Les articles s'affichent l'un sous l'autre, du plus récent au plus ancien : date, titre, résumé, puis « Lire l'article » qui déplie le texte sur place.
+- **Articles programmés** : un article daté dans le futur reste caché jusqu'à sa date (heure belge). L'admin affiche le badge « Programmé ».
+- **Nouveau champ Firestore** `articles_blog.resume` (facultatif, 220 caractères). Sans résumé, le début du texte est repris.
+- Une ligne vide dans le contenu crée un nouveau paragraphe. La photo doit être en `https://` ou dans `assets/`.
+- Lien direct vers un article : `blog.html#article-<id>` l'ouvre directement.
+- **Menu** : « Nos chevaux » est rangé sous « Le Club », et « Inscription » sous « Nous contacter » (menu déroulant sur ordinateur, sous-liens sur smartphone). Des onglets en haut de ces quatre pages permettent de passer de l'une à l'autre.
+
+## V01-059 — Mots de passe et fermetures
+
+- Mots de passe dans `mots_de_passe/{uid}`, lisibles par le super-admin seul. Migration automatique à la connexion du super-admin.
+- Fermeture ou horaire spécial : annule les cours concernés (jamais ceux déjà passés), avec un motif repris dans le message aux membres.

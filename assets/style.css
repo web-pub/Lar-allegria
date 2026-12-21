@@ -1,4 +1,4 @@
-/* Projet : Larallegria — Version V01-059 */
+/* Projet : Larallegria — Version V01-060 */
 /* ==========================================================================
    Lar'Allegria by Lara Rossoux — Charte graphique
    Ambiance espagnole & flamenco, version plus chaleureuse et joyeuse :
@@ -975,3 +975,95 @@ body:not(.app-body) textarea {
 /* Chevaux décédés : mention "In memoriam" */
 .in-memoriam { display:inline-block; margin:2px 0 6px; padding:2px 10px; border:1px solid #CDBFA0; border-radius:999px; font-size:0.8rem; letter-spacing:0.04em; color:var(--terre); background:var(--paper-warm); }
 .in-memoriam-card .cheval-vignette img { filter:grayscale(0.85); }
+
+/* V01-060 : blog en liste verticale, comme celui des Cabots. Chaque
+   article est un cadre dépliable : date, titre, résumé, texte au clic. */
+.blog-liste { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.blog-item {
+  background: var(--white);
+  border: 1px solid #EADFCB;
+  border-left: 4px solid var(--rouge);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: box-shadow .15s ease;
+}
+.blog-item:hover, .blog-item.ouvert { box-shadow: var(--shadow-card); }
+.blog-item-tete {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 22px 24px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.blog-item-tete:focus-visible { outline: 3px solid var(--or-light); outline-offset: -3px; }
+.blog-item-date { color: var(--orange); font-size: 0.82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.blog-item-titre { font-family: var(--font-display); font-size: 1.25rem; color: var(--noir); line-height: 1.3; overflow-wrap: anywhere; }
+.blog-item-resume { color: var(--terre); overflow-wrap: anywhere; }
+.blog-item-action { color: var(--rouge-dark); font-weight: 700; margin-top: 4px; }
+.blog-item-fleche { display: inline-block; transition: transform .2s ease; }
+.blog-item.ouvert .blog-item-fleche { transform: rotate(180deg); }
+.blog-item-corps { padding: 4px 24px 24px; border-top: 1px solid #F1E8D8; color: var(--noir); overflow-wrap: anywhere; }
+.blog-item-corps p { margin: 16px 0 0; line-height: 1.7; }
+.blog-item-photo { display: block; width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; margin-top: 18px; }
+@media (max-width: 600px) {
+  .blog-item-tete { padding: 18px 16px; }
+  .blog-item-corps { padding: 4px 16px 18px; }
+  .blog-item-titre { font-size: 1.1rem; }
+}
+
+/* V01-060 : sous-menus. "Nos chevaux" est rangé sous "Le Club",
+   "Inscription" sous "Nous contacter". Sur ordinateur : menu déroulant au
+   survol ou au clavier. Sur smartphone : sous-liens affichés en retrait. */
+nav.main-nav li.has-sub { position: relative; }
+nav.main-nav li.has-sub.active-parent > a { background: var(--or); color: var(--noir-dark); font-weight: 600; }
+nav.main-nav li.has-sub > a::after { content: " ▾"; font-size: 0.75em; }
+nav.main-nav ul.sous-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  min-width: 170px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  margin-top: 4px;
+  background: var(--noir-dark);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+}
+nav.main-nav ul.sous-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+nav.main-nav li.has-sub:hover > ul.sous-menu,
+nav.main-nav li.has-sub:focus-within > ul.sous-menu { display: flex; }
+nav.main-nav ul.sous-menu a { display: block; }
+
+/* Onglets en haut des pages groupées (Le Club / Nos chevaux,
+   Nous contacter / Inscription). */
+.onglets-zone { padding-top: 22px; }
+.onglets-page { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.onglets-page a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px;
+  border: 2px solid var(--rouge); border-radius: 999px; color: var(--rouge-dark);
+  font-weight: 700; text-decoration: none; background: var(--white);
+}
+.onglets-page a:hover { background: var(--paper-warm); }
+.onglets-page a.active { background: var(--rouge); color: var(--white); }
+
+@media (max-width: 1300px) and (min-width: 861px) {
+  nav.main-nav ul:not(.sous-menu) { grid-template-columns: repeat(5, auto); }
+}
+@media (max-width: 860px) {
+  nav.main-nav ul.sous-menu {
+    display: flex; position: static; box-shadow: none; background: none;
+    margin: 0 0 4px 18px; padding: 0; min-width: 0;
+  }
+  nav.main-nav ul.sous-menu::before { display: none; }
+  nav.main-nav li.has-sub > a::after { content: ""; }
+}

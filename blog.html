@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-059 -->
+<!-- Projet : Larallegria — Version V01-060 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -30,16 +30,14 @@
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="club.html">Le Club</a></li>
+        <li class="has-sub"><a href="club.html">Le Club</a><ul class="sous-menu"><li><a href="chevaux.html">Nos chevaux</a></li></ul></li>
         <li><a href="activites.html">Activités</a></li>
-        <li><a href="chevaux.html">Nos chevaux</a></li>
         <li><a href="lara.html">Lara</a></li>
         <li><a href="evenements.html">Événements</a></li>
         <li><a href="blog.html" class="active">Blog</a></li>
         <li><a href="livre-or.html">Livre d'or</a></li>
         <li><a href="partenaires.html">Partenaires</a></li>
-        <li><a href="inscription.html">Inscription</a></li>
-        <li><a href="contact.html">Nous contacter</a></li>
+        <li class="has-sub"><a href="contact.html">Nous contacter</a><ul class="sous-menu"><li><a href="inscription.html">Inscription</a></li></ul></li>
         <li><a href="connexion.html">Connexion</a></li>
       </ul>
     </nav>
@@ -57,7 +55,7 @@
 
 <section>
   <div class="container">
-    <div class="media-feed" id="zoneBlogPublic">
+    <div class="blog-liste" id="zoneBlogPublic">
       <div class="empty-state">Chargement des articles...</div>
     </div>
   </div>
@@ -112,7 +110,7 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-059</span>
+      <span>Site V01-060</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
@@ -122,25 +120,69 @@
 <script type="module">
   import { db, collection, getDocs, linkify } from "./assets/firebase-config.js";
 
+  // V01-060 : blog présenté comme celui des Cabots. Articles l'un sous
+  // l'autre, du plus récent au plus ancien : date, titre, résumé, puis
+  // "Lire l'article" qui déplie le texte complet sur place (second clic :
+  // replie). Un article daté dans le futur reste caché jusqu'à sa date
+  // (heure de Belgique) : Lara peut programmer ses articles.
   function escapeHtml(str) {
     if (!str) return '';
     return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
-
+  const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   function formatDateFr(iso) {
-    if (!iso) return '';
-    const [y, m, d] = iso.split('-');
-    if (!y || !m || !d) return iso;
-    const mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-    return `${parseInt(d,10)} ${mois[parseInt(m,10)-1]} ${y}`;
+    const [y, m, d] = String(iso || '').split('-');
+    if (!y || !m || !d) return '';
+    return `${parseInt(d,10)} ${MOIS[parseInt(m,10)-1]} ${y}`;
+  }
+  function aujourdhuiBelgique() {
+    try {
+      return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+  }
+  // Seules les images du site (assets/...) ou en https sont affichées.
+  function photoSure(url) {
+    const u = String(url || '').trim();
+    return /^(assets\/[\w\-./]+|https:\/\/[^\s"'<>]+)$/i.test(u) && !u.includes('..') ? u : '';
+  }
+  // Résumé : celui saisi par Lara, sinon le début du texte.
+  function resumeDe(a) {
+    if (a.resume) return a.resume;
+    const t = String(a.contenu || '').replace(/\s+/g, ' ').trim();
+    return t.length > 170 ? t.slice(0, 170).replace(/\s+\S*$/, '') + '…' : t;
+  }
+  // Texte complet : un paragraphe par bloc séparé d'une ligne vide.
+  function corpsDe(a) {
+    const photo = photoSure(a.photoUrl);
+    const paras = String(a.contenu || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+      .map(p => `<p>${linkify(p).replace(/\n/g, '<br>')}</p>`).join('');
+    return (photo ? `<img class="blog-item-photo" src="${escapeHtml(photo)}" alt="${escapeHtml(a.titre)}" loading="lazy">` : '') + paras;
+  }
+
+  function ouvrirFermer(article, ouvrir) {
+    const bouton = article.querySelector('.blog-item-tete');
+    const corps = article.querySelector('.blog-item-corps');
+    corps.hidden = !ouvrir;
+    bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    article.classList.toggle('ouvert', ouvrir);
+    bouton.querySelector('.blog-item-libelle').textContent = ouvrir ? 'Replier' : "Lire l'article";
   }
 
   (async () => {
     const zone = document.getElementById('zoneBlogPublic');
     try {
       const snap = await getDocs(collection(db, 'articles_blog'));
+      const jour = aujourdhuiBelgique();
       const articles = [];
-      snap.forEach(d => { const a = d.data(); if (a.publie !== false) articles.push(a); });
+      snap.forEach(d => {
+        const a = d.data();
+        if (a.publie === false) return;
+        if (a.date && a.date > jour) return; // programmé : pas encore visible
+        articles.push({ ...a, id: d.id });
+      });
       articles.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       if (articles.length === 0) {
@@ -148,40 +190,36 @@
         return;
       }
 
-      window._articlesBlog = articles;
-      zone.innerHTML = articles.map((a, i) => `
-        <div class="media-card">
-          ${a.photoUrl ? `<div class="evenement-vignette clickable" onclick="window.agrandirPhotoBlog(${i})"><img src="${escapeHtml(a.photoUrl)}" alt="${escapeHtml(a.titre)}" loading="lazy"></div>` : ''}
-          <div class="mc-body">
-            <h3>${escapeHtml(a.titre)}</h3>
-            <div class="mc-meta">${formatDateFr(a.date)}</div>
-            <p>${linkify(a.contenu || '')}</p>
-          </div>
-        </div>`).join('');
+      zone.innerHTML = articles.map(a => {
+        const id = String(a.id).replace(/[^\w-]/g, '');
+        return `
+        <article class="blog-item" id="article-${id}">
+          <button type="button" class="blog-item-tete" aria-expanded="false" aria-controls="article-corps-${id}">
+            ${a.date ? `<span class="blog-item-date">${formatDateFr(a.date)}</span>` : ''}
+            <span class="blog-item-titre">${escapeHtml(a.titre)}</span>
+            <span class="blog-item-resume">${escapeHtml(resumeDe(a))}</span>
+            <span class="blog-item-action"><span class="blog-item-libelle">Lire l'article</span> <span class="blog-item-fleche" aria-hidden="true">▾</span></span>
+          </button>
+          <div class="blog-item-corps" id="article-corps-${id}" hidden>${corpsDe(a)}</div>
+        </article>`;
+      }).join('');
+
+      zone.querySelectorAll('.blog-item').forEach(article => {
+        article.querySelector('.blog-item-tete').addEventListener('click', () => {
+          ouvrirFermer(article, !article.classList.contains('ouvert'));
+        });
+      });
+
+      // Lien direct vers un article (blog.html#article-xxx) : il s'ouvre.
+      const cible = location.hash && document.getElementById(location.hash.slice(1));
+      if (cible && cible.classList.contains('blog-item')) {
+        ouvrirFermer(cible, true);
+        cible.scrollIntoView({ block: 'start' });
+      }
     } catch (err) {
       zone.innerHTML = '<div class="empty-state">Le blog n\'est pas disponible pour le moment.</div>';
     }
   })();
-
-  window.agrandirPhotoBlog = (i) => {
-    const a = window._articlesBlog[i];
-    if (!a || !a.photoUrl) return;
-    const html = `
-      <div class="lightbox-overlay" id="lightboxBlog" onclick="if(event.target===this) window.fermerPhotoBlog()">
-        <div class="lightbox-box" style="max-width:800px;">
-          <button class="lightbox-close" onclick="window.fermerPhotoBlog()" aria-label="Fermer">✕</button>
-          <div class="lb-photo" style="height:auto; max-height:80vh;"><img src="${escapeHtml(a.photoUrl)}" alt="${escapeHtml(a.titre)}" style="height:auto; max-height:80vh; width:auto; max-width:100%; margin:0 auto; display:block;"></div>
-          <div class="lb-body"><h3>${escapeHtml(a.titre)}</h3></div>
-        </div>
-      </div>`;
-    document.body.insertAdjacentHTML('beforeend', html);
-    document.addEventListener('keydown', window._fermerPhotoBlogEsc);
-  };
-  window._fermerPhotoBlogEsc = (e) => { if (e.key === 'Escape') window.fermerPhotoBlog(); };
-  window.fermerPhotoBlog = () => {
-    document.getElementById('lightboxBlog')?.remove();
-    document.removeEventListener('keydown', window._fermerPhotoBlogEsc);
-  };
 </script>
 <script>
   // Filet de sécurité : si une zone chargée depuis Firebase reste bloquée

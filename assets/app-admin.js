@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-059
+// Projet : Larallegria — Version V01-060
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
@@ -8,7 +8,7 @@ import {
 } from "./firebase-config.js";
 import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 
-const VERSION_SITE = 'V01-059';
+const VERSION_SITE = 'V01-060';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -2748,7 +2748,7 @@ async function chargerBlogAdmin() {
       ${a.photoUrl ? `<img src="${escapeHtml(a.photoUrl)}" style="width:52px; height:52px; border-radius:6px; object-fit:cover; flex:none;">` : ''}
       <div class="data-main">
         <div class="data-title">${escapeHtml(a.titre)}</div>
-        <div class="data-sub">${a.date || ''} ${a.publie === false ? '<span class="badge badge-neutral">Brouillon</span>' : ''}</div>
+        <div class="data-sub">${escapeHtml(a.date || '')} ${a.publie === false ? '<span class="badge badge-neutral">Brouillon</span>' : (a.date && a.date > dateISOLocale(new Date()) ? '<span class="badge badge-warn">Programmé</span>' : '')}</div>
       </div>
       <div class="data-actions">
         <button class="btn-sm" onclick="window.editerArticleBlog('${a.id}')">Modifier</button>
@@ -2767,10 +2767,11 @@ window.ouvrirModalArticleBlog = (a) => {
         <h3>${a ? "Modifier l'article" : 'Écrire un article'}</h3>
         <div class="form-grid">
           <div class="field"><label>Titre</label><input id="bl-titre" value="${escapeHtml(a?.titre||'')}"></div>
-          <div class="field"><label>Date</label><input type="date" id="bl-date" value="${a?.date || dateISOLocale(new Date())}"></div>
+          <div class="field"><label>Date <span class="hint">— une date future programme l'article</span></label><input type="date" id="bl-date" value="${escapeHtml(a?.date || dateISOLocale(new Date()))}"></div>
         </div>
+        <div class="field"><label>Résumé <span class="hint">— 1 ou 2 phrases, affichées dans la liste (facultatif)</span></label><input id="bl-resume" maxlength="220" value="${escapeHtml(a?.resume||'')}"></div>
         <div class="field"><label>Photo (URL, facultatif)</label><input id="bl-photo" value="${escapeHtml(a?.photoUrl||'')}"></div>
-        <div class="field"><label>Contenu</label><textarea id="bl-contenu" rows="6" spellcheck="true" lang="fr">${escapeHtml(a?.contenu||'')}</textarea></div>
+        <div class="field"><label>Contenu <span class="hint">— laisser une ligne vide entre deux paragraphes</span></label><textarea id="bl-contenu" rows="10" spellcheck="true" lang="fr">${escapeHtml(a?.contenu||'')}</textarea></div>
         <div class="field"><label>Statut</label>
           <select id="bl-publie"><option value="oui" ${a?.publie!==false?'selected':''}>Publié</option><option value="non" ${a?.publie===false?'selected':''}>Brouillon (pas visible du public)</option></select>
         </div>
@@ -2786,10 +2787,14 @@ window.ouvrirModalArticleBlog = (a) => {
       titre: document.getElementById('bl-titre').value.trim(),
       date: document.getElementById('bl-date').value,
       photoUrl: document.getElementById('bl-photo').value.trim(),
+      resume: document.getElementById('bl-resume').value.trim().slice(0, 220),
       contenu: document.getElementById('bl-contenu').value.trim(),
       publie: document.getElementById('bl-publie').value === 'oui'
     };
     if (!data.titre) { alert('Merci d\'indiquer un titre.'); return; }
+    if (data.photoUrl && (!/^(assets\/[\w\-./]+|https:\/\/[^\s"'<>]+)$/i.test(data.photoUrl) || data.photoUrl.includes('..'))) {
+      alert('La photo doit être une adresse qui commence par https:// (ou un fichier du site dans assets/).'); return;
+    }
     try {
       if (a) await updateDoc(doc(db, 'articles_blog', a.id), data);
       else await addDoc(collection(db, 'articles_blog'), data);
@@ -3198,7 +3203,7 @@ window.supprimerException = async (dateDebut, dateFin) => {
   chargerExceptionsAdmin();
 };
 
-// Migration (V01-059) : déplace les anciens mots de passe des fiches
+// Migration (V01-060) : déplace les anciens mots de passe des fiches
 // "membres" (lisibles par l'admin) vers "mots_de_passe" (super-admin seul),
 // puis efface le champ de la fiche. Sans effet une fois la migration faite.
 async function migrerMotsDePasse() {
