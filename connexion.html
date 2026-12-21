@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-058 -->
+<!-- Projet : Larallegria — Version V01-059 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -56,7 +56,7 @@
 
 <script type="module">
   import { auth, signInWithEmailAndPassword, identifiantVersEmail, db, doc, getDocFromServer,
-    collection, getDocs, addDoc, setDoc, serverTimestamp }
+    collection, getDocs, addDoc, setDoc, serverTimestamp, enregistrerMotDePasse }
     from "./assets/firebase-config.js";
 
   const form = document.getElementById('loginForm');
@@ -126,11 +126,16 @@
       // C'est ce qui alimente l'onglet "🔑 Mots de passe" du super-admin.
       try {
         await setDoc(doc(db, 'membres', cred.user.uid), {
-          motDePasseActuel: motdepasse,
           derniereConnexion: serverTimestamp()
         }, { merge: true });
       } catch (e) {
-        console.warn('Mise à jour du mot de passe/dernière connexion impossible :', e);
+        console.warn('Mise à jour de la dernière connexion impossible :', e);
+      }
+      // Le mot de passe va dans "mots_de_passe" (lisible par le super-admin seul).
+      try {
+        await enregistrerMotDePasse(cred.user.uid, motdepasse);
+      } catch (e) {
+        console.warn('Enregistrement du mot de passe impossible :', e);
       }
 
       if (role === 'superadmin') {
@@ -144,11 +149,16 @@
         try { dejaFaiteAujourdhui = localStorage.getItem(cleSauv) === '1'; } catch (e) {}
         try {
           if (dejaFaiteAujourdhui) throw new Error('sauvegarde déjà faite aujourd\'hui');
-          const snap = await getDocs(collection(db, 'membres'));
+          const [snap, snapMdp] = await Promise.all([
+            getDocs(collection(db, 'membres')),
+            getDocs(collection(db, 'mots_de_passe'))
+          ]);
+          const mdpParUid = {};
+          snapMdp.forEach(d => { mdpParUid[d.id] = d.data().motDePasseActuel || null; });
           const comptes = [];
           snap.forEach(d => {
             const m = d.data();
-            comptes.push({ identifiant: m.identifiant || '', role: m.role || 'membre', motDePasseActuel: m.motDePasseActuel || null });
+            comptes.push({ identifiant: m.identifiant || '', role: m.role || 'membre', motDePasseActuel: mdpParUid[d.id] || null });
           });
           await addDoc(collection(db, 'sauvegardes_mdp'), { date: serverTimestamp(), comptes });
           try { localStorage.setItem(cleSauv, '1'); } catch (e) {}

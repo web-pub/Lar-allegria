@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-058
+// Projet : Larallegria — Version V01-059
 // ==========================================================================
 // Configuration Firebase — Lar'Allegria by Lara Rossoux
 // ==========================================================================
@@ -21,7 +21,7 @@ import {
   getFirestore,
   doc, getDoc, getDocFromServer, setDoc, updateDoc, deleteDoc,
   collection, addDoc, getDocs, query, where, orderBy,
-  serverTimestamp
+  serverTimestamp, deleteField
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -43,8 +43,19 @@ export {
   createUserWithEmailAndPassword, initializeApp, deleteApp, getAuth,
   doc, getDoc, getDocFromServer, setDoc, updateDoc, deleteDoc,
   collection, addDoc, getDocs, query, where, orderBy,
-  serverTimestamp
+  serverTimestamp, deleteField
 };
+
+// Mots de passe : rangés à part, dans la collection "mots_de_passe"
+// (un document par compte, même id que la fiche "membres").
+// Les règles Firestore n'en autorisent la LECTURE qu'au super-admin.
+// L'admin (Lara) et le membre lui-même peuvent seulement les écrire.
+export async function enregistrerMotDePasse(uid, motDePasse) {
+  await setDoc(doc(db, 'mots_de_passe', uid), {
+    motDePasseActuel: motDePasse,
+    maj: serverTimestamp()
+  });
+}
 
 // Crée un compte Firebase Authentication (identifiant + mot de passe) sans
 // déconnecter la personne actuellement connectée (Lara, l'admin). Le SDK

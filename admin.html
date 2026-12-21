@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-058 -->
+<!-- Projet : Larallegria — Version V01-059 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -427,6 +427,10 @@
           <option value="horaire">Horaire spécial</option>
         </select>
       </div>
+      <div class="field"><label>Motif <span class="hint">— optionnel, repris dans le message envoyé aux membres</span></label>
+        <input type="text" id="exc-motif" maxlength="60" list="exc-motifs" placeholder="ex : Vacances">
+        <datalist id="exc-motifs"><option value="Vacances"><option value="Concours"><option value="Météo"><option value="Travaux"><option value="Maladie"></datalist>
+      </div>
       <div class="form-grid" id="exc-horaireZone" style="display:none;">
         <div class="field"><label>Ouverture</label><input type="time" id="exc-heureDebut"></div>
         <div class="field"><label>Fermeture</label><input type="time" id="exc-heureFin"></div>
@@ -488,7 +492,7 @@
               <div class="field"><label>Au</label><input type="date" id="rr-fin"></div>
               <div class="field"><label>Membre</label><select id="rr-membre"><option value="">Tous les membres</option></select></div>
             </div>
-            <label style="font-size:0.85rem;"><input type="checkbox" id="rr-seulementFermeture"> Seulement celles annulées par une fermeture (à cocher pour les annulations faites depuis V01-058)</label>
+            <label style="font-size:0.85rem;"><input type="checkbox" id="rr-seulementFermeture"> Seulement celles annulées par une fermeture (à cocher pour les annulations faites depuis V01-059)</label>
           </div>
           <div class="data-actions"><button class="btn-sm primary" id="btnRestaurerResa">Rechercher et restaurer</button></div>
         </div>

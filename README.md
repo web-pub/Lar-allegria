@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-058)
+# Lar'Allegria by Lara Rossoux — site du club (V01-059)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 

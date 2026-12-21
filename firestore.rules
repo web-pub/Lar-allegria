@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-058
+// Site : Lar'Allegria by Lara Rossoux — V01-059
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -39,7 +39,7 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys()
         .hasOnly(['gsm','email','adressePostale','niveauEquitation','contactUrgence',
                   'assuranceRC','chevaux','cotisationRenouvellement',
-                  'motDePasseActuel','derniereConnexion','abonnementRenouvellementDemande',
+                  'derniereConnexion','abonnementRenouvellementDemande',
                   'suppressionDemandee','suppressionMotif','suppressionDateDemande',
                   'chevalPrefereId','chevalPrefereNom','abonnementRestants']);
     }
@@ -339,6 +339,21 @@ service cloud.firestore {
     // chaque connexion réussie du super-admin. Réservé au super-admin.
     match /sauvegardes_mdp/{id} {
       allow read, create: if estSuperAdmin();
+    }
+
+    // Mots de passe : LECTURE réservée au super-admin (Hélène).
+    // Écriture : le membre pour son propre compte, l'admin pour les comptes
+    // non super-admin (création / suppression d'un membre), le super-admin.
+    function cibleNonSuperAdmin(uid) {
+      return !exists(/databases/$(database)/documents/membres/$(uid)) ||
+        get(/databases/$(database)/documents/membres/$(uid)).data.get('role', 'membre') != 'superadmin';
+    }
+    match /mots_de_passe/{uid} {
+      allow read: if estSuperAdmin();
+      allow create, update: if estConnecte() &&
+        request.resource.data.keys().hasOnly(['motDePasseActuel', 'maj']) &&
+        (request.auth.uid == uid || estSuperAdmin() || (estAdmin() && cibleNonSuperAdmin(uid)));
+      allow delete: if estSuperAdmin() || (estAdmin() && cibleNonSuperAdmin(uid));
     }
 
     // Comptabilité (livre de caisse + plan comptable) — données financières

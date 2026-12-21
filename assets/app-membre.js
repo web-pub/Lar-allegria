@@ -1,12 +1,12 @@
-// Projet : Larallegria — Version V01-058
+// Projet : Larallegria — Version V01-059
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
-  doc, getDoc, getDocAvecReessai, setDoc, getDocs, collection, addDoc, updateDoc, query, where, serverTimestamp, motDePasseValide
+  doc, getDoc, getDocAvecReessai, setDoc, getDocs, collection, addDoc, updateDoc, query, where, serverTimestamp, motDePasseValide, enregistrerMotDePasse
 } from "./firebase-config.js";
 import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 
-const VERSION_SITE = 'V01-058';
+const VERSION_SITE = 'V01-059';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Date lisible : « Dimanche 27/09/2026 »
@@ -313,7 +313,7 @@ document.getElementById('btnChangerMotDePasse').addEventListener('click', async 
     const credential = EmailAuthProvider.credential(user.email, actuel);
     await reauthenticateWithCredential(user, credential);
     await updatePassword(user, nouveau);
-    await updateDoc(doc(db, 'membres', user.uid), { motDePasseActuel: nouveau });
+    await enregistrerMotDePasse(user.uid, nouveau);
     successBox.classList.add('show');
     document.getElementById('pw-actuel').value = '';
     document.getElementById('pw-nouveau').value = '';
@@ -582,7 +582,7 @@ async function renderGrilleReservations() {
       return `
       <div class="resa-jour">
         <div class="resa-jour-titre">${capitalize(d.toLocaleDateString('fr-BE', {weekday:'short', day:'numeric', month:'short'}))}</div>
-        <div class="empty-state" style="margin:0;">Fermé ce jour-là</div>
+        <div class="empty-state" style="margin:0;">Fermé ce jour-là${exception.motif ? ' (' + escapeHtml(exception.motif) + ')' : ''}</div>
       </div>`;
     }
     const horaireJour = horaireDuJour(jourISO);

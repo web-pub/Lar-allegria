@@ -1,13 +1,14 @@
-// Projet : Larallegria — Version V01-058
+// Projet : Larallegria — Version V01-059
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
   creerCompteMembre, reinitialiserMotDePasseCompte, supprimerCompteAuthMembre, identifiantValide, motDePasseValide,
-  doc, getDoc, setDoc, updateDoc, deleteDoc, getDocs, collection, addDoc, query, where, orderBy, serverTimestamp
+  doc, getDoc, setDoc, updateDoc, deleteDoc, getDocs, collection, addDoc, query, where, orderBy, serverTimestamp,
+  deleteField, enregistrerMotDePasse
 } from "./firebase-config.js";
 import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 
-const VERSION_SITE = 'V01-058';
+const VERSION_SITE = 'V01-059';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -289,6 +290,7 @@ onAuthStateChanged(auth, async (user) => {
   if (compteActuel.role === 'superadmin') {
     document.getElementById('tabMotsDePasseBtn').classList.remove('hidden');
     document.getElementById('tabMaintenanceBtn').classList.remove('hidden');
+    await migrerMotsDePasse();
   }
   await chargerMembres();
   afficherAccordCollaborationSiBesoin();
@@ -1036,10 +1038,10 @@ document.getElementById('btnCreerCompteDemo').addEventListener('click', async ()
       nom: 'Démo',
       typeMembre: 'cours',
       compteDemo: true,
-      motDePasseActuel: 'hexelya',
       dateInscription: new Date().toISOString(),
       archive: false
     });
+    await enregistrerMotDePasse(uid, 'hexelya');
     await chargerMembres();
     renderMembres();
     alert('Compte démo créé. Retrouve-le dans l\'onglet Membres pour compléter sa fiche comme celle d\'un vrai membre.');
@@ -1068,22 +1070,32 @@ window.supprimerDefinitivementMembre = async (id, identifiant) => {
   }
   if (!confirm(`Supprimer définitivement la fiche de "${identifiant}" ? Cette action est irréversible (fiche + historique de connexion).`)) return;
   let compteAuthSupprime = false;
-  if (m?.motDePasseActuel) {
+  // Seul le super-admin peut lire le mot de passe, donc supprimer aussi le
+  // compte de connexion. Pour l'admin, la fiche est supprimée : le compte de
+  // connexion reste mais ne donne plus accès à rien ("Compte non configuré").
+  if (compteActuel.role === 'superadmin') {
     try {
-      await supprimerCompteAuthMembre(identifiant, m.motDePasseActuel);
-      compteAuthSupprime = true;
+      const mdpDoc = await getDoc(doc(db, 'mots_de_passe', id));
+      const mdp = mdpDoc.exists() ? mdpDoc.data().motDePasseActuel : null;
+      if (mdp) {
+        await supprimerCompteAuthMembre(identifiant, mdp);
+        compteAuthSupprime = true;
+      }
     } catch (err) {
       console.warn('Suppression du compte Firebase Authentication impossible :', err);
     }
   }
   try {
+    try { await deleteDoc(doc(db, 'mots_de_passe', id)); } catch (e) { console.warn('Suppression du mot de passe impossible :', e); }
     await deleteDoc(doc(db, 'membres', id));
     window.fermerModal();
     await chargerMembres(id);
     renderMembres();
     alert(compteAuthSupprime
       ? 'Fiche et compte de connexion supprimés.'
-      : 'Fiche supprimée. Le compte de connexion n\'a pas pu être supprimé automatiquement (mot de passe non à jour) — supprime-le manuellement dans Firebase Console → Authentication → Users.');
+      : (compteActuel.role === 'superadmin'
+        ? 'Fiche supprimée. Le compte de connexion n\'a pas pu être supprimé automatiquement (mot de passe non à jour) — supprime-le manuellement dans Firebase Console → Authentication → Users.'
+        : 'Fiche supprimée. Ce compte ne peut plus se connecter au site. Hélène finalisera la suppression du compte de connexion.'));
   } catch (err) {
     alert('Erreur lors de la suppression de la fiche : ' + (err.code || err.message));
   }
@@ -1310,7 +1322,6 @@ window.ouvrirModalMembre = (membre, demandeId) => {
       archive: false
     };
     if (estNouveau) {
-      data.motDePasseActuel = motDePasse;
       data.dateInscription = new Date().toISOString();
       if (d) {
         data.niveauEquitation = d.niveauEquitation || 'debutant';
@@ -1330,6 +1341,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
     }
     try {
       await setDoc(doc(db, 'membres', uid), data, { merge: true });
+      if (estNouveau && motDePasse) await enregistrerMotDePasse(uid, motDePasse);
       if (demandeId) await updateDoc(doc(db, 'demandes_inscription', demandeId), { statut: 'traitee' });
       window.fermerModal();
       await chargerMembres(uid);
@@ -1896,7 +1908,7 @@ document.getElementById('btnChangerMotDePasse').addEventListener('click', async 
     const credential = EmailAuthProvider.credential(user.email, actuel);
     await reauthenticateWithCredential(user, credential);
     await updatePassword(user, nouveau);
-    await updateDoc(doc(db, 'membres', user.uid), { motDePasseActuel: nouveau });
+    await enregistrerMotDePasse(user.uid, nouveau);
     successBox.classList.add('show');
     document.getElementById('pw-actuel').value = '';
     document.getElementById('pw-nouveau').value = '';
@@ -3051,6 +3063,12 @@ document.getElementById('btnAjouterException').addEventListener('click', async (
     alert('Merci d\'indiquer une heure d\'ouverture et de fermeture.');
     return;
   }
+  if (statut === 'horaire' && data.heureFin <= data.heureDebut) {
+    alert('L\'heure de fermeture doit être après l\'heure d\'ouverture.');
+    return;
+  }
+  const motif = String(document.getElementById('exc-motif').value || '').replace(/[<>&"'`\\]/g, '').trim().slice(0, 60);
+  if (motif) data.motif = motif;
   // Une exception par jour de la période choisie (même s'il n'y en a qu'un).
   const dates = [];
   let courante = new Date(dateDebut + 'T00:00:00');
@@ -3061,21 +3079,22 @@ document.getElementById('btnAjouterException').addEventListener('click', async (
     if (dates.length >= 366) break; // garde-fou (1 an max)
   }
   try {
-    if (statut === 'ferme') {
+    {
       // Aperçu AVANT d'enregistrer : combien de réservations seront annulées, et pour qui.
-      const aAnnuler = await reservationsImpactees(dateDebut, dateFin);
+      const aAnnuler = await reservationsImpactees(dateDebut, dateFin, data);
       if (aAnnuler.length > 0) {
-        const noms = [...new Set(aAnnuler.map(r => nomMembre(r.membreId)))].slice(0, 12).join(', ');
-        if (!confirm(`⚠️ Fermer du ${dateDebut} au ${dateFin} va ANNULER ${aAnnuler.length} réservation(s) (${aAnnuler.filter(r => r.statut === 'validee').length} validée(s)) et envoyer un message d'annulation aux membres concernés : ${noms}${aAnnuler.length > 12 ? '…' : ''}.\n\nContinuer ?`)) return;
+        const noms = [...new Set(aAnnuler.map(r => r.membreId ? nomMembre(r.membreId) : (r.nomClientEssai || 'essai')))].slice(0, 12).join(', ');
+        if (!confirm(`⚠️ ${statut === 'ferme' ? 'Fermer' : 'Réduire l\'horaire'} du ${dateDebut} au ${dateFin} va ANNULER ${aAnnuler.length} réservation(s) (${aAnnuler.filter(r => r.statut === 'validee').length} validée(s)) et envoyer un message d'annulation aux membres concernés : ${noms}${aAnnuler.length > 12 ? '…' : ''}.\n\nContinuer ?`)) return;
       }
     }
     await Promise.all(dates.map(d => setDoc(doc(db, 'disponibilites_exceptions', d), data)));
     document.getElementById('exc-date').value = '';
     document.getElementById('exc-dateFin').value = '';
+    document.getElementById('exc-motif').value = '';
     chargerExceptionsAdmin();
     let messageFinal = `${dates.length} jour(s) mis à jour (${dateDebut}${dates.length>1 ? ' au ' + dateFin : ''}).`;
-    if (statut === 'ferme') {
-      const nbAnnulees = await annulerReservationsPourFermeture(dateDebut, dateFin);
+    {
+      const nbAnnulees = await annulerReservationsPourFermeture(dateDebut, dateFin, data);
       if (nbAnnulees > 0) messageFinal += `\n${nbAnnulees} réservation(s) déjà prévue(s) sur cette période ont été annulée(s) automatiquement, et les membres concernés ont été prévenus.`;
       renderPlanningSemaine();
       chargerReservationsAttente();
@@ -3091,21 +3110,38 @@ document.getElementById('btnAjouterException').addEventListener('click', async (
 // cette période (quel que soit leur statut en cours) sont annulées
 // automatiquement, le cours est recrédité si besoin, et chaque membre
 // concerné reçoit un message (point rouge) l'informant de l'annulation.
-async function reservationsImpactees(dateDebut, dateFin) {
+// Une réservation dure 1 h. Avec un "horaire spécial", seules celles qui
+// sortent de la plage ouverte sont annulées. Les créneaux déjà passés ne
+// sont jamais touchés (ils ont pu être prestés et décomptés).
+function reservationHorsException(r, exc) {
+  if (exc.ferme) return true;
+  const debut = heureEnMinutes(r.heureDebut);
+  return debut < heureEnMinutes(exc.heureDebut) || debut + 60 > heureEnMinutes(exc.heureFin);
+}
+async function reservationsImpactees(dateDebut, dateFin, exc = { ferme: true }) {
+  const aujourdhui = dateISOLocale(new Date());
   const snap = await getDocs(query(collection(db, 'reservations'), where('date', '>=', dateDebut), where('date', '<=', dateFin)));
   const liste = [];
-  snap.forEach(d => { const r = d.data(); if (r.statut !== 'annulee' && r.statut !== 'refusee') liste.push({ ...r, id: d.id }); });
+  snap.forEach(d => {
+    const r = d.data();
+    if (r.statut === 'annulee' || r.statut === 'refusee') return;
+    if (r.date < aujourdhui) return;
+    if (!reservationHorsException(r, exc)) return;
+    liste.push({ ...r, id: d.id });
+  });
   return liste;
 }
-async function annulerReservationsPourFermeture(dateDebut, dateFin) {
-  const snap = await getDocs(query(collection(db, 'reservations'), where('date', '>=', dateDebut), where('date', '<=', dateFin)));
+async function annulerReservationsPourFermeture(dateDebut, dateFin, exc = { ferme: true }) {
+  const liste = await reservationsImpactees(dateDebut, dateFin, exc);
+  const raison = exc.motif
+    ? exc.motif.toLowerCase()
+    : (exc.ferme ? 'piste fermée sur cette période' : `horaire réduit ce jour-là : ${exc.heureDebut} – ${exc.heureFin}`);
   let compteur = 0;
-  for (const d of snap.docs) {
-    const r = d.data();
-    if (r.statut === 'annulee' || r.statut === 'refusee') continue;
-    await updateDoc(doc(db, 'reservations', d.id), { statut: 'annulee', annulePar: 'admin', annuleParFermeture: true });
+  for (const r of liste) {
+    await updateDoc(doc(db, 'reservations', r.id), { statut: 'annulee', annulePar: 'admin', annuleParFermeture: true, motifAnnulation: 'fermeture', motifAnnulationDetail: exc.motif || '' });
     if (r.type === 'cours' && r.statut === 'validee') await rendreCoursAbonnement(r.membreId, r.date);
-    notifierMembreReservation(r.membreId, `⚠️ Votre réservation du ${libelleDateHeure(r.date, r.heureDebut)} a été annulée par Lara (piste fermée sur cette période).`);
+    const quoi = r.type === 'cours' ? 'Votre cours' : 'Votre réservation';
+    notifierMembreReservation(r.membreId, `⚠️ ${quoi} du ${libelleDateHeure(r.date, r.heureDebut)} est annulé(e) par Lara (${raison}). Il n'est pas décompté de votre abonnement. Contactez Lara pour le reprogrammer.`);
     compteur++;
   }
   return compteur;
@@ -3122,12 +3158,12 @@ async function chargerExceptionsAdmin() {
   const groupes = [];
   for (const e of exceptions) {
     const dernier = groupes[groupes.length - 1];
-    const memeStatut = dernier && dernier.ferme === e.ferme && dernier.heureDebut === e.heureDebut && dernier.heureFin === e.heureFin;
+    const memeStatut = dernier && dernier.ferme === e.ferme && dernier.heureDebut === e.heureDebut && dernier.heureFin === e.heureFin && (dernier.motif || '') === (e.motif || '');
     const veille = dernier ? dateISOLocale(new Date(new Date(dernier.dateFin + 'T00:00:00').setDate(new Date(dernier.dateFin + 'T00:00:00').getDate() + 1))) : null;
     if (dernier && memeStatut && veille === e.date) {
       dernier.dateFin = e.date;
     } else {
-      groupes.push({ dateDebut: e.date, dateFin: e.date, ferme: e.ferme, heureDebut: e.heureDebut, heureFin: e.heureFin });
+      groupes.push({ dateDebut: e.date, dateFin: e.date, ferme: e.ferme, heureDebut: e.heureDebut, heureFin: e.heureFin, motif: e.motif || '' });
     }
   }
 
@@ -3141,7 +3177,7 @@ async function chargerExceptionsAdmin() {
     <div class="data-row">
       <div class="data-main">
         <div class="data-title">${dateLabel}</div>
-        <div class="data-sub">${g.ferme ? '<span class="badge badge-danger">Fermé</span>' : `<span class="badge badge-neutral">Horaire spécial : ${g.heureDebut} – ${g.heureFin}</span>`}</div>
+        <div class="data-sub">${g.ferme ? '<span class="badge badge-danger">Fermé</span>' : `<span class="badge badge-neutral">Horaire spécial : ${g.heureDebut} – ${g.heureFin}</span>`}${g.motif ? ` <span class="badge badge-neutral">${escapeHtml(g.motif)}</span>` : ''}</div>
       </div>
       <div class="data-actions">
         <button class="btn-sm danger" onclick="window.supprimerException('${idSur(g.dateDebut)}','${idSur(g.dateFin)}')">Supprimer</button>
@@ -3162,13 +3198,37 @@ window.supprimerException = async (dateDebut, dateFin) => {
   chargerExceptionsAdmin();
 };
 
+// Migration (V01-059) : déplace les anciens mots de passe des fiches
+// "membres" (lisibles par l'admin) vers "mots_de_passe" (super-admin seul),
+// puis efface le champ de la fiche. Sans effet une fois la migration faite.
+async function migrerMotsDePasse() {
+  try {
+    const snap = await getDocs(collection(db, 'membres'));
+    for (const d of snap.docs) {
+      const ancien = d.data().motDePasseActuel;
+      if (ancien === undefined) continue;
+      const cible = await getDoc(doc(db, 'mots_de_passe', d.id));
+      if (!cible.exists() && ancien) await enregistrerMotDePasse(d.id, ancien);
+      await updateDoc(doc(db, 'membres', d.id), { motDePasseActuel: deleteField() });
+    }
+  } catch (e) {
+    console.warn('Migration des mots de passe impossible :', e);
+  }
+}
+
 // ==========================================================================
 // MOTS DE PASSE (super-admin uniquement)
 // ==========================================================================
+let mdpParUid = {}; // rempli uniquement pour le super-admin
 async function chargerMotsDePasseAdmin() {
-  const snap = await getDocs(collection(db, 'membres'));
+  const [snap, snapMdp] = await Promise.all([
+    getDocs(collection(db, 'membres')),
+    getDocs(collection(db, 'mots_de_passe'))
+  ]);
+  mdpParUid = {};
+  snapMdp.forEach(d => { mdpParUid[d.id] = d.data().motDePasseActuel || null; });
   let comptes = [];
-  snap.forEach(d => comptes.push({ ...d.data(), id: d.id }));
+  snap.forEach(d => comptes.push({ ...d.data(), id: d.id, motDePasseActuel: mdpParUid[d.id] || null }));
   comptes.sort((a, b) => {
     const ordre = { superadmin: 0, admin: 1 };
     const oa = ordre[a.role] ?? 2, ob = ordre[b.role] ?? 2;
@@ -3209,8 +3269,7 @@ function renderMotsDePasse(comptes) {
   }).join('');
 }
 window.reinitialiserMotDePasse = async (uid, identifiant) => {
-  const compte = membresParUid[uid] || {};
-  const ancienConnu = compte.motDePasseActuel;
+  const ancienConnu = mdpParUid[uid];
   let ancien = ancienConnu;
   if (!ancien) {
     ancien = prompt(`Le mot de passe actuel de "${identifiant}" n'est pas encore enregistré.\nSaisis le mot de passe actuellement en vigueur pour ce compte (nécessaire pour le changer) :`);
@@ -3222,7 +3281,7 @@ window.reinitialiserMotDePasse = async (uid, identifiant) => {
   if (!motDePasseValide(nouveau)) { alert('Le mot de passe ne peut contenir que des lettres et des chiffres (pas d\'espace, pas de caractère spécial).'); return; }
   try {
     await reinitialiserMotDePasseCompte(identifiant, ancien, nouveau);
-    await updateDoc(doc(db, 'membres', uid), { motDePasseActuel: nouveau });
+    await enregistrerMotDePasse(uid, nouveau);
     alert(`Mot de passe de "${identifiant}" réinitialisé.`);
     await chargerMembres(uid);
     chargerMotsDePasseAdmin();
