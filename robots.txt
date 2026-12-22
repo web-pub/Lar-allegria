@@ -1,8 +1,10 @@
-# Projet : Larallegria — Version V01-060
+# Projet : Larallegria — Version V01-061
 User-agent: *
 Allow: /
-Disallow: /espace-membre.html
-Disallow: /admin.html
-Disallow: /connexion.html
+Disallow: /Lar-allegria/espace-membre.html
+Disallow: /Lar-allegria/admin.html
+Disallow: /Lar-allegria/connexion.html
+# Note : sur GitHub Pages (adresse en /Lar-allegria/), Google ne lit pas ce fichier.
+# Les pages privées sont protégées par la balise <meta name="robots" content="noindex">.
 
 Sitemap: https://web-pub.github.io/Lar-allegria/sitemap.xml

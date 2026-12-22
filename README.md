@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-060)
+# Lar'Allegria by Lara Rossoux — site du club (V01-061)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -267,7 +267,7 @@ notifications par e-mail (nécessiterait des Cloud Functions, donc le plan
 Firebase payant à l'usage "Blaze"), ou une page publique listant les
 prochains stages/spectacles ouverts au public.
 
-## V01-060 — Blog et menu
+## V01-061 — Blog et menu
 
 - **Blog** : présenté comme celui des Cabots. Les articles s'affichent l'un sous l'autre, du plus récent au plus ancien : date, titre, résumé, puis « Lire l'article » qui déplie le texte sur place.
 - **Articles programmés** : un article daté dans le futur reste caché jusqu'à sa date (heure belge). L'admin affiche le badge « Programmé ».
@@ -280,3 +280,14 @@ prochains stages/spectacles ouverts au public.
 
 - Mots de passe dans `mots_de_passe/{uid}`, lisibles par le super-admin seul. Migration automatique à la connexion du super-admin.
 - Fermeture ou horaire spécial : annule les cours concernés (jamais ceux déjà passés), avec un motif repris dans le message aux membres.
+
+## V01-061 — Affichage, SEO, icônes, mot de passe trimestriel
+
+- **Plus aucun émoji** : remplacés par des icônes dessinées aux couleurs du site (`assets/icones.js`, généré depuis un jeu unique de dessins). Les messages envoyés aux membres sont en texte simple, sans émoji.
+- **Onglets en tuiles compactes** (admin et espace membre) : 46 px de haut, icône de 18 px à côté du texte, 5 par ligne sur ordinateur, 4 sur tablette, 3 sur téléphone. Les boutons prennent la police du site.
+- **Polices hébergées sur le site** (`assets/fonts/`, licence SIL OFL) : plus aucun appel à Google Fonts (RGPD). La politique de sécurité (CSP) des pages est resserrée en conséquence.
+- **Images en WebP** avec largeur et hauteur (pages plus légères, pas de saut à l'affichage). Image de partage 1200 × 630 : `assets/partage-lar-allegria.jpg`.
+- **SEO** : titres de moins de 60 caractères, aperçus Open Graph / Twitter sur toutes les pages publiques, adresse canonique partout, fil d'Ariane (BreadcrumbList) pour Google, `lastmod` dans le sitemap, page **404** personnalisée.
+- Numéro de version `?v=V01-061` sur les CSS et JS (le navigateur recharge la nouvelle version).
+- **Changement de mot de passe obligatoire chaque trimestre** (1er janvier, 1er avril, 1er juillet, 1er octobre), pour tous les comptes, comme sur le site des Cabots (`assets/mdp-trimestre.js`). Fenêtre bloquante le jour J, avertissement 7 jours avant. Un changement fait pendant ces 7 jours compte pour l'échéance. Point de départ : 22/12/2026, donc premier changement demandé le 1er janvier 2027.
+- Nouveau champ Firestore : `membres.dateDernierChangementMdp` (le membre peut l'écrire sur sa propre fiche).

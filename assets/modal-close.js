@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-060
+// Projet : Larallegria — Version V01-061
 // Fenêtres (fiches, formulaires) : croix de fermeture en haut à droite +
 // avertissement si des modifications n'ont pas été enregistrées.
 // Fonctionne pour toute fenêtre ".modal-overlay" ajoutée à la page.
@@ -22,7 +22,7 @@
     croix.type = 'button';
     croix.className = 'modal-close-x';
     croix.setAttribute('aria-label', 'Fermer');
-    croix.textContent = '✕';
+    croix.innerHTML = '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     croix.addEventListener('click', function () { demanderFermeture(overlay); });
     box.insertBefore(croix, box.firstChild);
     // Suivi des modifications (le formulaire est "sale" dès qu'un champ change).

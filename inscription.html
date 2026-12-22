@@ -1,27 +1,62 @@
-<!-- Projet : Larallegria — Version V01-060 -->
+<!-- Projet : Larallegria — Version V01-061 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inscription — Lar'Allegria by Lara Rossoux</title>
 <meta name="description" content="Demande d'inscription à l'école équestre Lar'Allegria by Lara Rossoux : membre cours ou membre demi-pension.">
 <link rel="canonical" href="https://web-pub.github.io/Lar-allegria/inscription.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lar'Allegria by Lara Rossoux">
+<meta property="og:title" content="Inscription — Lar&#x27;Allegria by Lara Rossoux">
+<meta property="og:description" content="Demande d&#x27;inscription à l&#x27;école équestre Lar&#x27;Allegria by Lara Rossoux : membre cours ou membre demi-pension.">
+<meta property="og:url" content="https://web-pub.github.io/Lar-allegria/inscription.html">
+<meta property="og:image" content="https://web-pub.github.io/Lar-allegria/assets/partage-lar-allegria.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_BE">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Playball&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=V01-061">
+<link rel="stylesheet" href="assets/app.css?v=V01-061">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Accueil",
+   "item": "https://web-pub.github.io/Lar-allegria/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Nous contacter",
+   "item": "https://web-pub.github.io/Lar-allegria/contact.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Inscription",
+   "item": "https://web-pub.github.io/Lar-allegria/inscription.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html">
-      <span class="brand-logo"><img src="assets/logo.png" alt="Logo Lar'Allegria by Lara Rossoux"></span>
+      <span class="brand-logo"><img src="assets/logo.webp" width="200" height="200" alt="Logo Lar'Allegria by Lara Rossoux"></span>
       <span class="brand-text">
         <span class="brand-name">Lar'Allegria</span>
         <span class="brand-tagline">by Lara Rossoux<br>Grâce-Hollogne</span>
@@ -61,7 +96,7 @@
     <div class="app-panel">
 
       <div class="form-success" id="formSuccess">
-        ✅ Votre demande a bien été envoyée à Lara. Elle vous recontactera pour finaliser votre inscription.
+        <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg> Votre demande a bien été envoyée à Lara. Elle vous recontactera pour finaliser votre inscription.
       </div>
       <div class="login-error" id="formError">Une erreur est survenue. Merci de réessayer ou de nous contacter directement.</div>
 
@@ -237,13 +272,13 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-060</span>
+      <span>Site V01-061</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js" defer></script>
+<script src="assets/nav.js?v=V01-061" defer></script>
 <script type="module">
   import { db, collection, addDoc, serverTimestamp, identifiantValide, motDePasseValide } from "./assets/firebase-config.js";
 
@@ -353,7 +388,7 @@
     submitBtn.textContent = 'Envoyer ma demande d\'inscription';
   });
 </script>
-<script src="assets/protection.js" defer></script>
-<a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.png" alt="Site développé par Hélène Laruelle" class="badge-helene"></a>
+<script src="assets/protection.js?v=V01-061" defer></script>
+<a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a>
 </body>
 </html>

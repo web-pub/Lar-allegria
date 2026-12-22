@@ -1,19 +1,18 @@
-<!-- Projet : Larallegria — Version V01-060 -->
+<!-- Projet : Larallegria — Version V01-061 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Administration — Lar'Allegria by Lara Rossoux</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Playball&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=V01-061">
+<link rel="stylesheet" href="assets/app.css?v=V01-061">
 </head>
 <body class="app-body">
 
@@ -21,27 +20,27 @@
   <div class="app-title">Bonjour <span id="adminNom">Lara</span> <small>Espace administrateur · <span id="versionTag" style="opacity:0.6;"></span></small></div>
   <div style="display:flex; align-items:center; gap:8px;">
     <button class="btn-sm" id="logoutBtn" style="background:transparent; border-color:rgba(255,255,255,0.4); color:#fff;">Déconnexion</button>
-    <a class="app-home-link" href="index.html" title="Retour au site" aria-label="Retour au site">⌂</a>
+    <a class="app-home-link" href="index.html" title="Retour au site" aria-label="Retour au site"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
   </div>
 </div>
 
 <main class="app-main">
 
   <div class="tab-bar">
-    <button class="tab-btn active" data-tab="reservations">Réservations</button>
-    <button class="tab-btn" data-tab="membres" id="tabMembresBtn">Membres</button>
-    <button class="tab-btn" data-tab="planningchevaux">🐴 Planning chevaux</button>
-    <button class="tab-btn" data-tab="chevaux">Chevaux</button>
-    <button class="tab-btn" data-tab="nettoyage">Nettoyage box</button>
-    <button class="tab-btn" data-tab="activites">Activités</button>
-    <button class="tab-btn" data-tab="evenements">Événements</button>
-    <button class="tab-btn" data-tab="blog">Blog</button>
-    <button class="tab-btn" data-tab="vitrine">🛍 Boutique &amp; site</button>
-    <button class="tab-btn" data-tab="stock">Stock</button>
-    <button class="tab-btn" data-tab="planning-benevoles">Planning bénévoles</button>
-    <button class="tab-btn" data-tab="messages" id="tabMessagesBtn">Messages</button>
-    <button class="tab-btn" data-tab="compta">💶 Comptabilité</button>
-    <button class="tab-btn" data-tab="reglages">⚙️ Paramètres</button>
+    <button class="tab-btn active" data-tab="reservations"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Réservations</span></button>
+    <button class="tab-btn" data-tab="membres" id="tabMembresBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg><span>Membres</span></button>
+    <button class="tab-btn" data-tab="planningchevaux"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 3l1 2.8c2.4 1 3.8 3.4 3.8 6.4V21h-7.2c0-2.6-1-4-3-4.8l-3.6 1.1c-1.4.4-2.8-.6-2.8-2.1 0-.6.3-1.2.8-1.6L9.4 9c1-2.1 2.9-3.6 5-4.2z"/><path d="M15 5.5c-1.2 2-1.5 4-1 6"/><circle cx="12.3" cy="9.6" r=".7" fill="currentColor"/></svg><span>Planning chevaux</span></button>
+    <button class="tab-btn" data-tab="chevaux"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 3l1 2.8c2.4 1 3.8 3.4 3.8 6.4V21h-7.2c0-2.6-1-4-3-4.8l-3.6 1.1c-1.4.4-2.8-.6-2.8-2.1 0-.6.3-1.2.8-1.6L9.4 9c1-2.1 2.9-3.6 5-4.2z"/><path d="M15 5.5c-1.2 2-1.5 4-1 6"/><circle cx="12.3" cy="9.6" r=".7" fill="currentColor"/></svg><span>Chevaux</span></button>
+    <button class="tab-btn" data-tab="nettoyage"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3l-4 9M7 12h8l2 9H5l2-9zM9.5 16v5M12.5 16v5"/></svg><span>Nettoyage box</span></button>
+    <button class="tab-btn" data-tab="activites"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.8z"/></svg><span>Activités</span></button>
+    <button class="tab-btn" data-tab="evenements"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg><span>Événements</span></button>
+    <button class="tab-btn" data-tab="blog"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><span>Blog</span></button>
+    <button class="tab-btn" data-tab="vitrine"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span>Boutique &amp; site</span></button>
+    <button class="tab-btn" data-tab="stock"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg><span>Stock</span></button>
+    <button class="tab-btn" data-tab="planning-benevoles"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Planning bénévoles</span></button>
+    <button class="tab-btn" data-tab="messages" id="tabMessagesBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span></button>
+    <button class="tab-btn" data-tab="compta"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></svg><span>Comptabilité</span></button>
+    <button class="tab-btn" data-tab="reglages"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Paramètres</span></button>
   </div>
 
   <!-- ==================== RÉSERVATIONS ==================== -->
@@ -95,7 +94,7 @@
       </div>
     </div>
     <div class="app-panel">
-      <div class="section-heading"><h2>🔍 Historique des réservations (contrôle)</h2>
+      <div class="section-heading"><h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg> Historique des réservations (contrôle)</h2>
         <button class="collapse-toggle" data-target="wrapHistoriqueResa" aria-expanded="false">▸</button>
       </div>
       <div id="wrapHistoriqueResa" class="hidden">
@@ -137,7 +136,7 @@
         <button class="btn-sm primary" id="btnAjouterMembre">+ Ajouter un membre</button>
       </div>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Pour créer l'accès d'un membre, crée d'abord son compte dans Firebase Authentication (voir README), puis ajoute sa fiche ici avec l'UID généré.</p>
-      <input type="text" id="rechercheMembre" placeholder="🔍 Rechercher un membre..." style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #DCCBA8; border-radius:6px; margin-bottom:14px; font-size:0.95rem;">
+      <input type="text" id="rechercheMembre" class="champ-recherche" placeholder="Rechercher un membre..." style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #DCCBA8; border-radius:6px; margin-bottom:14px; font-size:0.95rem;">
       <div class="data-list" id="listeMembres"><div class="empty-state">...</div></div>
       <button class="btn-sm" id="btnVoirArchives" style="margin-top:14px;">Voir les membres archivés</button>
       <div class="data-list" id="listeMembresArchives" style="margin-top:10px; display:none;"></div>
@@ -258,8 +257,8 @@
     <div class="app-panel">
       <h2>Messages</h2>
       <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
-        <input type="text" id="rechercheMessage" placeholder="🔍 Rechercher un membre..." style="flex:1; min-width:200px; box-sizing:border-box; padding:10px 12px; border:1px solid #DCCBA8; border-radius:6px; font-size:0.95rem;">
-        <button class="btn-sm primary" id="btnNouveauMessage">✏️ Nouveau message</button>
+        <input type="text" id="rechercheMessage" class="champ-recherche" placeholder="Rechercher un membre..." style="flex:1; min-width:200px; box-sizing:border-box; padding:10px 12px; border:1px solid #DCCBA8; border-radius:6px; font-size:0.95rem;">
+        <button class="btn-sm primary" id="btnNouveauMessage"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg> Nouveau message</button>
       </div>
       <div class="data-list" id="listeConversations"><div class="empty-state">...</div></div>
     </div>
@@ -268,7 +267,7 @@
   <!-- ==================== PLANNING CHEVAUX ==================== -->
   <div id="panel-planningchevaux" class="tab-panel hidden">
     <div class="app-panel">
-      <div class="section-heading"><h2>🐴 Planning des chevaux</h2></div>
+      <div class="section-heading"><h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 3l1 2.8c2.4 1 3.8 3.4 3.8 6.4V21h-7.2c0-2.6-1-4-3-4.8l-3.6 1.1c-1.4.4-2.8-.6-2.8-2.1 0-.6.3-1.2.8-1.6L9.4 9c1-2.1 2.9-3.6 5-4.2z"/><path d="M15 5.5c-1.2 2-1.5 4-1 6"/><circle cx="12.3" cy="9.6" r=".7" fill="currentColor"/></svg> Planning des chevaux</h2></div>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:12px;">Valide le cheval de chaque cours. Règle : un cheval fait 1 cours d'une heure puis se repose 1 heure (pas deux cours à la suite). Les chevaux décédés ou archivés ne sont jamais proposés. Le membre est prévenu par message si son cheval souhaité n'est pas disponible.</p>
       <div class="week-nav" style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
         <button class="btn-sm" id="pcSemainePrec">←</button>
@@ -282,14 +281,14 @@
 
   <!-- ==================== COMPTABILITÉ ==================== -->
   <div id="panel-compta" class="tab-panel hidden">
-    <div class="subtab-bar" data-parent="compta"><button class="subtab-btn active" data-sub="livrecaisse" data-parent="compta">💰 Livre de caisse</button><button class="subtab-btn" data-sub="comptabilite" data-parent="compta">📒 Comptabilité</button><button class="subtab-btn" data-sub="livrerecettes" data-parent="compta">📗 Livre des recettes</button></div>
+    <div class="subtab-bar" data-parent="compta"><button class="subtab-btn active" data-sub="livrecaisse" data-parent="compta"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M7 4h10v3"/><circle cx="16.5" cy="15.5" r="1.2"/></svg> Livre de caisse</button><button class="subtab-btn" data-sub="comptabilite" data-parent="compta"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg> Comptabilité</button><button class="subtab-btn" data-sub="livrerecettes" data-parent="compta"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg> Livre des recettes</button></div>
 <div id="panel-livrecaisse" class="sub-panel">
     <div class="app-panel">
       <div class="banner-alert info">
         Mouvements en <strong>espèces uniquement</strong> (hors banque) : ce qui est payé ou encaissé en liquide. Renseigne un solde de départ, puis chaque mouvement fait évoluer le solde ligne par ligne.
       </div>
       <div class="section-heading" style="margin-top:14px;">
-        <h2>💰 Livre de caisse</h2>
+        <h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M7 4h10v3"/><circle cx="16.5" cy="15.5" r="1.2"/></svg> Livre de caisse</h2>
         <div style="display:flex; gap:8px; align-items:center;">
           <select id="lc-annee"></select>
           <button class="btn-sm primary" id="btnAjouterMouvementCaisse">+ Ajouter un mouvement</button>
@@ -318,7 +317,7 @@
         Encodage des <strong>achats</strong> et des <strong>ventes</strong> — les ventes reprennent normalement, une fois par mois, le total du Livre des recettes de ce mois-là (bouton dédié pour aller plus vite, valeur modifiable ensuite). Ça donne un compte de résultat simplifié achats / ventes.
       </div>
       <div class="section-heading" style="margin-top:14px;">
-        <h2>📒 Comptabilité — achats &amp; ventes</h2>
+        <h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg> Comptabilité — achats &amp; ventes</h2>
         <div style="display:flex; gap:8px; align-items:center;">
           <select id="cpt-annee"></select>
           <button class="btn-sm primary" id="btnAjouterEcriture">+ Ajouter une écriture</button>
@@ -354,7 +353,7 @@
   </div>
 <div id="panel-livrerecettes" class="sub-panel hidden">
     <div class="app-panel">
-      <h2>📗 Livre des recettes</h2>
+      <h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg> Livre des recettes</h2>
       <div class="banner-alert info" style="margin-top:10px;">
         Une ligne <strong>par jour de l'année</strong>, même à 0 € — pour qu'il n'y ait aucun "trou" dans l'enregistrement chronologique. Le total de l'année constitue le <strong>chiffre d'affaires</strong>. Si une partie de la recette d'un jour a été facturée, coche-le et indique la référence dans le journal de vente.<br><br>
         <em>Je ne suis ni comptable ni juriste — vérifie ce format avec ton comptable avant de t'y fier pour tes obligations légales.</em>
@@ -394,13 +393,13 @@
 
   <!-- ==================== PARAMÈTRES ==================== -->
   <div id="panel-reglages" class="tab-panel hidden">
-    <div class="subtab-bar" data-parent="reglages"><button class="subtab-btn active" data-sub="parametres" data-parent="reglages">Paramètres</button><button class="subtab-btn" data-sub="contenu" data-parent="reglages">Contenu du site</button><button class="subtab-btn" data-sub="contrat" data-parent="reglages">📄 Contrat</button><button class="subtab-btn hidden" data-sub="maintenance" data-parent="reglages" id="tabMaintenanceBtn">🛠 Maintenance</button><button class="subtab-btn hidden" data-sub="motsdepasse" data-parent="reglages" id="tabMotsDePasseBtn">🔑 Mots de passe</button></div>
+    <div class="subtab-bar" data-parent="reglages"><button class="subtab-btn active" data-sub="parametres" data-parent="reglages">Paramètres</button><button class="subtab-btn" data-sub="contenu" data-parent="reglages">Contenu du site</button><button class="subtab-btn" data-sub="contrat" data-parent="reglages"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg> Contrat</button><button class="subtab-btn hidden" data-sub="maintenance" data-parent="reglages" id="tabMaintenanceBtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg> Maintenance</button><button class="subtab-btn hidden" data-sub="motsdepasse" data-parent="reglages" id="tabMotsDePasseBtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg> Mots de passe</button></div>
 <div id="panel-parametres" class="sub-panel">
     <div class="app-panel">
       <h2>Mon mot de passe</h2>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Change ton mot de passe de connexion à l'espace admin.</p>
       <div class="login-error" id="pwError"></div>
-      <div class="form-success" id="pwSuccess">✅ Mot de passe modifié.</div>
+      <div class="form-success" id="pwSuccess"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg> Mot de passe modifié.</div>
       <div class="form-grid">
         <div class="field"><label>Mot de passe actuel</label><input type="password" id="pw-actuel" autocomplete="current-password"></div>
         <div class="field"><label>Nouveau mot de passe</label><input type="password" id="pw-nouveau" autocomplete="new-password"></div>
@@ -466,7 +465,7 @@
   </div>
 <div id="panel-maintenance" class="sub-panel hidden">
     <div class="app-panel">
-      <h2>🛠 Maintenance</h2>
+      <h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg> Maintenance</h2>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Outils réservés au Super Admin. Chaque bouton ne sert qu'une fois (il détecte si l'élément existe déjà).</p>
       <div class="data-list">
         <div class="data-row">
@@ -492,7 +491,7 @@
               <div class="field"><label>Au</label><input type="date" id="rr-fin"></div>
               <div class="field"><label>Membre</label><select id="rr-membre"><option value="">Tous les membres</option></select></div>
             </div>
-            <label style="font-size:0.85rem;"><input type="checkbox" id="rr-seulementFermeture"> Seulement celles annulées par une fermeture (à cocher pour les annulations faites depuis V01-060)</label>
+            <label style="font-size:0.85rem;"><input type="checkbox" id="rr-seulementFermeture"> Seulement celles annulées par une fermeture (à cocher pour les annulations faites depuis V01-061)</label>
           </div>
           <div class="data-actions"><button class="btn-sm primary" id="btnRestaurerResa">Rechercher et restaurer</button></div>
         </div>
@@ -501,7 +500,7 @@
   </div>
 <div id="panel-motsdepasse" class="sub-panel hidden">
     <div class="app-panel">
-      <h2>🔑 Mots de passe des comptes</h2>
+      <h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg> Mots de passe des comptes</h2>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Visible uniquement par le super-administrateur. Affiche le mot de passe actuel de chaque compte (admin et membres) et permet de le réinitialiser.</p>
       <div class="data-list" id="listeMotsDePasse"><div class="empty-state">...</div></div>
     </div>
@@ -515,7 +514,7 @@
 
   <!-- ==================== TARIFS, BOUTIQUE, PARTENAIRES, LIVRE D'OR ==================== -->
   <div id="panel-vitrine" class="tab-panel hidden">
-    <div class="subtab-bar" data-parent="vitrine"><button class="subtab-btn active" data-sub="tarifs" data-parent="vitrine">Tarifs</button><button class="subtab-btn" data-sub="boutique" data-parent="vitrine" id="tabBoutiqueBtn">Boutique</button><button class="subtab-btn" data-sub="partenaires" data-parent="vitrine">🤝 Partenaires</button><button class="subtab-btn" data-sub="livreor" data-parent="vitrine">📖 Livre d'or</button></div>
+    <div class="subtab-bar" data-parent="vitrine"><button class="subtab-btn active" data-sub="tarifs" data-parent="vitrine">Tarifs</button><button class="subtab-btn" data-sub="boutique" data-parent="vitrine" id="tabBoutiqueBtn">Boutique</button><button class="subtab-btn" data-sub="partenaires" data-parent="vitrine"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> Partenaires</button><button class="subtab-btn" data-sub="livreor" data-parent="vitrine"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg> Livre d'or</button></div>
 <div id="panel-tarifs" class="sub-panel">
     <div class="app-panel">
       <div class="section-heading">
@@ -568,8 +567,8 @@
 <div id="modalZone"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script type="module" src="assets/app-admin.js"></script>
-<script src="assets/modal-close.js" defer></script>
-<script src="assets/protection.js" defer></script>
+<script type="module" src="assets/app-admin.js?v=V01-061"></script>
+<script src="assets/modal-close.js?v=V01-061" defer></script>
+<script src="assets/protection.js?v=V01-061" defer></script>
 </body>
 </html>

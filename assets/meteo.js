@@ -1,4 +1,5 @@
-// Projet : Larallegria — Version V01-060
+import { icone } from "./icones.js";
+// Projet : Larallegria — Version V01-061
 // ==========================================================================
 // Météo — Grâce-Hollogne (4460), via Open-Meteo (gratuit, sans clé)
 // ==========================================================================
@@ -96,12 +97,12 @@ function descriptionCode(code) {
 }
 
 export function iconeCode(code) {
-  if (code === 0 || code === 1) return '☀️';
-  if (code === 2) return '⛅';
-  if (code === 3) return '☁️';
-  if ([45, 48].includes(code)) return '🌫️';
-  if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return '🌧️';
-  if ([71, 73, 75].includes(code)) return '❄️';
-  if ([95, 96, 99].includes(code)) return '⛈️';
-  return '🌡️';
+  if (code === 0 || code === 1) return icone('soleil');
+  if (code === 2) return icone('eclaircie');
+  if (code === 3) return icone('nuage');
+  if ([45, 48].includes(code)) return icone('brouillard');
+  if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return icone('pluie');
+  if ([71, 73, 75].includes(code)) return icone('neige');
+  if ([95, 96, 99].includes(code)) return icone('orage');
+  return icone('thermometre');
 }

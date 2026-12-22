@@ -1,25 +1,24 @@
-<!-- Projet : Larallegria — Version V01-060 -->
+<!-- Projet : Larallegria — Version V01-061 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connexion — Lar'Allegria by Lara Rossoux</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Playball&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=V01-061">
+<link rel="stylesheet" href="assets/app.css?v=V01-061">
 </head>
 <body class="app-body">
 
 <div class="login-wrap">
   <div class="login-card">
-    <div class="login-logo"><img src="assets/logo.png" alt="Logo Lar'Allegria by Lara Rossoux"></div>
+    <div class="login-logo"><img src="assets/logo.webp" width="200" height="200" alt="Logo Lar'Allegria by Lara Rossoux"></div>
     <h1>Espace club</h1>
     <p class="login-sub">Connexion membres &amp; administration</p>
 
@@ -34,7 +33,7 @@
         <label for="motdepasse">Mot de passe</label>
         <div class="field-input-row">
           <input type="password" id="motdepasse" name="password" autocomplete="current-password" required>
-          <button type="button" class="toggle-pw" id="togglePw" aria-label="Afficher le mot de passe" title="Afficher / masquer">👁</button>
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Afficher le mot de passe" title="Afficher / masquer"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
       <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Se connecter</button>
@@ -65,10 +64,12 @@
   const pwInput = document.getElementById('motdepasse');
   const togglePw = document.getElementById('togglePw');
 
+    const OEIL = '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const OEIL_BARRE = '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.2 3.9M6.6 6.6C3.8 8.3 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
   togglePw.addEventListener('click', () => {
     const isPw = pwInput.type === 'password';
     pwInput.type = isPw ? 'text' : 'password';
-    togglePw.textContent = isPw ? '🙈' : '👁'; togglePw.setAttribute('aria-label', isPw ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+    togglePw.innerHTML = isPw ? OEIL_BARRE : OEIL; togglePw.setAttribute('aria-label', isPw ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
   });
 
   // Se souvenir du dernier identifiant utilisé (jamais du mot de passe)
@@ -123,7 +124,7 @@
 
       // Enregistre le mot de passe actuel et l'horodatage de connexion sur
       // le compte, à chaque connexion réussie (membre, admin ou super-admin).
-      // C'est ce qui alimente l'onglet "🔑 Mots de passe" du super-admin.
+      // C'est ce qui alimente l'onglet "Mots de passe" du super-admin.
       try {
         await setDoc(doc(db, 'membres', cred.user.uid), {
           derniereConnexion: serverTimestamp()
@@ -141,7 +142,7 @@
       if (role === 'superadmin') {
         // Sauvegarde automatique de l'état des mots de passe à chaque
         // connexion réussie du super-admin (historique consultable dans
-        // l'onglet "🔑 Mots de passe" de l'espace admin).
+        // l'onglet "Mots de passe" de l'espace admin).
         // Au maximum une sauvegarde par jour et par navigateur : évite de relire
         // toute la collection "membres" (et de créer un document) à chaque connexion.
         let dejaFaiteAujourdhui = false;
@@ -176,6 +177,6 @@
     }
   });
 </script>
-<script src="assets/protection.js" defer></script>
+<script src="assets/protection.js?v=V01-061" defer></script>
 </body>
 </html>

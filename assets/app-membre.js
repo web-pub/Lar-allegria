@@ -1,12 +1,14 @@
-// Projet : Larallegria — Version V01-060
+// Projet : Larallegria — Version V01-061
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
   doc, getDoc, getDocAvecReessai, setDoc, getDocs, collection, addDoc, updateDoc, query, where, serverTimestamp, motDePasseValide, enregistrerMotDePasse
 } from "./firebase-config.js";
 import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
+import { icone } from "./icones.js";
+import { doitChangerMdp, ouvrirChangementObligatoire, avertissementMdp, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-060';
+const VERSION_SITE = 'V01-061';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Date lisible : « Dimanche 27/09/2026 »
@@ -49,6 +51,13 @@ onAuthStateChanged(auth, async (user) => {
   }
   membreUid = user.uid;
   membreData = mDoc.data();
+
+  // V01-061 : changement de mot de passe obligatoire chaque trimestre.
+  if (doitChangerMdp(membreData)) {
+    ouvrirChangementObligatoire('Mot de passe actuel oublié ? Contactez Lara au <a href="tel:+32497639618">0497 63 96 18</a> : elle vous aidera à en obtenir un nouveau.');
+  } else {
+    avertissementMdp(document.getElementById('zoneAvertissementMdp'), membreData);
+  }
 
   document.getElementById('tabChevalBtn').classList.toggle('hidden', membreData.typeMembre !== 'pension');
   document.getElementById('tabNettoyageBtn').classList.toggle('hidden', membreData.typeMembre !== 'pension');
@@ -270,7 +279,7 @@ document.getElementById('mp-enregistrer').addEventListener('click', async () => 
     }
     membreData = { ...membreData, ...data };
     document.getElementById('membreNom').textContent = `${membreData.prenom || ''} ${membreData.nom || ''}`.trim();
-    statut.textContent = 'Profil enregistré ✓';
+    statut.textContent = 'Profil enregistré.';
   } catch (e) {
     statut.textContent = 'Erreur : ' + e.message;
   }
@@ -314,6 +323,7 @@ document.getElementById('btnChangerMotDePasse').addEventListener('click', async 
     await reauthenticateWithCredential(user, credential);
     await updatePassword(user, nouveau);
     await enregistrerMotDePasse(user.uid, nouveau);
+    await noterChangementMdp(user.uid);
     successBox.classList.add('show');
     document.getElementById('pw-actuel').value = '';
     document.getElementById('pw-nouveau').value = '';
@@ -368,7 +378,7 @@ function afficherMesChevaux() {
           <button class="btn-sm danger" type="button" onclick="window.archiverMonCheval('${c.id}')">Archiver</button>
         </div>
       </div>
-      ${alertes.length ? `<div class="banner-alert" style="margin-top:10px; padding:8px 12px;">💉 ${alertes.join(', ')}</div>` : ''}
+      ${alertes.length ? `<div class="banner-alert" style="margin-top:10px; padding:8px 12px;">${icone('sante')} ${alertes.join(', ')}</div>` : ''}
     </div>`;
   }).join('');
 }
@@ -595,7 +605,7 @@ async function renderGrilleReservations() {
     const m = await meteoPour(dateISO, '13:00');
     const alerte = alerteMeteo(m);
     const meteoHtml = m
-      ? `<span class="meteo" style="${alerte ? `color:${alerte.couleur}; font-weight:700;` : ''}">${iconeCode(m.code)} ${m.temperature}°C${alerte ? ' ⚠️' : ''}</span>`
+      ? `<span class="meteo" style="${alerte ? `color:${alerte.couleur}; font-weight:700;` : ''}">${iconeCode(m.code)} ${m.temperature}°C${alerte ? ' ' + icone('alerte', 14) : ''}</span>`
       : '';
     const boutons = heures.map(h => {
       const cle = `${dateISO}_${h}`;
@@ -606,7 +616,7 @@ async function renderGrilleReservations() {
       if (resa) {
         const mine = resa.membreId === membreUid;
         const cls = resa.statut === 'validee' ? 'valide' : 'attente';
-        const label = resa.statut === 'validee' ? '✓ pris' : '⏳ attente';
+        const label = resa.statut === 'validee' ? 'pris' : 'en attente';
         return `<button class="creneau-btn ${cls} ${mine ? 'mine' : ''}" disabled>${h} — ${label}</button>`;
       }
       return `<button class="creneau-btn" onclick="window.demanderCreneau('${dateISO}','${h}')">${h}</button>`;
@@ -706,7 +716,7 @@ window.choisirChevalReservation = async (resaId) => {
   const html = `
     <div class="modal-overlay" id="modalOverlayChoixCheval">
       <div class="modal-box" style="max-width:440px;">
-        <h3>🐴 Mon cheval</h3>
+        <h3>${icone('cheval')} Mon cheval</h3>
         <p style="color:var(--terre); font-size:0.9rem;">${escapeHtml(libelleDateCourt(r.date))} à ${escapeHtml(r.heureDebut)}. Lara valide votre choix selon les disponibilités ; si le cheval n'est pas disponible, vous recevrez un message.</p>
         <div class="field"><label>Cheval souhaité</label>
           <select id="cc-cheval">${optionsChevaux(chevaux, r.chevalSouhaiteId || '')}</select>
@@ -764,7 +774,7 @@ async function chargerMesReservations() {
       const alerte = alerteMeteo(m);
       meteoHtml = m ? `<div class="data-sub">${iconeCode(m.code)} ${m.temperature}°C</div>${alerte ? `<div class="banner-alert" style="margin-top:6px; padding:6px 10px; background:${alerte.couleur}1a; border-color:${alerte.couleur}; color:${alerte.couleur};">${alerte.texte}</div>` : ''}` : '';
     }
-    const profMembre = (r.type === 'cours' && r.enseignant === 'francoise') ? '<div class="data-sub">🎓 Cours avec Françoise</div>' : '';
+    const profMembre = (r.type === 'cours' && r.enseignant === 'francoise') ? `<div class="data-sub">${icone('diplome', 16)} Cours avec Françoise</div>` : '';
     const badge = r.statut === 'validee' ? '<span class="badge badge-ok">Validée par Lara</span>'
       : r.statut === 'en_attente' ? '<span class="badge badge-warn">En attente de validation</span>'
       : r.statut === 'refusee' ? '<span class="badge badge-danger">Refusée</span>'
@@ -783,13 +793,13 @@ async function chargerMesReservations() {
     if (r.type === 'cours' && (r.statut === 'validee' || r.statut === 'en_attente')) {
       const souhait = r.chevalSouhaiteId || '';
       const traite = r.chevalSouhaiteTraiteId || '';
-      if (souhait && souhait === traite && r.chevalValideId === souhait) chevalHtml = `<div class="data-sub">🐴 Cheval confirmé : <strong>${escapeHtml(r.chevalValideNom)}</strong></div>`;
-      else if (souhait && souhait === traite && r.chevalValideId) chevalHtml = `<div class="data-sub">🐴 ${escapeHtml(r.chevalSouhaiteNom)} n'est pas disponible — cheval attribué : <strong>${escapeHtml(r.chevalValideNom)}</strong></div>`;
-      else if (souhait && souhait === traite) chevalHtml = `<div class="data-sub">🐴 ${escapeHtml(r.chevalSouhaiteNom)} n'est pas disponible — Lara vous communiquera le cheval prévu.</div>`;
-      else if (souhait) chevalHtml = `<div class="data-sub">🐴 Souhait : ${escapeHtml(r.chevalSouhaiteNom)} — en attente de validation par Lara</div>`;
-      else if (r.chevalValideId) chevalHtml = `<div class="data-sub">🐴 Cheval attribué : <strong>${escapeHtml(r.chevalValideNom)}</strong></div>`;
-      else chevalHtml = '<div class="data-sub">🐴 Pas de préférence de cheval</div>';
-      if (choixVerrouille) chevalHtml += `<div class="data-sub" style="font-style:italic;">🔒 ${r.chevalValideId ? 'Cheval validé par Lara : seule Lara peut le modifier.' : 'Moins de 24 h avant le cours : le choix du cheval ne peut plus être modifié en ligne.'}</div>`;
+      if (souhait && souhait === traite && r.chevalValideId === souhait) chevalHtml = `<div class="data-sub">${icone('cheval', 16)} Cheval confirmé : <strong>${escapeHtml(r.chevalValideNom)}</strong></div>`;
+      else if (souhait && souhait === traite && r.chevalValideId) chevalHtml = `<div class="data-sub">${icone('cheval', 16)} ${escapeHtml(r.chevalSouhaiteNom)} n'est pas disponible — cheval attribué : <strong>${escapeHtml(r.chevalValideNom)}</strong></div>`;
+      else if (souhait && souhait === traite) chevalHtml = `<div class="data-sub">${icone('cheval', 16)} ${escapeHtml(r.chevalSouhaiteNom)} n'est pas disponible — Lara vous communiquera le cheval prévu.</div>`;
+      else if (souhait) chevalHtml = `<div class="data-sub">${icone('cheval', 16)} Souhait : ${escapeHtml(r.chevalSouhaiteNom)} — en attente de validation par Lara</div>`;
+      else if (r.chevalValideId) chevalHtml = `<div class="data-sub">${icone('cheval', 16)} Cheval attribué : <strong>${escapeHtml(r.chevalValideNom)}</strong></div>`;
+      else chevalHtml = `<div class="data-sub">${icone('cheval', 16)} Pas de préférence de cheval</div>`;
+      if (choixVerrouille) chevalHtml += `<div class="data-sub" style="font-style:italic;">${icone('cadenas', 16)} ${r.chevalValideId ? 'Cheval validé par Lara : seule Lara peut le modifier.' : 'Moins de 24 h avant le cours : le choix du cheval ne peut plus être modifié en ligne.'}</div>`;
     }
     return `
     <div class="data-row">
@@ -801,7 +811,7 @@ async function chargerMesReservations() {
         ${troplTardPourAnnuler ? '<div class="data-sub">Annulation en ligne impossible à moins de 24h — contactez Lara si besoin.</div>' : ''}
         ${meteoHtml}
       </div>
-      ${(peutAnnuler || peutChoisirCheval) ? `<div class="data-actions">${peutChoisirCheval ? `<button class="btn-sm" onclick="window.choisirChevalReservation('${idSur(r.id)}')">🐴 Mon cheval</button>` : ''}${peutAnnuler ? `<button class="btn-sm danger" onclick="window.demanderAnnulationReservation('${idSur(r.id)}','',  '${idSur(r.heureDebut)}',${r.recurrenceId ? 'true' : 'false'},'${idSur(r.type)}',${r.statut==='validee'},'${idSur(r.date)}')">${libelleAnnuler}</button>` : ''}</div>` : ''}
+      ${(peutAnnuler || peutChoisirCheval) ? `<div class="data-actions">${peutChoisirCheval ? `<button class="btn-sm" onclick="window.choisirChevalReservation('${idSur(r.id)}')">${icone('cheval', 16)} Mon cheval</button>` : ''}${peutAnnuler ? `<button class="btn-sm danger" onclick="window.demanderAnnulationReservation('${idSur(r.id)}','',  '${idSur(r.heureDebut)}',${r.recurrenceId ? 'true' : 'false'},'${idSur(r.type)}',${r.statut==='validee'},'${idSur(r.date)}')">${libelleAnnuler}</button>` : ''}</div>` : ''}
     </div>`;
   };
 
@@ -1118,7 +1128,7 @@ async function afficherAlerteMessage() {
   const zone = document.getElementById('zoneAlerteMessage');
   const nonLu = convDoc.exists() && convDoc.data().nonLuMembre;
   document.getElementById('tabMessagesBtn')?.classList.toggle('has-unread', !!nonLu);
-  zone.innerHTML = nonLu ? `<div class="alerte-message" onclick="window.ouvrirMessagesEtLire()">💬 Vous avez un nouveau message de Lara — cliquez pour le lire</div>` : '';
+  zone.innerHTML = nonLu ? `<div class="alerte-message" onclick="window.ouvrirMessagesEtLire()">${icone('message')} Vous avez un nouveau message de Lara — cliquez pour le lire</div>` : '';
 }
 window.ouvrirMessagesEtLire = () => {
   document.querySelector('.tab-btn[data-tab="messages"]').click();
@@ -1139,7 +1149,7 @@ async function envoyerMessageMembre() {
 function bulleMessage(m) {
   const estMoi = m.expediteur === 'membre';
   const heure = m.dateEnvoi ? new Date(m.dateEnvoi).toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' }) : '';
-  const coche = estMoi ? `<span class="chat-check ${m.lu ? 'lu' : ''}">${m.lu ? '✓✓' : '✓'}</span>` : '';
+  const coche = estMoi ? `<span class="chat-check ${m.lu ? 'lu' : ''}">${m.lu ? icone('coche', 14) + icone('coche', 14) : icone('coche', 14)}</span>` : '';
   return `<div class="chat-bubble ${estMoi ? 'moi' : 'autre'}">${escapeHtml(m.texte)}<div class="chat-meta">${heure} ${coche}</div></div>`;
 }
 
@@ -1313,7 +1323,7 @@ function carteFidelite(abo) {
     const offert = n === 11;
     const jj = c ? new Date(c.date + 'T00:00:00').toLocaleDateString('fr-BE', { day: '2-digit', month: '2-digit' }) : '';
     cases.push(`<div class="carte-case ${c ? 'tampon' : ''} ${offert ? 'offert' : ''}" title="${c ? escapeHtml(formatDateCourteMembre(c.date)) : (offert ? 'Cours offert' : 'Cours ' + n)}">
-      ${c ? `<span class="carte-tampon">🐴</span><span class="carte-date">${jj}</span>` : (offert ? '<span class="carte-cadeau">🎁</span><span class="carte-date">GRATUIT</span>' : `<span class="carte-num">${n}</span>`)}
+      ${c ? `<span class="carte-tampon">${icone('cheval', 26)}</span><span class="carte-date">${jj}</span>` : (offert ? '<span class="carte-cadeau">' + icone('cadeau', 26) + '</span><span class="carte-date">GRATUIT</span>' : `<span class="carte-num">${n}</span>`)}
     </div>`);
   }
   return `
@@ -1502,8 +1512,8 @@ async function chargerPlanningChef() {
         const cheval = r.type === 'cours' ? (r.chevalValideNom || '') : '';
         const detail = r.type === 'libre' ? `${escapeHtml(prenom)} (piste libre)` : `${escapeHtml(prenom)} (${escapeHtml(cheval)})`;
         const cls = r.statut === 'validee' ? 'valide' : 'attente';
-        const avertFerme = fermeJour ? '⚠️ ' : '';
-        const prof = profNom ? ` · 🎓 <strong>${chefEstEnseignante ? 'Vous donnez ce cours' : 'avec ' + escapeHtml(profNom)}</strong>` : '';
+        const avertFerme = fermeJour ? icone('alerte', 14) + ' ' : '';
+        const prof = profNom ? ` · ${icone('diplome', 16)} <strong>${chefEstEnseignante ? 'Vous donnez ce cours' : 'avec ' + escapeHtml(profNom)}</strong>` : '';
         return `<div class="creneau-btn ${cls}" style="cursor:default; text-align:left; white-space:normal; line-height:1.25;">${avertFerme}${escapeHtml(r.heureDebut)} — ${detail}${prof}${r.statut === 'en_attente' ? ' <em>(en attente)</em>' : ''}${fermeJour ? ' <em>(jour fermé !)</em>' : ''}</div>`;
       }).join('');
       const titre = j.toLocaleDateString('fr-BE', {weekday:'short', day:'numeric', month:'short'});

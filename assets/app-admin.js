@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-060
+// Projet : Larallegria — Version V01-061
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
@@ -7,8 +7,10 @@ import {
   deleteField, enregistrerMotDePasse
 } from "./firebase-config.js";
 import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
+import { icone } from "./icones.js";
+import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-060';
+const VERSION_SITE = 'V01-061';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -198,7 +200,7 @@ async function renderContrat() {
     </div>`).join('');
   zone.innerHTML = `
     <div class="app-panel">
-      <div class="section-heading"><h2>📄 Contrat de collaboration — version ${c.version}</h2> ${statut}</div>
+      <div class="section-heading"><h2>${icone('document')} Contrat de collaboration — version ${c.version}</h2> ${statut}</div>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:10px;">Dernière modification : ${formatDateContrat(c.dateModification)}</p>
       <div style="border:1px solid #E9DEC8; border-radius:var(--radius); padding:14px 16px; font-size:0.9rem; line-height:1.6; background:var(--paper-warm);">${texteContratEnHtml(c.texte)}</div>
       ${(!estSuper && !signe) ? `<div class="modal-actions" style="margin-top:12px;"><button class="btn-sm primary" id="btnSignerContratOnglet">Signer la version ${c.version}</button></div>` : ''}
@@ -294,6 +296,13 @@ onAuthStateChanged(auth, async (user) => {
   }
   await chargerMembres();
   afficherAccordCollaborationSiBesoin();
+  // V01-061 : changement de mot de passe obligatoire chaque trimestre,
+  // pour l'admin comme pour le super-admin.
+  if (doitChangerMdp(compteActuel)) {
+    ouvrirChangementObligatoire(compteActuel.role === 'superadmin'
+      ? 'Mot de passe actuel oublié ? Console Firebase, Authentication, Users : forcer un nouveau mot de passe sur ce compte.'
+      : 'Mot de passe actuel oublié ? Hélène peut vous en attribuer un nouveau.');
+  }
   synchroniserAbonnements().then(() => { if (ongletsCharges.has('membres')) renderMembres(); }); // décompte les cours validés et prestés
   chargerAlerteStockAdmin();
   chargerOngletSiBesoin('reservations'); // onglet ouvert par défaut à l'arrivée
@@ -480,7 +489,7 @@ async function chargerReservationsAttente() {
     <div class="data-row">
       <div class="data-main">
         <div class="data-title">${escapeHtml(nomAffichageReservation(r))} — ${dateLabel} ${escapeHtml(r.heureDebut)}</div>
-        <div class="data-sub">${r.type === 'libre' ? 'Piste libre' : 'Cours de dressage'} ${r.chevalSouhaiteNom ? `· 🐴 Souhait : ${escapeHtml(r.chevalSouhaiteNom)}` : ''} ${meteoHtml}</div>
+        <div class="data-sub">${r.type === 'libre' ? 'Piste libre' : 'Cours de dressage'} ${r.chevalSouhaiteNom ? `· ${icone('cheval')} Souhait : ${escapeHtml(r.chevalSouhaiteNom)}` : ''} ${meteoHtml}</div>
         ${selectEnseignantHtml(r) ? `<div class="data-sub">${selectEnseignantHtml(r)}</div>` : ''}
         ${alerte ? `<div class="banner-alert" style="margin-top:6px; padding:6px 10px; background:${alerte.couleur}1a; border-color:${alerte.couleur}; color:${alerte.couleur};">${alerte.texte}</div>` : ''}
       </div>
@@ -502,13 +511,13 @@ window.validerReservation = async (id, dateISO, heure, membreId, type) => {
   await updateDoc(doc(db, 'reservations', id), { statut: 'validee' });
   // Le cours n'est décompté de l'abonnement qu'une fois PRESTÉ (voir synchroniserAbonnements).
   if (type === 'cours' && coursEstPreste(dateISO)) consommerCoursAbonnement(membreId, dateISO);
-  notifierMembreReservation(membreId, `✅ Votre réservation du ${libelleDateHeure(dateISO, heure)} a été validée par Lara.`);
+  notifierMembreReservation(membreId, `Votre réservation du ${libelleDateHeure(dateISO, heure)} a été validée par Lara.`);
   chargerReservationsAttente();
   renderPlanningSemaine();
 };
 window.refuserReservation = async (id, dateISO, heure, membreId) => {
   await updateDoc(doc(db, 'reservations', id), { statut: 'refusee' });
-  notifierMembreReservation(membreId, `❌ Votre demande de réservation du ${libelleDateHeure(dateISO, heure)} a été refusée par Lara.`);
+  notifierMembreReservation(membreId, `Votre demande de réservation du ${libelleDateHeure(dateISO, heure)} a été refusée par Lara.`);
   chargerReservationsAttente();
   renderPlanningSemaine();
 };
@@ -563,7 +572,7 @@ window.annulerReservationAdmin = async (id) => {
   if (avant.exists()) {
     const r = avant.data();
     if (r.type === 'cours' && r.statut === 'validee') rendreCoursAbonnement(r.membreId, r.date);
-    notifierMembreReservation(r.membreId, `⚠️ Votre réservation du ${libelleDateHeure(r.date, r.heureDebut)} a été annulée par Lara.`);
+    notifierMembreReservation(r.membreId, `Attention : votre réservation du ${libelleDateHeure(r.date, r.heureDebut)} a été annulée par Lara.`);
   }
   chargerReservationsAttente();
   renderPlanningSemaine();
@@ -884,9 +893,9 @@ async function chargerCalendrierDeuxSemaines() {
     const jourISO = d.getDay() === 0 ? 7 : d.getDay();
     const dateISO = dateISOLocale(d);
     const exception = await exceptionJourAdmin(dateISO);
-    // Jour fermé : on affiche quand même les réservations qui y subsistent (⚠️), pour pouvoir les annuler.
+    // Jour fermé : on affiche quand même les réservations qui y subsistent (signalées), pour pouvoir les annuler.
     const resteFerme = (jour) => Object.values(parCle).filter(r => r.date === dateISO).map(r =>
-      `<button class="creneau-btn ${r.statut === 'validee' ? 'valide' : 'attente'}" onclick="window.annulerReservationAdmin('${r.id}')" title="Réservation sur un jour fermé — cliquer pour annuler">⚠️ ${r.heureDebut} — ${escapeHtml(libelleCalendrier(r))}</button>`).join('');
+      `<button class="creneau-btn ${r.statut === 'validee' ? 'valide' : 'attente'}" onclick="window.annulerReservationAdmin('${r.id}')" title="Réservation sur un jour fermé — cliquer pour annuler">${icone('alerte', 14)} ${r.heureDebut} — ${escapeHtml(libelleCalendrier(r))}</button>`).join('');
     const fermeHtml = () => `<div class="resa-jour"><div class="resa-jour-titre">${capitalize(d.toLocaleDateString('fr-BE', {weekday:'short', day:'numeric', month:'short'}))}</div><div class="empty-state" style="margin:0;">Fermé</div>${resteFerme() ? `<div class="resa-creneaux">${resteFerme()}</div>` : ''}</div>`;
     if (exception?.ferme) return fermeHtml();
     const h = horaires[jourISO] || { ouvert: false };
@@ -1909,6 +1918,7 @@ document.getElementById('btnChangerMotDePasse').addEventListener('click', async 
     await reauthenticateWithCredential(user, credential);
     await updatePassword(user, nouveau);
     await enregistrerMotDePasse(user.uid, nouveau);
+    await noterChangementMdp(user.uid);
     successBox.classList.add('show');
     document.getElementById('pw-actuel').value = '';
     document.getElementById('pw-nouveau').value = '';
@@ -2342,7 +2352,7 @@ function renderPlanningChevaux() {
     const defaut = r.chevalValideId || r.chevalSouhaiteId || '';
     const options = ['<option value="">— Aucun cheval —</option>'].concat(utilisables.map(c => {
       const conf = conflitCheval(c.id, r.date, r.heureDebut, r.id);
-      return `<option value="${escapeHtml(c.id)}" ${c.id === defaut ? 'selected' : ''}>${escapeHtml(c.nom)} ${conf ? '⛔ pris/repos (' + escapeHtml(conf.heureDebut) + ')' : '✅ libre'}</option>`;
+      return `<option value="${escapeHtml(c.id)}" ${c.id === defaut ? 'selected' : ''}>${escapeHtml(c.nom)} ${conf ? '— pris/repos (' + escapeHtml(conf.heureDebut) + ')' : '— libre'}</option>`;
     })).join('');
     const etat = valideDecede ? '<span class="badge badge-danger">Cheval décédé/indisponible — à réattribuer</span>'
       : aTraiter ? '<span class="badge badge-warn">À valider</span>'
@@ -2377,17 +2387,17 @@ async function enregistrerChevalCours(r, chevalId, silencieux) {
   r.chevalValideId = chevalId || ''; r.chevalValideNom = cheval?.nom || ''; r.chevalSouhaiteTraiteId = souhaitId;
   const quand = libelleDateHeure(r.date, r.heureDebut);
   if (ancienValide && chevalId && ancienValide !== chevalId) {
-    await notifierMembreReservation(r.membreId, `🐴 Lara a modifié le cheval de votre cours du ${quand} : ${cheval.nom}.`);
+    await notifierMembreReservation(r.membreId, `Lara a modifié le cheval de votre cours du ${quand} : ${cheval.nom}.`);
   } else if (ancienValide && ancienValide === chevalId) {
     return; // inchangé : pas de nouveau message
   } else if (souhaitId && chevalId === souhaitId) {
-    await notifierMembreReservation(r.membreId, `🐴 Bonne nouvelle : le cheval ${cheval.nom} que vous souhaitiez est confirmé pour votre cours du ${quand}.`);
+    await notifierMembreReservation(r.membreId, `Bonne nouvelle : le cheval ${cheval.nom} que vous souhaitiez est confirmé pour votre cours du ${quand}.`);
   } else if (souhaitId && chevalId) {
-    await notifierMembreReservation(r.membreId, `🐴 Le cheval souhaité (${r.chevalSouhaiteNom || '—'}) n'est pas disponible pour votre cours du ${quand}. Lara vous attribue ${cheval.nom}.`);
+    await notifierMembreReservation(r.membreId, `Le cheval souhaité (${r.chevalSouhaiteNom || '—'}) n'est pas disponible pour votre cours du ${quand}. Lara vous attribue ${cheval.nom}.`);
   } else if (souhaitId && !chevalId) {
-    await notifierMembreReservation(r.membreId, `🐴 Le cheval souhaité (${r.chevalSouhaiteNom || '—'}) n'est pas disponible pour votre cours du ${quand}. Lara vous communiquera le cheval prévu.`);
+    await notifierMembreReservation(r.membreId, `Le cheval souhaité (${r.chevalSouhaiteNom || '—'}) n'est pas disponible pour votre cours du ${quand}. Lara vous communiquera le cheval prévu.`);
   } else if (chevalId) {
-    await notifierMembreReservation(r.membreId, `🐴 Votre cheval pour le cours du ${quand} : ${cheval.nom}.`);
+    await notifierMembreReservation(r.membreId, `Votre cheval pour le cours du ${quand} : ${cheval.nom}.`);
   }
 }
 
@@ -2468,7 +2478,7 @@ window.ouvrirModalNouveauMessage = () => {
         </div>
         <div id="nm-zonePlusieurs" class="field hidden">
           <label>Membres</label>
-          <input type="text" id="nm-filtre" placeholder="🔍 Filtrer...">
+          <input type="text" id="nm-filtre" class="champ-recherche" placeholder="Filtrer...">
           <div style="max-height:220px; overflow-y:auto; border:1px solid #DCCBA8; border-radius:6px; padding:8px; margin-top:6px;" id="nm-listeCheckbox">
             ${membresTries.map(m => `<label class="nm-ligne" data-nom="${escapeHtml(nomMembre(m.id)).toLowerCase()}" style="display:flex; align-items:center; gap:8px; padding:4px 0;"><input type="checkbox" class="nm-check" value="${m.id}"> ${escapeHtml(nomMembre(m.id))}</label>`).join('') || '<div class="empty-state">Aucun membre.</div>'}
           </div>
@@ -3089,7 +3099,7 @@ document.getElementById('btnAjouterException').addEventListener('click', async (
       const aAnnuler = await reservationsImpactees(dateDebut, dateFin, data);
       if (aAnnuler.length > 0) {
         const noms = [...new Set(aAnnuler.map(r => r.membreId ? nomMembre(r.membreId) : (r.nomClientEssai || 'essai')))].slice(0, 12).join(', ');
-        if (!confirm(`⚠️ ${statut === 'ferme' ? 'Fermer' : 'Réduire l\'horaire'} du ${dateDebut} au ${dateFin} va ANNULER ${aAnnuler.length} réservation(s) (${aAnnuler.filter(r => r.statut === 'validee').length} validée(s)) et envoyer un message d'annulation aux membres concernés : ${noms}${aAnnuler.length > 12 ? '…' : ''}.\n\nContinuer ?`)) return;
+        if (!confirm(`Attention : ${statut === 'ferme' ? 'Fermer' : 'Réduire l\'horaire'} du ${dateDebut} au ${dateFin} va ANNULER ${aAnnuler.length} réservation(s) (${aAnnuler.filter(r => r.statut === 'validee').length} validée(s)) et envoyer un message d'annulation aux membres concernés : ${noms}${aAnnuler.length > 12 ? '…' : ''}.\n\nContinuer ?`)) return;
       }
     }
     await Promise.all(dates.map(d => setDoc(doc(db, 'disponibilites_exceptions', d), data)));
@@ -3146,7 +3156,7 @@ async function annulerReservationsPourFermeture(dateDebut, dateFin, exc = { ferm
     await updateDoc(doc(db, 'reservations', r.id), { statut: 'annulee', annulePar: 'admin', annuleParFermeture: true, motifAnnulation: 'fermeture', motifAnnulationDetail: exc.motif || '' });
     if (r.type === 'cours' && r.statut === 'validee') await rendreCoursAbonnement(r.membreId, r.date);
     const quoi = r.type === 'cours' ? 'Votre cours' : 'Votre réservation';
-    notifierMembreReservation(r.membreId, `⚠️ ${quoi} du ${libelleDateHeure(r.date, r.heureDebut)} est annulé(e) par Lara (${raison}). Il n'est pas décompté de votre abonnement. Contactez Lara pour le reprogrammer.`);
+    notifierMembreReservation(r.membreId, `Attention : ${quoi.toLowerCase()} du ${libelleDateHeure(r.date, r.heureDebut)} est annulé(e) par Lara (${raison}). Il n'est pas décompté de votre abonnement. Contactez Lara pour le reprogrammer.`);
     compteur++;
   }
   return compteur;
@@ -3203,7 +3213,7 @@ window.supprimerException = async (dateDebut, dateFin) => {
   chargerExceptionsAdmin();
 };
 
-// Migration (V01-060) : déplace les anciens mots de passe des fiches
+// Migration (V01-061) : déplace les anciens mots de passe des fiches
 // "membres" (lisibles par l'admin) vers "mots_de_passe" (super-admin seul),
 // puis efface le champ de la fiche. Sans effet une fois la migration faite.
 async function migrerMotsDePasse() {
@@ -3787,7 +3797,7 @@ async function chargerLivreRecettes() {
       lignes += `<tr onclick="window.ouvrirModalRecette('${dateISO}')" style="cursor:pointer;">
         <td>${dateLabel}</td>
         <td class="${montant>0?'montant-recette':''}">${montant.toFixed(2)} €${nbCategories}</td>
-        <td>${r?.factureJournalVente ? '✓' : ''}</td>
+        <td>${r?.factureJournalVente ? icone('coche', 16) : ''}</td>
         <td>${escapeHtml(r?.referenceJournalVente||'')}</td>
         <td class="solde">${total.toFixed(2)} €</td>
         <td><button class="btn-sm" onclick="event.stopPropagation(); window.ouvrirModalRecette('${dateISO}')">Éditer</button></td>
@@ -3820,7 +3830,7 @@ window.ouvrirModalRecette = (dateISO) => {
       </div>
       <div class="field" style="display:flex; gap:6px; align-items:end;">
         <div style="flex:1;"><label>Montant (€)</label><input type="number" step="0.01" class="lr-ligne-montant" value="${l.montant ?? ''}"></div>
-        <button class="btn-sm danger" type="button" onclick="this.closest('.lr-ligne').remove(); window._recalculerTotalLigneRecette()">✕</button>
+        <button class="btn-sm danger" type="button" onclick="this.closest('.lr-ligne').remove(); window._recalculerTotalLigneRecette()" aria-label="Retirer la ligne">${icone('fermer', 16)}</button>
       </div>
     </div>`;
 
@@ -4139,7 +4149,7 @@ document.getElementById('btnRestaurerResa')?.addEventListener('click', async () 
     if (!confirm(`${restaurables.length} réservation(s) seront remises en "validée" et les membres prévenus :\n\n${apercu}${restaurables.length > 15 ? '\n…' : ''}${conflits.length ? `\n\n${conflits.length} créneau(x) ignoré(s) car déjà réoccupé(s).` : ''}\n\nContinuer ?`)) return;
     for (const r of restaurables) {
       await updateDoc(doc(db, 'reservations', r.id), { statut: 'validee', annulePar: null, annuleParFermeture: null });
-      notifierMembreReservation(r.membreId, `✅ Votre réservation du ${libelleDateHeure(r.date, r.heureDebut)} est rétablie (l'annulation était une erreur). Excuses pour le désagrément.`);
+      notifierMembreReservation(r.membreId, `Votre réservation du ${libelleDateHeure(r.date, r.heureDebut)} est rétablie (l'annulation était une erreur). Excuses pour le désagrément.`);
     }
     synchroniserAbonnements();
     alert(`${restaurables.length} réservation(s) restaurée(s).`);
