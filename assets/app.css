@@ -725,3 +725,8 @@ button, input, select, textarea { font-family: inherit; }
   .blog-admin-table td[data-label="Statut"]::before, .blog-admin-table td[data-label="Mise en ligne"]::before { content: attr(data-label) " : "; color: var(--terre); font-size: .8rem; }
   .blog-admin-actions { justify-content: flex-start; padding-bottom: 12px !important; }
 }
+/* V01-077 : infos membres */
+.info-membre { background: #fff; border: 1px solid #EDE3D0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.info-membre h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.info-membre-date { color: var(--terre); font-size: .82rem; margin: 0 0 8px; }
+.info-membre p { margin: 0 0 8px; overflow-wrap: anywhere; }

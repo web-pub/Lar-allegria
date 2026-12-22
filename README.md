@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-076)
+# Lar'Allegria by Lara Rossoux — site du club (V01-077)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,12 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-077 — Blog modifiable par l'admin et le super admin, Infos membres
+
+- Règle fixe d'Hélène : le blog est toujours modifiable par l'admin ET le super admin (règles Firestore `articles_blog` et `articles_blog_index` : `estAdmin()`).
+- Onglet « Blog » de l'administration en deux sous-onglets : « Blog public » (visible sans connexion) et « Infos membres » (réservé aux membres connectés).
+- Nouvelle collection `infos_membres` (titre, texte, date, auteur) : lecture par les membres connectés, écriture par l'admin et le super admin. Lue dans l'espace membre, onglet « Infos du club ».
 
 ## V01-076 — Lucero, l'illustration d'Hélène
 

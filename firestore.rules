@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-074
+// Site : Lar'Allegria by Lara Rossoux — V01-077
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -321,9 +321,11 @@ service cloud.firestore {
       allow get: if (resource.data.datePublication is timestamp
                      && resource.data.datePublication <= request.time
                      && resource.data.get('brouillon', false) != true)
-                  || estSuperAdmin();
-      allow list: if estSuperAdmin();
-      allow write: if estSuperAdmin();
+                  || estAdmin();
+      // RÈGLE FIXE D'HÉLÈNE (V01-077) : le blog est toujours modifiable par
+      // l'admin ET le super admin (estAdmin couvre les deux rôles).
+      allow list: if estAdmin();
+      allow write: if estAdmin();
     }
 
     // Liste des identifiants d'articles (sans contenu), lue par la publication
@@ -331,10 +333,23 @@ service cloud.firestore {
     match /articles_blog_index/{doc} {
       allow get: if true;
       allow list: if false;
-      allow write: if estSuperAdmin()
+      allow write: if estAdmin()
                    && request.resource.data.keys().hasOnly(['ids', 'maj'])
                    && request.resource.data.ids is list
                    && request.resource.data.ids.size() <= 1000;
+    }
+
+    // Infos membres (V01-077) : nouvelles réservées aux membres connectés,
+    // écrites par l'admin et le super admin (onglet Blog > Infos membres).
+    match /infos_membres/{id} {
+      allow read: if estConnecte()
+                  && exists(/databases/$(database)/documents/membres/$(request.auth.uid));
+      allow delete: if estAdmin();
+      allow create, update: if estAdmin()
+                   && request.resource.data.keys().hasOnly(['titre', 'texte', 'date', 'auteur'])
+                   && request.resource.data.titre is string && request.resource.data.titre.size() <= 200
+                   && request.resource.data.texte is string && request.resource.data.texte.size() <= 20000
+                   && request.resource.data.date is timestamp;
     }
 
     // Planning des membres bénévoles (qui vient quand, pour quelle tâche).

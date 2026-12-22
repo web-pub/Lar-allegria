@@ -1,14 +1,15 @@
 // ===================================================================
 // Lar'Allegria — onglet « Blog » de l'administration (V01-073)
-// Visible et utilisable par le Super Admin seulement (la règle Firestore
-// articles_blog n'autorise l'écriture qu'au Super Admin).
+// RÈGLE FIXE D'HÉLÈNE (V01-077, ne pas retirer) : le blog est toujours
+// modifiable par l'admin ET le super admin. Deux sous-onglets : « Blog public »
+// (visible sans connexion) et « Infos membres » (réservé aux membres connectés).
 // Présenté comme l'onglet Blog du site de Céline (V01-074) : tableau Titre /
 // Statut / Mise en ligne, nouvel article, programmer, repasser en brouillon,
 // supprimer.
 // Les pages publiques sont refaites automatiquement au passage suivant de la
 // tâche « Publier le blog » (chaque matin, dimanche 20 h 35, mercredi 14 h 35).
 // ===================================================================
-import { auth, db, doc, getDoc, getDocs, setDoc, deleteDoc, collection, onAuthStateChanged } from './firebase-config.js';
+import { auth, db, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, collection, onAuthStateChanged } from './firebase-config.js';
 import { esc, imageSure, slugValide, THEMES, TITRE_MAX, META_MAX } from './blog-rendu.js';
 
 const btn = document.getElementById('tabBlogBtn');
@@ -184,11 +185,69 @@ async function enregistrer(a, brouillon) {
   }
 }
 
+// ---------------------------------------------------------------- Infos membres
+const zoneInfos = document.getElementById('infosAdmin');
+let infos = [], auteur = '';
+
+async function chargerInfos() {
+  zoneInfos.innerHTML = '<div class="empty-state">Chargement…</div>';
+  const s = await getDocs(collection(db, 'infos_membres'));
+  infos = [];
+  s.forEach(d => { const x = d.data(); x.id = d.id; x.d = x.date?.toDate?.() || new Date(0); infos.push(x); });
+  infos.sort((a, b) => b.d - a.d);
+  listeInfos();
+}
+
+function listeInfos() {
+  if (!infos.length) { zoneInfos.innerHTML = '<div class="empty-state">Aucune info pour le moment.</div>'; return; }
+  zoneInfos.innerHTML = `<div class="table-wrap"><table class="blog-admin-table"><thead><tr><th>Titre</th><th>Date</th><th></th></tr></thead><tbody>${infos.map(x => `
+    <tr><td data-label="Titre"><strong>${esc(x.titre)}</strong><br><span class="blog-admin-info">${esc((x.texte || '').slice(0, 120))}${(x.texte || '').length > 120 ? '…' : ''}</span></td>
+    <td data-label="Mise en ligne">${dateLisible(x.d)}</td>
+    <td class="blog-admin-actions"><button class="btn-sm" data-info-modifier="${esc(x.id)}">Modifier</button><button class="btn-sm danger" data-info-supprimer="${esc(x.id)}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>`;
+  zoneInfos.querySelectorAll('[data-info-modifier]').forEach(b => b.addEventListener('click', () => editerInfo(b.dataset.infoModifier)));
+  zoneInfos.querySelectorAll('[data-info-supprimer]').forEach(b => b.addEventListener('click', () => supprimerInfo(b.dataset.infoSupprimer)));
+}
+
+function editerInfo(id) {
+  const x = id ? infos.find(i => i.id === id) : { titre: '', texte: '', d: new Date() };
+  if (!x) return;
+  zoneInfos.innerHTML = `<button class="btn-sm" id="infoRetour">← Retour à la liste</button>
+  <h3 style="margin:14px 0 8px">${id ? 'Modifier l\'info' : 'Nouvelle info pour les membres'}</h3>
+  <div class="field"><label for="in-titre">Titre</label><input id="in-titre" maxlength="200" value="${esc(x.titre)}"></div>
+  <div class="field"><label for="in-date">Date (heure de Bruxelles)</label><input id="in-date" type="datetime-local" value="${versChamp(x.d)}"></div>
+  <div class="field"><label for="in-texte">Texte <span class="hint">(une ligne vide sépare deux paragraphes)</span></label><textarea id="in-texte" rows="12" maxlength="20000">${esc(x.texte)}</textarea></div>
+  <p class="blog-admin-msg" id="infoMsg" role="status"></p>
+  <div class="modal-actions"><button class="btn-sm" id="infoAnnuler">Annuler</button><button class="btn-sm primary" id="infoEnregistrer">Enregistrer</button></div>`;
+  zoneInfos.querySelector('#infoRetour').onclick = zoneInfos.querySelector('#infoAnnuler').onclick = listeInfos;
+  zoneInfos.querySelector('#infoEnregistrer').onclick = async () => {
+    const titre = zoneInfos.querySelector('#in-titre').value.trim(), texte = zoneInfos.querySelector('#in-texte').value.trim(), dv = zoneInfos.querySelector('#in-date').value;
+    const msg = zoneInfos.querySelector('#infoMsg');
+    if (!titre || !texte || !dv) { msg.textContent = 'Merci de compléter le titre, la date et le texte.'; msg.className = 'blog-admin-msg erreur'; return; }
+    const donnees = { titre, texte, date: depuisChamp(dv), auteur };
+    try {
+      if (id) await setDoc(doc(db, 'infos_membres', id), donnees);
+      else await addDoc(collection(db, 'infos_membres'), donnees);
+      await chargerInfos();
+    } catch (e) { msg.textContent = 'Enregistrement refusé (' + (e.code || 'erreur') + ').'; msg.className = 'blog-admin-msg erreur'; }
+  };
+}
+
+async function supprimerInfo(id) {
+  const x = infos.find(i => i.id === id); if (!x) return;
+  if (!confirm(`Supprimer définitivement l'info « ${x.titre} » ?`)) return;
+  try { await deleteDoc(doc(db, 'infos_membres', id)); infos = infos.filter(i => i.id !== id); listeInfos(); }
+  catch (e) { alert('Suppression refusée (' + (e.code || 'erreur') + ').'); }
+}
+
 onAuthStateChanged(auth, async user => {
   if (!user || !btn) return;
   const m = await getDoc(doc(db, 'membres', user.uid));
-  if (!m.exists() || m.data().role !== 'superadmin') return; // l'Admin ne voit pas l'onglet
+  if (!m.exists() || !['admin', 'superadmin'].includes(m.data().role)) { btn.classList.add('hidden'); return; }
+  auteur = m.data().prenom || (m.data().role === 'superadmin' ? 'Super admin' : 'Admin');
   btn.classList.remove('hidden');
-  let charge = false;
+  let charge = false, infosPromesse = null;
+  const assurerInfos = () => infosPromesse || (infosPromesse = chargerInfos().catch(() => { zoneInfos.innerHTML = '<div class="empty-state">Lecture impossible.</div>'; }));
   btn.addEventListener('click', () => { if (!charge) { charge = true; charger().catch(() => { zone.innerHTML = '<div class="empty-state">Lecture impossible.</div>'; }); } });
+  document.querySelector('.subtab-btn[data-sub="infosmembres"]')?.addEventListener('click', assurerInfos);
+  document.getElementById('infosNouveau')?.addEventListener('click', async () => { await assurerInfos(); editerInfo(null); });
 });
