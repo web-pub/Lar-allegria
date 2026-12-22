@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-064 -->
+<!-- Projet : Larallegria — Version V01-065 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,8 +22,8 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-064">
-<link rel="stylesheet" href="assets/app.css?v=V01-064">
+<link rel="stylesheet" href="assets/style.css?v=V01-065">
+<link rel="stylesheet" href="assets/app.css?v=V01-065">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -50,8 +50,28 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SportsActivityLocation",
+ "@id": "https://web-pub.github.io/Lar-allegria/#organisation",
+ "name": "Lar'Allegria by Lara Rossoux",
+ "alternateName": "Lar'Allegria",
+ "url": "https://web-pub.github.io/Lar-allegria/",
+ "logo": "https://web-pub.github.io/Lar-allegria/assets/logo.png",
+ "telephone": "+32497639618",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Rue Mahay 66",
+  "postalCode": "4460",
+  "addressLocality": "Grâce-Hollogne",
+  "addressCountry": "BE"
+ }
+}
+</script>
 </head>
 <body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
   <div class="header-inner">
@@ -74,6 +94,7 @@
     </nav>
   </div>
 </header>
+<main id="contenu">
 
 <section class="page-hero">
   <div class="container">
@@ -88,7 +109,7 @@
 
 
 <section>
-  <div class="container" style="max-width: 760px;">
+  <div class="container larg-760">
     <div class="app-panel">
 
       <div class="form-success" id="formSuccess">
@@ -98,9 +119,9 @@
 
       <form id="inscriptionForm">
 
-        <h3>Type de membre</h3>
-        <p style="color:var(--terre); font-size:0.85rem; margin-bottom:10px;">Choisissez la formule qui correspond à votre situation.</p>
-        <div class="membre-check-list" style="margin-bottom:20px;">
+        <h2 class="titre-h3">Type de membre</h2>
+        <p class="note-aide">Choisissez la formule qui correspond à votre situation.</p>
+        <div class="membre-check-list mb-20">
           <label class="membre-check-row">
             <input type="radio" name="typeMembre" value="cours" checked>
             <span><strong>Membre "cours"</strong> — je viens suivre des cours de dressage d'une heure sur les chevaux du club</span>
@@ -115,120 +136,122 @@
           </label>
         </div>
 
-        <h3>Vos coordonnées</h3>
+        <h2 class="titre-h3">Vos coordonnées</h2>
         <div class="form-grid">
-          <div class="field"><label>Prénom *</label><input id="ins-prenom" required></div>
-          <div class="field"><label>Nom *</label><input id="ins-nom" required></div>
+          <div class="field"><label for="ins-prenom">Prénom *</label><input id="ins-prenom" required></div>
+          <div class="field"><label for="ins-nom">Nom *</label><input id="ins-nom" required></div>
         </div>
         <div class="form-grid">
-          <div class="field"><label>Date de naissance *</label><input type="date" id="ins-naissance" required></div>
-          <div class="field"><label>Téléphone / GSM *</label><input type="tel" id="ins-telephone" placeholder="ex: 0470 00 00 00" required></div>
+          <div class="field"><label for="ins-naissance">Date de naissance *</label><input type="date" id="ins-naissance" required></div>
+          <div class="field"><label for="ins-telephone">Téléphone / GSM *</label><input type="tel" id="ins-telephone" placeholder="ex: 0470 00 00 00" required></div>
         </div>
-        <div class="field"><label>E-mail *</label><input type="email" id="ins-email" required></div>
+        <div class="field"><label for="ins-email">E-mail *</label><input type="email" id="ins-email" required></div>
         <div class="form-grid">
-          <div class="field"><label>Adresse (rue, numéro) *</label><input id="ins-rue" required></div>
-          <div class="field"><label>Code postal *</label><input id="ins-cp" required></div>
+          <div class="field"><label for="ins-rue">Adresse (rue, numéro) *</label><input id="ins-rue" required></div>
+          <div class="field"><label for="ins-cp">Code postal *</label><input id="ins-cp" required></div>
         </div>
-        <div class="field"><label>Ville *</label><input id="ins-ville" required></div>
+        <div class="field"><label for="ins-ville">Ville *</label><input id="ins-ville" required></div>
 
-        <h3 style="margin-top:20px;">Vos identifiants de connexion</h3>
-        <p style="color:var(--terre); font-size:0.85rem; margin-bottom:10px;">Choisissez l'identifiant que vous utiliserez pour vous connecter à votre espace membre. Une fois votre inscription validée, Lara vous communiquera un mot de passe par défaut, que vous changerez à votre première connexion.</p>
+        <h2 class="titre-h3 espace-haut">Vos identifiants de connexion</h2>
+        <p class="note-aide">Choisissez l'identifiant que vous utiliserez pour vous connecter à votre espace membre. Une fois votre inscription validée, Lara vous communiquera un mot de passe par défaut, que vous changerez à votre première connexion.</p>
         <div class="form-grid">
           <div class="field">
-            <label>Identifiant souhaité * <span class="hint">— lettres et chiffres uniquement</span></label>
+            <label for="ins-identifiant">Identifiant souhaité * <span class="hint">— lettres et chiffres uniquement</span></label>
             <input id="ins-identifiant" required>
           </div>
         </div>
 
-        <h3 style="margin-top:20px;">Contact d'urgence</h3>
+        <h3 class="mt-20">Contact d'urgence</h3>
         <div class="form-grid">
-          <div class="field"><label>Nom *</label><input id="ins-urgenceNom" required></div>
-          <div class="field"><label>Lien de parenté</label><input id="ins-urgenceLien" placeholder="ex: parent, conjoint..."></div>
+          <div class="field"><label for="ins-urgenceNom">Nom *</label><input id="ins-urgenceNom" required></div>
+          <div class="field"><label for="ins-urgenceLien">Lien de parenté</label><input id="ins-urgenceLien" placeholder="ex: parent, conjoint..."></div>
         </div>
-        <div class="field"><label>Téléphone *</label><input type="tel" id="ins-urgenceTelephone" required></div>
+        <div class="field"><label for="ins-urgenceTelephone">Téléphone *</label><input type="tel" id="ins-urgenceTelephone" required></div>
 
-        <h3 style="margin-top:20px;">Équitation</h3>
+        <h3 class="mt-20">Équitation</h3>
         <div class="form-grid">
           <div class="field">
-            <label>Niveau</label>
+            <label for="ins-niveau">Niveau</label>
             <select id="ins-niveau">
               <option value="debutant">Débutant(e)</option>
               <option value="intermediaire">Intermédiaire</option>
               <option value="confirme">Confirmé(e)</option>
             </select>
           </div>
-          <div class="field"><label>Certificat médical — date</label><input type="date" id="ins-certifDate"></div>
+          <div class="field"><label for="ins-certifDate">Certificat médical — date</label><input type="date" id="ins-certifDate"></div>
         </div>
-        <div class="field"><label>Expérience équestre (facultatif)</label><textarea id="ins-experience" rows="3" placeholder="Depuis combien de temps montez-vous, dans quel(s) club(s), quel niveau de compétition éventuel..."></textarea></div>
+        <div class="field"><label for="ins-experience">Expérience équestre (facultatif)</label><textarea id="ins-experience" rows="3" placeholder="Depuis combien de temps montez-vous, dans quel(s) club(s), quel niveau de compétition éventuel..."></textarea></div>
 
-        <h3 style="margin-top:20px;">Assurance RC familiale</h3>
+        <h3 class="mt-20">Assurance RC familiale</h3>
         <div class="form-grid">
-          <div class="field"><label>Compagnie</label><input id="ins-rcCompagnie"></div>
-          <div class="field"><label>N° de police</label><input id="ins-rcNumero"></div>
+          <div class="field"><label for="ins-rcCompagnie">Compagnie</label><input id="ins-rcCompagnie"></div>
+          <div class="field"><label for="ins-rcNumero">N° de police</label><input id="ins-rcNumero"></div>
         </div>
-        <div class="field" style="max-width:220px;"><label>Échéance</label><input type="month" id="ins-rcEcheance"></div>
+        <div class="field larg-220"><label for="ins-rcEcheance">Échéance</label><input type="month" id="ins-rcEcheance"></div>
 
         <div id="zoneCheval" class="hidden">
-          <h3 style="margin-top:20px;">Cheval en demi-pension</h3>
-          <p style="color:var(--terre); font-size:0.85rem; margin-bottom:10px;">Les chevaux appartiennent à l'écurie. Si vous savez déjà quel cheval vous sera confié, vous pouvez renseigner ses informations ci-dessous — sinon, laissez cette section vide, Lara la complétera avec vous lors de l'attribution. Vous pourrez aussi compléter ces informations plus tard depuis votre espace membre.</p>
+          <h3 class="mt-20">Cheval en demi-pension</h3>
+          <p class="note-aide">Les chevaux appartiennent à l'écurie. Si vous savez déjà quel cheval vous sera confié, vous pouvez renseigner ses informations ci-dessous — sinon, laissez cette section vide, Lara la complétera avec vous lors de l'attribution. Vous pourrez aussi compléter ces informations plus tard depuis votre espace membre.</p>
           <div class="form-grid">
-            <div class="field"><label>Nom du cheval</label><input id="ins-chevalNom"></div>
-            <div class="field"><label>Race</label><input id="ins-chevalRace"></div>
+            <div class="field"><label for="ins-chevalNom">Nom du cheval</label><input id="ins-chevalNom"></div>
+            <div class="field"><label for="ins-chevalRace">Race</label><input id="ins-chevalRace"></div>
           </div>
           <div class="form-grid">
-            <div class="field"><label>Robe</label><input id="ins-chevalRobe"></div>
-            <div class="field"><label>Date de naissance</label><input type="date" id="ins-chevalNaissance"></div>
+            <div class="field"><label for="ins-chevalRobe">Robe</label><input id="ins-chevalRobe"></div>
+            <div class="field"><label for="ins-chevalNaissance">Date de naissance</label><input type="date" id="ins-chevalNaissance"></div>
           </div>
           <div class="form-grid">
-            <div class="field"><label>Sexe</label>
+            <div class="field"><label for="ins-chevalSexe">Sexe</label>
               <select id="ins-chevalSexe">
                 <option value="hongre">Hongre</option>
                 <option value="jument">Jument</option>
                 <option value="etalon">Étalon</option>
               </select>
             </div>
-            <div class="field"><label>N° de puce</label><input id="ins-chevalPuce"></div>
+            <div class="field"><label for="ins-chevalPuce">N° de puce</label><input id="ins-chevalPuce"></div>
           </div>
           <div class="form-grid">
-            <div class="field"><label>Vétérinaire traitant</label><input id="ins-chevalVeto"></div>
-            <div class="field"><label>Maréchal-ferrant</label><input id="ins-chevalMarechal"></div>
+            <div class="field"><label for="ins-chevalVeto">Vétérinaire traitant</label><input id="ins-chevalVeto"></div>
+            <div class="field"><label for="ins-chevalMarechal">Maréchal-ferrant</label><input id="ins-chevalMarechal"></div>
           </div>
           <div class="form-grid">
-            <div class="field"><label>Dernier vaccin grippe</label><input type="date" id="ins-vaccinGrippe"></div>
-            <div class="field"><label>Dernier vaccin tétanos</label><input type="date" id="ins-vaccinTetanos"></div>
+            <div class="field"><label for="ins-vaccinGrippe">Dernier vaccin grippe</label><input type="date" id="ins-vaccinGrippe"></div>
+            <div class="field"><label for="ins-vaccinTetanos">Dernier vaccin tétanos</label><input type="date" id="ins-vaccinTetanos"></div>
           </div>
-          <div class="field"><label>Alimentation particulière / allergies</label><textarea id="ins-chevalAlimentation" rows="2"></textarea></div>
+          <div class="field"><label for="ins-chevalAlimentation">Alimentation particulière / allergies</label><textarea id="ins-chevalAlimentation" rows="2"></textarea></div>
         </div>
 
-        <h3 style="margin-top:20px;">Consentements</h3>
-        <label class="membre-check-row" style="margin-bottom:8px;">
+        <h3 class="mt-20">Consentements</h3>
+        <label class="membre-check-row mb-8">
           <input type="checkbox" id="ins-droitImage">
           <span>J'autorise Lar'Allegria by Lara Rossoux à utiliser des photos/vidéos de moi (et de mon cheval le cas échéant) prises au club à des fins de communication (site, réseaux sociaux).</span>
         </label>
-        <label class="membre-check-row" style="margin-bottom:8px;">
+        <label class="membre-check-row mb-8">
           <input type="checkbox" id="ins-certifAptitude">
           <span>Je certifie être apte à la pratique de l'équitation (ou avoir un certificat médical en règle).</span>
         </label>
         <label class="membre-check-row">
           <input type="checkbox" id="ins-cgv" required>
-          <span>J'ai pris connaissance des <a href="cgv.html" target="_blank" style="color:var(--rouge-dark);">conditions générales</a> et de la <a href="confidentialite.html" target="_blank" style="color:var(--rouge-dark);">politique de confidentialité</a> et je les accepte. *</span>
+          <span>J'ai pris connaissance des <a href="cgv.html" target="_blank" class="texte-rouge">conditions générales</a> et de la <a href="confidentialite.html" target="_blank" class="texte-rouge">politique de confidentialité</a> et je les accepte. *</span>
         </label>
 
-        <button type="submit" class="btn btn-primary" style="margin-top:22px;" id="ins-submit">Envoyer ma demande d'inscription</button>
+        <button type="submit" class="btn btn-primary mt-22" id="ins-submit">Envoyer ma demande d'inscription</button>
       </form>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Lar'Allegria by Lara Rossoux</h4>
+        <h2 class="footer-titre">Lar'Allegria by Lara Rossoux</h2>
         <p>École équestre ASBL proposant école d'équitation, cours de dressage, écurie privée, stages et spectacles équestres à Grâce-Hollogne.</p>
       </div>
       <div>
-        <h4>Navigation</h4>
+        <h2 class="footer-titre">Navigation</h2>
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="club.html">Le Club</a></li>
@@ -246,7 +269,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2 class="footer-titre">Contact</h2>
         <ul>
           <li><a href="tel:+32497639618">0497 63 96 18</a></li>
           <li><a href="mailto:lara.rossoux@hotmail.com">lara.rossoux@hotmail.com</a></li>
@@ -261,13 +284,13 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-064</span>
+      <span>Site V01-065</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=V01-064" defer></script>
+<script src="assets/nav.js?v=V01-065" defer></script>
 <script type="module">
   import { db, collection, addDoc, serverTimestamp, identifiantValide, motDePasseValide } from "./assets/firebase-config.js";
 
@@ -362,7 +385,7 @@
     submitBtn.textContent = 'Envoyer ma demande d\'inscription';
   });
 </script>
-<script src="assets/protection.js?v=V01-064" defer></script>
-<a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a>
+<script src="assets/protection.js?v=V01-065" defer></script>
+<aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

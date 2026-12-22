@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-064 -->
+<!-- Projet : Larallegria — Version V01-065 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,8 +22,8 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-064">
-<link rel="stylesheet" href="assets/app.css?v=V01-064">
+<link rel="stylesheet" href="assets/style.css?v=V01-065">
+<link rel="stylesheet" href="assets/app.css?v=V01-065">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -50,8 +50,28 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SportsActivityLocation",
+ "@id": "https://web-pub.github.io/Lar-allegria/#organisation",
+ "name": "Lar'Allegria by Lara Rossoux",
+ "alternateName": "Lar'Allegria",
+ "url": "https://web-pub.github.io/Lar-allegria/",
+ "logo": "https://web-pub.github.io/Lar-allegria/assets/logo.png",
+ "telephone": "+32497639618",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Rue Mahay 66",
+  "postalCode": "4460",
+  "addressLocality": "Grâce-Hollogne",
+  "addressCountry": "BE"
+ }
+}
+</script>
 </head>
 <body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
   <div class="header-inner">
@@ -74,6 +94,7 @@
     </nav>
   </div>
 </header>
+<main id="contenu">
 
 <section class="page-hero">
   <div class="container">
@@ -87,35 +108,37 @@
 
 
 <section>
-  <div class="container" style="max-width: 780px;">
+  <div class="container larg-780">
     <div id="zoneLivreOrPublic">
       <div class="empty-state">Chargement du livre d'or...</div>
     </div>
 
-    <div class="info-block" style="margin-top: 30px;">
+    <div class="info-block mt-30">
       <h2>Laisser un mot</h2>
-      <p style="margin-bottom: 16px;">Votre message sera relu par Lara avant publication — il apparaîtra ici sous peu.</p>
+      <p class="mb-16">Votre message sera relu par Lara avant publication — il apparaîtra ici sous peu.</p>
       <form id="livreOrForm">
-        <div class="field"><label>Votre nom *</label><input id="lo-nom" required maxlength="60"></div>
-        <div class="field"><label>Votre message *</label><textarea id="lo-message" rows="4" required maxlength="600" spellcheck="true" lang="fr"></textarea></div>
+        <div class="field"><label for="lo-nom">Votre nom *</label><input id="lo-nom" required maxlength="60"></div>
+        <div class="field"><label for="lo-message">Votre message *</label><textarea id="lo-message" rows="4" required maxlength="600" spellcheck="true" lang="fr"></textarea></div>
         <input type="text" id="lo-siteweb" name="siteweb" autocomplete="off" tabindex="-1" style="position:absolute; left:-9999px;" aria-hidden="true">
         <div id="loSuccess" class="banner-alert" style="display:none; margin-top:10px;">Merci ! Votre message a bien été envoyé et sera publié après relecture.</div>
         <div id="loError" class="banner-alert danger" style="display:none; margin-top:10px;"></div>
-        <button type="submit" class="btn btn-primary" id="lo-submit" style="margin-top:10px;">Envoyer mon message</button>
+        <button type="submit" class="btn btn-primary mt-10" id="lo-submit">Envoyer mon message</button>
       </form>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Lar'Allegria by Lara Rossoux</h4>
+        <h2 class="footer-titre">Lar'Allegria by Lara Rossoux</h2>
         <p>École équestre familiale à Grâce-Hollogne — dressage, demi-pension, stages et spectacles.</p>
       </div>
       <div>
-        <h4>Navigation</h4>
+        <h2 class="footer-titre">Navigation</h2>
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="club.html">Le Club</a></li>
@@ -133,7 +156,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2 class="footer-titre">Contact</h2>
         <ul>
           <li><a href="tel:+32497639618">0497 63 96 18</a></li>
           <li><a href="mailto:lara.rossoux@hotmail.com">lara.rossoux@hotmail.com</a></li>
@@ -148,13 +171,13 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-064</span>
+      <span>Site V01-065</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=V01-064" defer></script>
+<script src="assets/nav.js?v=V01-065" defer></script>
 <script type="module">
   import { db, collection, getDocs, addDoc, serverTimestamp, linkify } from "./assets/firebase-config.js";
 
@@ -184,9 +207,9 @@
       }
 
       zone.innerHTML = messages.map(m => `
-        <div class="info-block" style="margin-bottom:16px;">
-          <p style="white-space:pre-line;">${linkify(m.message || '')}</p>
-          <p class="mc-meta" style="margin-top:8px;">— <strong>${escapeHtml(m.nom || '')}</strong>, le ${formatDateFr(m.date)}</p>
+        <div class="info-block mb-16">
+          <p class="texte-lignes">${linkify(m.message || '')}</p>
+          <p class="mc-meta mt-8">— <strong>${escapeHtml(m.nom || '')}</strong>, le ${formatDateFr(m.date)}</p>
         </div>`).join('');
     } catch (err) {
       zone.innerHTML = '<div class="empty-state">Le livre d\'or n\'est pas disponible pour le moment.</div>';
@@ -240,7 +263,7 @@
     });
   }, 8000);
 </script>
-<script src="assets/protection.js?v=V01-064" defer></script>
-<a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a>
+<script src="assets/protection.js?v=V01-065" defer></script>
+<aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

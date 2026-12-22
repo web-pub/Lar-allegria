@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-064
+// Projet : Larallegria — Version V01-065
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
@@ -8,7 +8,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, avertissementMdp, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-064';
+const VERSION_SITE = 'V01-065';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Date lisible : « Dimanche 27/09/2026 »
@@ -52,7 +52,7 @@ onAuthStateChanged(auth, async (user) => {
   membreUid = user.uid;
   membreData = mDoc.data();
 
-  // V01-064 : changement de mot de passe obligatoire chaque trimestre.
+  // V01-065 : changement de mot de passe obligatoire chaque trimestre.
   if (doitChangerMdp(membreData)) {
     ouvrirChangementObligatoire('Mot de passe actuel oublié ? Contactez Lara au <a href="tel:+32497639618">0497 63 96 18</a> : elle vous aidera à en obtenir un nouveau.', membreData.mdpAChanger === true);
   } else {

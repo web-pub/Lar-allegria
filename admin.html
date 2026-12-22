@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-064 -->
+<!-- Projet : Larallegria — Version V01-065 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,18 +11,18 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-064">
-<link rel="stylesheet" href="assets/app.css?v=V01-064">
+<link rel="stylesheet" href="assets/style.css?v=V01-065">
+<link rel="stylesheet" href="assets/app.css?v=V01-065">
 </head>
 <body class="app-body">
 
-<div class="app-topbar">
-  <div class="app-title">Bonjour <span id="adminNom">Lara</span> <small>Espace administrateur · <span id="versionTag" style="opacity:0.6;"></span></small></div>
+<header class="app-topbar">
+  <h1 class="app-title">Bonjour <span id="adminNom">Lara</span> <small>Espace administrateur · <span id="versionTag" class="version-discrete"></span></small></h1>
   <div style="display:flex; align-items:center; gap:8px;">
     <button class="btn-sm" id="logoutBtn" style="background:transparent; border-color:rgba(255,255,255,0.4); color:#fff;">Déconnexion</button>
     <a class="app-home-link" href="index.html" title="Retour au site" aria-label="Retour au site"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
   </div>
-</div>
+</header>
 
 <main class="app-main">
 
@@ -100,8 +100,8 @@
       <div id="wrapHistoriqueResa" class="hidden">
         <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Retrouve qui est venu (ou doit venir) sur n'importe quelle période, passée ou future — utile en cas de contrôle. Exporte le résultat en Excel.</p>
         <div class="form-grid">
-          <div class="field"><label>Du</label><input type="date" id="hr-dateDebut"></div>
-          <div class="field"><label>Au</label><input type="date" id="hr-dateFin"></div>
+          <div class="field"><label for="hr-dateDebut">Du</label><input type="date" id="hr-dateDebut"></div>
+          <div class="field"><label for="hr-dateFin">Au</label><input type="date" id="hr-dateFin"></div>
         </div>
         <div style="display:flex; gap:8px; margin-bottom:14px;">
           <button class="btn-sm primary" id="btnRechercherHistorique">Rechercher</button>
@@ -178,7 +178,7 @@
     <div class="app-panel">
       <h3>Compte bancaire du club (pour les virements)</h3>
       <div class="form-grid">
-        <div class="field"><label>IBAN</label><input id="act-iban" placeholder="ex: BE00 0000 0000 0000"></div>
+        <div class="field"><label for="act-iban">IBAN</label><input id="act-iban" placeholder="ex: BE00 0000 0000 0000"></div>
       </div>
       <button class="btn-sm" id="btnSauverIban">Enregistrer</button>
     </div>
@@ -296,7 +296,7 @@
         </div>
       </div>
       <div class="field" style="max-width:260px; margin-top:10px;">
-        <label>Solde de départ au 1er janvier (€)</label>
+        <label for="lc-soldeDepart">Solde de départ au 1er janvier (€)</label>
         <input type="number" step="0.01" id="lc-soldeDepart">
         <button class="btn-sm" id="btnSauverSoldeDepart" style="margin-top:6px;">Enregistrer le solde de départ</button>
       </div>
@@ -342,9 +342,9 @@
       <div id="wrapPlanComptable" class="hidden">
         <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Les comptes disponibles au moment d'encoder une écriture (numéro + intitulé). Ajoutes-en un nouveau ici, il apparaîtra ensuite dans la liste déroulante d'encodage.</p>
         <div class="form-grid">
-          <div class="field"><label>Numéro de compte</label><input id="pc-numero" placeholder="ex: 604000"></div>
-          <div class="field"><label>Intitulé</label><input id="pc-nom" placeholder="ex: Achats fournitures"></div>
-          <div class="field"><label>% déductible <span class="hint">— ex: 50 pour "Cadeaux (50%)"</span></label><input type="number" id="pc-deductible" min="0" max="100" value="100"></div>
+          <div class="field"><label for="pc-numero">Numéro de compte</label><input id="pc-numero" placeholder="ex: 604000"></div>
+          <div class="field"><label for="pc-nom">Intitulé</label><input id="pc-nom" placeholder="ex: Achats fournitures"></div>
+          <div class="field"><label for="pc-deductible">% déductible <span class="hint">— ex: 50 pour "Cadeaux (50%)"</span></label><input type="number" id="pc-deductible" min="0" max="100" value="100"></div>
         </div>
         <button class="btn-sm primary" id="btnAjouterCompte">+ Ajouter ce compte</button>
         <div class="data-list" id="listePlanComptable" style="margin-top:14px;"></div>
@@ -381,7 +381,7 @@
       <div id="wrapCategoriesRecettes" class="hidden">
         <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Les catégories disponibles pour ventiler la recette d'un jour (abonnement, cours sans abonnement, cotisation, sponsor...). Ajoutes-en autant que tu veux.</p>
         <div class="form-grid">
-          <div class="field"><label>Nom de la catégorie</label><input id="cr-nom" placeholder="ex: Sponsor"></div>
+          <div class="field"><label for="cr-nom">Nom de la catégorie</label><input id="cr-nom" placeholder="ex: Sponsor"></div>
         </div>
         <button class="btn-sm primary" id="btnAjouterCategorieRecette">+ Ajouter cette catégorie</button>
         <button class="btn-sm" id="btnInitCategoriesRecettes" style="margin-left:8px;">Initialiser les catégories de base</button>
@@ -401,10 +401,10 @@
       <div class="login-error" id="pwError"></div>
       <div class="form-success" id="pwSuccess"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg> Mot de passe modifié.</div>
       <div class="form-grid">
-        <div class="field"><label>Mot de passe actuel</label><input type="password" id="pw-actuel" autocomplete="current-password"></div>
-        <div class="field"><label>Nouveau mot de passe</label><input type="password" id="pw-nouveau" autocomplete="new-password"></div>
+        <div class="field"><label for="pw-actuel">Mot de passe actuel</label><input type="password" id="pw-actuel" autocomplete="current-password"></div>
+        <div class="field"><label for="pw-nouveau">Nouveau mot de passe</label><input type="password" id="pw-nouveau" autocomplete="new-password"></div>
       </div>
-      <div class="field" style="max-width:220px;"><label>Confirmer le nouveau</label><input type="password" id="pw-confirme" autocomplete="new-password"></div>
+      <div class="field" style="max-width:220px;"><label for="pw-confirme">Confirmer le nouveau</label><input type="password" id="pw-confirme" autocomplete="new-password"></div>
       <button class="btn-sm primary" id="btnChangerMotDePasse">Changer mon mot de passe</button>
     </div>
     <div class="app-panel">
@@ -417,22 +417,22 @@
       <h2>Jours fermés / horaires exceptionnels</h2>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Pour un jour précis, ou une période complète (ex : vacances, maladie), qui déroge aux horaires habituels ci-dessus — sans toucher à la grille hebdomadaire normale. Utile pour bloquer une période sans que les créneaux ne redeviennent "libres".</p>
       <div class="form-grid">
-        <div class="field"><label>Du</label><input type="date" id="exc-date"></div>
-        <div class="field"><label>Au <span class="hint">— optionnel, pour bloquer toute une période</span></label><input type="date" id="exc-dateFin"></div>
+        <div class="field"><label for="exc-date">Du</label><input type="date" id="exc-date"></div>
+        <div class="field"><label for="exc-dateFin">Au <span class="hint">— optionnel, pour bloquer toute une période</span></label><input type="date" id="exc-dateFin"></div>
       </div>
-      <div class="field"><label>Statut</label>
+      <div class="field"><label for="exc-statut">Statut</label>
         <select id="exc-statut">
           <option value="ferme">Fermé sur cette période</option>
           <option value="horaire">Horaire spécial</option>
         </select>
       </div>
-      <div class="field"><label>Motif <span class="hint">— optionnel, repris dans le message envoyé aux membres</span></label>
+      <div class="field"><label for="exc-motif">Motif <span class="hint">— optionnel, repris dans le message envoyé aux membres</span></label>
         <input type="text" id="exc-motif" maxlength="60" list="exc-motifs" placeholder="ex : Vacances">
         <datalist id="exc-motifs"><option value="Vacances"><option value="Concours"><option value="Météo"><option value="Travaux"><option value="Maladie"></datalist>
       </div>
       <div class="form-grid" id="exc-horaireZone" style="display:none;">
-        <div class="field"><label>Ouverture</label><input type="time" id="exc-heureDebut"></div>
-        <div class="field"><label>Fermeture</label><input type="time" id="exc-heureFin"></div>
+        <div class="field"><label for="exc-heureDebut">Ouverture</label><input type="time" id="exc-heureDebut"></div>
+        <div class="field"><label for="exc-heureFin">Fermeture</label><input type="time" id="exc-heureFin"></div>
       </div>
       <button class="btn-sm primary" id="btnAjouterException">Enregistrer cette exception</button>
       <div class="data-list" id="listeExceptions" style="margin-top:14px;"></div>
@@ -443,20 +443,20 @@
       <h2>Textes des pages publiques</h2>
       <p style="color:var(--terre); font-size:0.85rem; margin-bottom:14px;">Modifie les textes affichés sur le site. Laisse un champ vide pour garder le texte par défaut.</p>
       <h3>Accueil</h3>
-      <div class="field"><label>Titre principal</label><textarea id="ct-heroTitre" rows="2" spellcheck="true" lang="fr"></textarea></div>
-      <div class="field"><label>Texte d'introduction</label><textarea id="ct-heroTexte" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-heroTitre">Titre principal</label><textarea id="ct-heroTitre" rows="2" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-heroTexte">Texte d'introduction</label><textarea id="ct-heroTexte" rows="3" spellcheck="true" lang="fr"></textarea></div>
       <h3 style="margin-top:18px;">Le Club</h3>
-      <div class="field"><label>"Notre philosophie" — premier paragraphe</label><textarea id="ct-clubIntro" rows="3" spellcheck="true" lang="fr"></textarea></div>
-      <div class="field"><label>"Ce que propose le club" — paragraphe</label><textarea id="ct-clubOffre" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-clubIntro">"Notre philosophie" — premier paragraphe</label><textarea id="ct-clubIntro" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-clubOffre">"Ce que propose le club" — paragraphe</label><textarea id="ct-clubOffre" rows="3" spellcheck="true" lang="fr"></textarea></div>
       <h3 style="margin-top:18px;">Lara</h3>
-      <div class="field"><label>"Seule à bord, bien entourée" — premier paragraphe</label><textarea id="ct-laraBio" rows="3" spellcheck="true" lang="fr"></textarea></div>
-      <div class="field"><label>"Seule à bord, bien entourée" — second paragraphe</label><textarea id="ct-laraBio2" rows="3" spellcheck="true" lang="fr"></textarea></div>
-      <div class="field"><label>"Sa méthode" — paragraphe</label><textarea id="ct-laraMethode" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-laraBio">"Seule à bord, bien entourée" — premier paragraphe</label><textarea id="ct-laraBio" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-laraBio2">"Seule à bord, bien entourée" — second paragraphe</label><textarea id="ct-laraBio2" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-laraMethode">"Sa méthode" — paragraphe</label><textarea id="ct-laraMethode" rows="3" spellcheck="true" lang="fr"></textarea></div>
       <h3 style="margin-top:18px;">Activités</h3>
-      <div class="field"><label>"Membre cours ou membre demi-pension" — paragraphe</label><textarea id="ct-activitesIntro" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-activitesIntro">"Membre cours ou membre demi-pension" — paragraphe</label><textarea id="ct-activitesIntro" rows="3" spellcheck="true" lang="fr"></textarea></div>
       <h3 style="margin-top:18px;">Nous contacter</h3>
-      <div class="field"><label>"Nos cours" — paragraphe</label><textarea id="ct-contactCours" rows="3" spellcheck="true" lang="fr"></textarea></div>
-      <div class="field"><label>"Rejoindre le club" — paragraphe</label><textarea id="ct-contactRejoindre" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-contactCours">"Nos cours" — paragraphe</label><textarea id="ct-contactCours" rows="3" spellcheck="true" lang="fr"></textarea></div>
+      <div class="field"><label for="ct-contactRejoindre">"Rejoindre le club" — paragraphe</label><textarea id="ct-contactRejoindre" rows="3" spellcheck="true" lang="fr"></textarea></div>
       <button class="btn-sm primary" id="btnSauverContenu" style="margin-top:14px;">Enregistrer les textes</button>
     </div>
   </div>
@@ -487,11 +487,11 @@
             <div class="data-title">Restaurer des réservations annulées par erreur</div>
             <div class="data-sub">Remet en « validée » les réservations annulées par l'admin sur une période (ex : fermeture de piste enregistrée par erreur). Un aperçu est affiché avant de confirmer ; les membres sont prévenus.</div>
             <div class="form-grid" style="margin-top:8px;">
-              <div class="field"><label>Du</label><input type="date" id="rr-debut"></div>
-              <div class="field"><label>Au</label><input type="date" id="rr-fin"></div>
-              <div class="field"><label>Membre</label><select id="rr-membre"><option value="">Tous les membres</option></select></div>
+              <div class="field"><label for="rr-debut">Du</label><input type="date" id="rr-debut"></div>
+              <div class="field"><label for="rr-fin">Au</label><input type="date" id="rr-fin"></div>
+              <div class="field"><label for="rr-membre">Membre</label><select id="rr-membre"><option value="">Tous les membres</option></select></div>
             </div>
-            <label style="font-size:0.85rem;"><input type="checkbox" id="rr-seulementFermeture"> Seulement celles annulées par une fermeture (à cocher pour les annulations faites depuis V01-064)</label>
+            <label style="font-size:0.85rem;"><input type="checkbox" id="rr-seulementFermeture"> Seulement celles annulées par une fermeture (à cocher pour les annulations faites depuis V01-065)</label>
           </div>
           <div class="data-actions"><button class="btn-sm primary" id="btnRestaurerResa">Rechercher et restaurer</button></div>
         </div>
@@ -562,14 +562,14 @@
 
 </main>
 
-<div style="text-align:center; padding:14px 0 4px; font-size:0.72rem; color:var(--terre); opacity:0.6;">© 2026 Hélène Laruelle — Tous droits réservés · Site développé par Hélène Laruelle · Contenu sous la responsabilité de Lara Rossoux</div>
+<footer><div class="mention-copyright">© 2026 Hélène Laruelle — Tous droits réservés · Site développé par Hélène Laruelle · Contenu sous la responsabilité de Lara Rossoux</div></footer>
 
 <div id="modalZone"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script type="module" src="assets/app-admin.js?v=V01-064"></script>
-<script src="assets/tableaux-fiches.js?v=V01-064" defer></script>
-<script src="assets/modal-close.js?v=V01-064" defer></script>
-<script src="assets/protection.js?v=V01-064" defer></script>
+<script type="module" src="assets/app-admin.js?v=V01-065"></script>
+<script src="assets/tableaux-fiches.js?v=V01-065" defer></script>
+<script src="assets/modal-close.js?v=V01-065" defer></script>
+<script src="assets/protection.js?v=V01-065" defer></script>
 </body>
 </html>

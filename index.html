@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-064 -->
+<!-- Projet : Larallegria — Version V01-065 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-064">
+<link rel="stylesheet" href="assets/style.css?v=V01-065">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,11 +43,25 @@
   "url": "https://web-pub.github.io/Lar-allegria/",
   "image": "https://web-pub.github.io/Lar-allegria/assets/partage-lar-allegria.jpg",
   "logo": "https://web-pub.github.io/Lar-allegria/assets/logo.png",
-  "hasMap": "https://www.google.com/maps/search/?api=1&query=Lar%27Allegria%2C+Rue+Mahay+66%2C+4460+Gr%C3%A2ce-Hollogne"
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Lar%27Allegria%2C+Rue+Mahay+66%2C+4460+Gr%C3%A2ce-Hollogne",
+  "@id": "https://web-pub.github.io/Lar-allegria/#organisation"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "Lar'Allegria by Lara Rossoux",
+ "url": "https://web-pub.github.io/Lar-allegria/",
+ "inLanguage": "fr-BE",
+ "publisher": {
+  "@id": "https://web-pub.github.io/Lar-allegria/#organisation"
+ }
 }
 </script>
 </head>
 <body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
   <div class="header-inner">
@@ -70,6 +84,7 @@
     </nav>
   </div>
 </header>
+<main id="contenu">
 
 <section class="hero">
   <div class="hero-inner">
@@ -151,7 +166,7 @@
   <div class="container">
     <h2>Envie de rejoindre le club ?</h2>
     <p>Contactez-nous par téléphone ou par mail — Lara répond volontiers à toutes vos questions sur les cours et les inscriptions.</p>
-    <div class="contact-card" style="margin: 0 auto;">
+    <div class="contact-card centre-bloc">
       <div class="cc-side"><img src="assets/logo.webp" width="200" height="200" alt="Logo Lar'Allegria by Lara Rossoux"></div>
       <div class="cc-body">
         <h3>Lar'Allegria by Lara Rossoux</h3>
@@ -165,15 +180,17 @@
   </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Lar'Allegria by Lara Rossoux</h4>
+        <h2 class="footer-titre">Lar'Allegria by Lara Rossoux</h2>
         <p>École équestre ASBL proposant école d'équitation, cours de dressage, écurie privée, stages et spectacles équestres à Grâce-Hollogne.</p>
       </div>
       <div>
-        <h4>Navigation</h4>
+        <h2 class="footer-titre">Navigation</h2>
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="club.html">Le Club</a></li>
@@ -191,7 +208,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2 class="footer-titre">Contact</h2>
         <ul>
           <li><a href="tel:+32497639618">0497 63 96 18</a></li>
           <li><a href="mailto:lara.rossoux@hotmail.com">lara.rossoux@hotmail.com</a></li>
@@ -206,13 +223,13 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-064</span>
+      <span>Site V01-065</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=V01-064" defer></script>
+<script src="assets/nav.js?v=V01-065" defer></script>
 <script type="module">
   import { db, doc, getDoc } from "./assets/firebase-config.js";
   (async () => {
@@ -225,7 +242,7 @@
     } catch (err) { /* on garde le texte par défaut */ }
   })();
 </script>
-<script src="assets/protection.js?v=V01-064" defer></script>
-<a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a>
+<script src="assets/protection.js?v=V01-065" defer></script>
+<aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

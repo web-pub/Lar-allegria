@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-064 -->
+<!-- Projet : Larallegria — Version V01-065 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,18 +11,18 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-064">
-<link rel="stylesheet" href="assets/app.css?v=V01-064">
+<link rel="stylesheet" href="assets/style.css?v=V01-065">
+<link rel="stylesheet" href="assets/app.css?v=V01-065">
 </head>
 <body class="app-body">
 
-<div class="app-topbar">
-  <div class="app-title">Bonjour <span id="membreNom">...</span> <small>Espace membre — <span id="versionTag" style="opacity:0.6;"></span></small></div>
+<header class="app-topbar">
+  <h1 class="app-title">Bonjour <span id="membreNom">...</span> <small>Espace membre — <span id="versionTag" class="version-discrete"></span></small></h1>
   <div style="display:flex; align-items:center; gap:8px;">
     <button class="btn-sm" id="logoutBtn" style="background:transparent; border-color:rgba(255,255,255,0.4); color:#fff;">Déconnexion</button>
     <a class="app-home-link" href="index.html" title="Retour au site" aria-label="Retour au site"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
   </div>
-</div>
+</header>
 
 <main class="app-main">
 
@@ -72,11 +72,11 @@
       </p>
       <h3>Coordonnées</h3>
       <div class="form-grid">
-        <div class="field"><label>GSM</label><input id="mp-gsm" placeholder="ex: 0470 00 00 00"></div>
-        <div class="field"><label>E-mail</label><input type="email" id="mp-email" placeholder="ex: nom@exemple.be"></div>
+        <div class="field"><label for="mp-gsm">GSM</label><input id="mp-gsm" placeholder="ex: 0470 00 00 00"></div>
+        <div class="field"><label for="mp-email">E-mail</label><input type="email" id="mp-email" placeholder="ex: nom@exemple.be"></div>
       </div>
-      <div class="field"><label>Adresse postale</label><input id="mp-adresse" placeholder="rue, numéro, code postal, ville"></div>
-      <div class="field"><label>Niveau d'équitation</label>
+      <div class="field"><label for="mp-adresse">Adresse postale</label><input id="mp-adresse" placeholder="rue, numéro, code postal, ville"></div>
+      <div class="field"><label for="mp-niveau">Niveau d'équitation</label>
         <select id="mp-niveau">
           <option value="debutant">Débutant(e)</option>
           <option value="intermediaire">Intermédiaire</option>
@@ -85,22 +85,22 @@
       </div>
 
       <h3 style="margin-top:18px;">Mon cheval préféré</h3>
-      <div class="field"><label>Cheval souhaité par défaut <span class="hint">— proposé automatiquement à chaque nouveau cours ; Lara valide selon les disponibilités (vous pouvez le changer cours par cours)</span></label>
+      <div class="field"><label for="mp-chevalPrefere">Cheval souhaité par défaut <span class="hint">— proposé automatiquement à chaque nouveau cours ; Lara valide selon les disponibilités (vous pouvez le changer cours par cours)</span></label>
         <select id="mp-chevalPrefere"><option value="">Pas de préférence</option></select>
       </div>
       <label style="display:flex; gap:8px; align-items:center; font-size:0.9rem;"><input type="checkbox" id="mp-chevalAppliquer"> Appliquer aussi à mes prochains cours qui n'ont pas encore de cheval souhaité</label>
 
       <h3 style="margin-top:18px;">Contact d'urgence</h3>
       <div class="form-grid">
-        <div class="field"><label>Nom</label><input id="mp-urgenceNom"></div>
-        <div class="field"><label>Téléphone</label><input id="mp-urgenceTelephone"></div>
+        <div class="field"><label for="mp-urgenceNom">Nom</label><input id="mp-urgenceNom"></div>
+        <div class="field"><label for="mp-urgenceTelephone">Téléphone</label><input id="mp-urgenceTelephone"></div>
       </div>
 
       <h3 style="margin-top:18px;">Assurance RC familiale</h3>
       <div class="form-grid">
-        <div class="field"><label>Compagnie</label><input id="mp-rcCompagnie"></div>
-        <div class="field"><label>N° de police</label><input id="mp-rcNumero"></div>
-        <div class="field"><label>Échéance (mois/année)</label><input type="month" id="mp-rcEcheance"></div>
+        <div class="field"><label for="mp-rcCompagnie">Compagnie</label><input id="mp-rcCompagnie"></div>
+        <div class="field"><label for="mp-rcNumero">N° de police</label><input id="mp-rcNumero"></div>
+        <div class="field"><label for="mp-rcEcheance">Échéance (mois/année)</label><input type="month" id="mp-rcEcheance"></div>
       </div>
 
       <p id="mp-statut" style="font-size:0.85rem; color:var(--terre); margin-top:10px;"></p>
@@ -112,10 +112,10 @@
       <div class="login-error" id="pwError"></div>
       <div class="form-success" id="pwSuccess"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg> Mot de passe modifié.</div>
       <div class="form-grid">
-        <div class="field"><label>Mot de passe actuel</label><input type="password" id="pw-actuel" autocomplete="current-password"></div>
-        <div class="field"><label>Nouveau mot de passe</label><input type="password" id="pw-nouveau" autocomplete="new-password"></div>
+        <div class="field"><label for="pw-actuel">Mot de passe actuel</label><input type="password" id="pw-actuel" autocomplete="current-password"></div>
+        <div class="field"><label for="pw-nouveau">Nouveau mot de passe</label><input type="password" id="pw-nouveau" autocomplete="new-password"></div>
       </div>
-      <div class="field" style="max-width:220px;"><label>Confirmer le nouveau</label><input type="password" id="pw-confirme" autocomplete="new-password"></div>
+      <div class="field" style="max-width:220px;"><label for="pw-confirme">Confirmer le nouveau</label><input type="password" id="pw-confirme" autocomplete="new-password"></div>
       <button class="btn-sm primary" id="btnChangerMotDePasse">Changer mon mot de passe</button>
     </div>
   </div>
@@ -145,7 +145,7 @@
       </div>
       <div id="resaTypeChoix" class="hidden" style="margin-bottom:12px;">
         <div class="field" style="max-width:340px;">
-          <label>Type de réservation</label>
+          <label for="resa-type">Type de réservation</label>
           <select id="resa-type">
             <option value="cours">Cours de dressage avec Lara</option>
             <option value="libre">Utilisation libre de la piste (mon cheval)</option>
@@ -276,7 +276,7 @@
 
 </main>
 
-<div style="text-align:center; padding:14px 0 4px; font-size:0.72rem; color:var(--terre); opacity:0.6;">© 2026 Hélène Laruelle — Tous droits réservés · Site développé par Hélène Laruelle · Contenu sous la responsabilité de Lara Rossoux</div>
+<footer><div class="mention-copyright">© 2026 Hélène Laruelle — Tous droits réservés · Site développé par Hélène Laruelle · Contenu sous la responsabilité de Lara Rossoux</div></footer>
 
 <script>
   document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -291,8 +291,8 @@
     });
   });
 </script>
-<script type="module" src="assets/app-membre.js?v=V01-064"></script>
-<script src="assets/modal-close.js?v=V01-064" defer></script>
-<script src="assets/protection.js?v=V01-064" defer></script>
+<script type="module" src="assets/app-membre.js?v=V01-065"></script>
+<script src="assets/modal-close.js?v=V01-065" defer></script>
+<script src="assets/protection.js?v=V01-065" defer></script>
 </body>
 </html>

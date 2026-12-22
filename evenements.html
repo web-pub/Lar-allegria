@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-064 -->
+<!-- Projet : Larallegria — Version V01-065 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-064">
+<link rel="stylesheet" href="assets/style.css?v=V01-065">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -49,8 +49,28 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SportsActivityLocation",
+ "@id": "https://web-pub.github.io/Lar-allegria/#organisation",
+ "name": "Lar'Allegria by Lara Rossoux",
+ "alternateName": "Lar'Allegria",
+ "url": "https://web-pub.github.io/Lar-allegria/",
+ "logo": "https://web-pub.github.io/Lar-allegria/assets/logo.png",
+ "telephone": "+32497639618",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Rue Mahay 66",
+  "postalCode": "4460",
+  "addressLocality": "Grâce-Hollogne",
+  "addressCountry": "BE"
+ }
+}
+</script>
 </head>
 <body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
   <div class="header-inner">
@@ -73,6 +93,7 @@
     </nav>
   </div>
 </header>
+<main id="contenu">
 
 <section class="page-hero">
   <div class="container">
@@ -101,15 +122,17 @@
   </div>
 </section>
 
+</main>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Lar'Allegria by Lara Rossoux</h4>
+        <h2 class="footer-titre">Lar'Allegria by Lara Rossoux</h2>
         <p>École équestre ASBL proposant école d'équitation, cours de dressage, écurie privée, stages et spectacles équestres à Grâce-Hollogne.</p>
       </div>
       <div>
-        <h4>Navigation</h4>
+        <h2 class="footer-titre">Navigation</h2>
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="club.html">Le Club</a></li>
@@ -127,7 +150,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2 class="footer-titre">Contact</h2>
         <ul>
           <li><a href="tel:+32497639618">0497 63 96 18</a></li>
           <li><a href="mailto:lara.rossoux@hotmail.com">lara.rossoux@hotmail.com</a></li>
@@ -142,15 +165,16 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-064</span>
+      <span>Site V01-065</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=V01-064" defer></script>
+<script src="assets/nav.js?v=V01-065" defer></script>
 <script type="module">
   import { db, collection, getDocs, linkify } from "./assets/firebase-config.js";
+  import { donneesEvenements } from "./assets/donnees-google.js";
 
   function escapeHtml(str) {
     if (!str) return '';
@@ -172,6 +196,7 @@
       const evenements = [];
       snap.forEach(d => evenements.push(d.data()));
       evenements.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      try { donneesEvenements(evenements); } catch (e) { /* données Google facultatives */ }
 
       if (evenements.length === 0) {
         zone.innerHTML = '<div class="empty-state">Aucun événement programmé pour l\'instant. Revenez bientôt !</div>';
@@ -204,7 +229,7 @@
     });
   }, 8000);
 </script>
-<script src="assets/protection.js?v=V01-064" defer></script>
-<a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a>
+<script src="assets/protection.js?v=V01-065" defer></script>
+<aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

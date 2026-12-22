@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-064
+// Projet : Larallegria — Version V01-065
 // Tableaux de comptabilité lisibles sur smartphone : sous 700 px, chaque
 // ligne devient une fiche. Ce script recopie le titre de chaque colonne
 // dans data-label sur les cellules (même quand les lignes sont redessinées).

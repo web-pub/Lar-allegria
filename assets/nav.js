@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-064
+// Projet : Larallegria — Version V01-065
 // Menu hamburger (smartphone) — commun à toutes les pages publiques.
 (function () {
   var toggle = document.querySelector('.nav-toggle');

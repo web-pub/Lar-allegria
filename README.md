@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-064)
+# Lar'Allegria by Lara Rossoux — site du club (V01-065)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -313,3 +313,10 @@ prochains stages/spectacles ouverts au public.
 - **Accueil** : sur ordinateur, la photo occupe tout le bandeau (texte sur un dégradé sombre) ; sur smartphone, la photo vient en premier, bord à bord.
 - **Bande de contact** en rouge profond et brun avec un filet or (au lieu du rose-rouge) ; motif à points retiré du pied de page et de la bande, allégé ailleurs.
 - Correctif : titres des fiches « Informations pratiques » qui dépassaient entre 861 et 1000 px.
+
+## V01-065 — Accessibilité, SEO, rangement du code
+
+- **Accessibilité** (contrôle axe-core, normes WCAG 2 AA) : 0 erreur sur toutes les pages. Rouge du site un peu plus profond (#C9374C au lieu de #E2445A) et textes gris-brun plus foncés pour les contrastes ; zone de contenu principale et lien « Aller au contenu » ; libellés reliés à leurs champs (inscription, livre d'or, admin) ; ordre des titres corrigé ; contour visible au clavier.
+- **SEO** : fiche d'identité de l'organisation (`#organisation`) sur toutes les pages publiques, `WebSite` sur l'accueil, `Person` sur la page Lara, **questions fréquentes** visibles sur la page Activités avec `FAQPage` (textes repris du site, à faire relire par Lara).
+- **Événements et blog** : données Google (`Event`, `BlogPosting`) générées à partir de ce que Lara saisit (`assets/donnees-google.js`), sans risque d'injection (texte échappé).
+- **Code** : styles collés dans les pages publiques remplacés par des classes (`style.css`), sans changement visible (vérifié élément par élément).
