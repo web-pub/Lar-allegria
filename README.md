@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-069)
+# Lar'Allegria by Lara Rossoux — site du club (V01-070)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -354,3 +354,7 @@ prochains stages/spectacles ouverts au public.
 - La liste du blog est le fichier `blog/articles.json` (titre, En bref, thème, image, date ; jamais le texte complet), fabriqué par `scripts/blog-publier.mjs` en même temps que les pages.
 - Le script lit les articles un par un d'après les identifiants de `scripts/photos-blog.json` (champ `article`). Pour ajouter un article : l'ajouter dans Firestore (super admin) ET ajouter sa ligne dans `scripts/photos-blog.json` (avec sa photo).
 - Entre 18 h 30 et le passage de la tâche (quelques minutes, parfois plus), le nouvel article n'apparaît pas encore dans la liste ; sa page fonctionne déjà via `article.html`.
+
+## V01-070 — Traces de sabots
+
+- Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
