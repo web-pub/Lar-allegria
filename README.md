@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-074)
+# Lar'Allegria by Lara Rossoux — site du club (V01-075)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,11 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-075 — Sabots « fantômes » sur l'accueil
+
+- La bande de sable sous le bandeau est supprimée (demande d'Hélène).
+- Les sabots apparaissent au bas de la photo d'accueil, en suivant la diagonale du bandeau, de gauche à droite : empreintes claires, transparentes et légèrement floues, qui s'effacent peu à peu (`.sabots-fantomes`).
 
 ## V01-074 — Onglet Blog comme sur le site de Céline, mascotte Lucero
 
