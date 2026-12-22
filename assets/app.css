@@ -732,3 +732,24 @@ button, input, select, textarea { font-family: inherit; }
 .info-membre p { margin: 0 0 8px; overflow-wrap: anywhere; }
 .blog-gb { border: 1px solid var(--or, #C9A24A); background: #FFF8EA; border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; display: grid; gap: 8px; }
 .blog-gb textarea { width: 100%; font: inherit; font-size: 14px; border: 1px solid #E9DEC8; border-radius: 8px; padding: 8px; background: #fff; resize: vertical; }
+
+/* V01-080 — Point rouge « nouvel article » qui pulse + encart « Nouveau sur le blog » */
+a.tab-btn { text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tab-btn.has-unread::after { animation: pastille-pulse 1.8s ease-out infinite; }
+}
+@keyframes pastille-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(192, 57, 43, .55); }
+  70% { box-shadow: 0 0 0 7px rgba(192, 57, 43, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); }
+}
+.encart-nouveau-blog {
+  margin: 0 0 16px; padding: 16px 18px 16px 22px;
+  background: #FFF7EC; border: 1px solid #E9CFA6; border-left: 5px solid #C0392B; border-radius: 12px;
+}
+.encart-nouveau-blog h3 { font-size: 1.1rem; margin: 6px 0; }
+.encart-nouveau-blog p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.encart-nouveau-blog .btn-sm { display: inline-block; text-decoration: none; }
+.encart-nouveau-blog .encart-autres { margin: 10px 0 0; font-size: .9rem; }
+.etiquette-nouveau { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #C0392B; }
+.etiquette-nouveau::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #C0392B; }

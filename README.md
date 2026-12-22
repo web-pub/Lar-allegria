@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-079)
+# Lar'Allegria by Lara Rossoux — site du club (V01-080)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -416,3 +416,11 @@ prochains stages/spectacles ouverts au public.
 - Nouveaux champs : `description` (méta-description Google, à défaut « En bref ») et `categorie` (catégorie éditoriale d'Hélène). Thèmes : soins, equitation, culture, club, pratique, enfants.
 - Rubrique enfants : un article le premier mercredi du mois (thème `enfants`), la tâche GitHub passe aussi le mercredi à 18 h 35.
 - Accueil : piste de sabots qui avance (animation CSS), arrêtée si l'appareil demande moins d'animations. Sur téléphone, elle remplace la piste fixe.
+
+## V01-080 — Point rouge « nouvel article » dans l'espace membre
+
+- Nouvelle tuile « Blog » dans l'espace membre (lien vers blog.html). Elle porte un point rouge qui pulse doucement quand un article est paru depuis la dernière visite du blog, et un encart « Nouveau sur le blog » (titre, en bref, bouton « Lire l'article ») s'affiche en haut de l'accueil. Même fonctionnement sur les sites des Cabots et de Céline (règle d'Hélène).
+- `assets/nouveaux-articles.js` : lit `blog/articles.json` (comme la page Blog), ne garde que les articles déjà parus. Seule donnée gardée : la date de la dernière visite du blog, dans le navigateur du membre (localStorage), jamais envoyée. Premier passage : seulement les articles des 14 derniers jours.
+- Le point s'éteint dès que le membre ouvre le blog, un article, ou clique sur la tuile.
+- Aucune règle Firebase à changer.
+
