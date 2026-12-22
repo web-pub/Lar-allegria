@@ -36,4 +36,4 @@ jobs:
           git config user.name "photos-blog"
           git config user.email "actions@users.noreply.github.com"
           git add assets/blog/*.jpg 2>/dev/null || true
-          if git diff --cached --quiet; then echo "Aucune nouvelle photo."; else git commit -m "Blog : photos libres de droit (Unsplash)" && git push; fi
+          if git diff --cached --quiet; then echo "Aucune nouvelle photo."; else git commit -m "Blog : photos libres de droit (Unsplash)" && git pull --rebase && git push; fi
