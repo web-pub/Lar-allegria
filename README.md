@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-061)
+# Lar'Allegria by Lara Rossoux — site du club (V01-062)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -292,3 +292,11 @@ prochains stages/spectacles ouverts au public.
 - **Changement de mot de passe obligatoire chaque trimestre** (1er janvier, 1er avril, 1er juillet, 1er octobre), pour tous les comptes, comme sur le site des Cabots (`assets/mdp-trimestre.js`). Fenêtre bloquante le jour J, avertissement 7 jours avant. Un changement fait pendant ces 7 jours compte pour l'échéance. Point de départ : 22/12/2026, donc premier changement demandé le 1er janvier 2027.
 - Nouveau champ Firestore : `membres.dateDernierChangementMdp` (le membre peut l'écrire sur sa propre fiche).
 - Fichier `googleba32b5e5b6a34871.html` à la racine : vérification Google Search Console. **Ne jamais le supprimer.**
+
+## V01-062 — Mot de passe par défaut, tableaux en fiches, SEO local
+
+- **Mot de passe par défaut** : à la création d'un compte, l'admin reçoit un mot de passe tiré au hasard (8 lettres et chiffres, sans caractères qui se confondent). Avant, il se devinait (début du prénom et du nom + jour et mois de naissance).
+- **Changement obligatoire à la première connexion** : nouveau champ Firestore `membres.mdpAChanger` (vrai à la création et après une réinitialisation par le super-admin, remis à faux après le changement). Même fenêtre bloquante que le changement trimestriel, avec un texte d'accueil.
+- **Inscription** : le candidat ne choisit plus de mot de passe dans le formulaire (il était stocké en clair dans la demande et lisible par l'admin). Les anciens mots de passe souhaités sont effacés des demandes à la connexion du super-admin.
+- **Comptabilité sur smartphone** : sous 700 px, les tableaux (caisse, achats et ventes, recettes) s'affichent en fiches, avec le nom de la colonne devant chaque valeur (`assets/tableaux-fiches.js`).
+- **SEO local** : données structurées de l'accueil complétées (nom de la fiche Google, adresse du site, image, logo, lien Google Maps).

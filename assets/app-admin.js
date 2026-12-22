@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-061
+// Projet : Larallegria — Version V01-062
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-061';
+const VERSION_SITE = 'V01-062';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -296,12 +296,12 @@ onAuthStateChanged(auth, async (user) => {
   }
   await chargerMembres();
   afficherAccordCollaborationSiBesoin();
-  // V01-061 : changement de mot de passe obligatoire chaque trimestre,
+  // V01-062 : changement de mot de passe obligatoire chaque trimestre,
   // pour l'admin comme pour le super-admin.
   if (doitChangerMdp(compteActuel)) {
     ouvrirChangementObligatoire(compteActuel.role === 'superadmin'
       ? 'Mot de passe actuel oublié ? Console Firebase, Authentication, Users : forcer un nouveau mot de passe sur ce compte.'
-      : 'Mot de passe actuel oublié ? Hélène peut vous en attribuer un nouveau.');
+      : 'Mot de passe actuel oublié ? Hélène peut vous en attribuer un nouveau.', compteActuel.mdpAChanger === true);
   }
   synchroniserAbonnements().then(() => { if (ongletsCharges.has('membres')) renderMembres(); }); // décompte les cours validés et prestés
   chargerAlerteStockAdmin();
@@ -402,14 +402,19 @@ function suggererIdentifiant(prenom, nom) {
 // Mot de passe suggéré par défaut : 3 premières lettres du prénom + 3
 // premières lettres du nom + date de naissance en JJMM.
 // Ex: "Jean Dupont", né le 03/07/1990 -> "jeandup0307"
-function suggererMotDePasse(prenom, nom, dateNaissanceISO) {
-  const p = retirerAccents(prenom).toLowerCase().replace(/[^a-z]/g, '').slice(0, 3);
-  const n = retirerAccents(nom).toLowerCase().replace(/[^a-z]/g, '').slice(0, 3);
-  let ddmm = '';
-  const m = (dateNaissanceISO || '').match(/^\d{4}-(\d{2})-(\d{2})$/);
-  if (m) ddmm = m[2] + m[1];
-  return `${p}${n}${ddmm}`;
+// V01-062 : mot de passe PAR DÉFAUT tiré au hasard (8 lettres et chiffres,
+// sans caractères qui se confondent : 0/O, 1/l/I). Avant, il se devinait
+// (début du prénom + du nom + jour et mois de naissance). Le membre doit le
+// changer à sa première connexion (champ mdpAChanger).
+function genererMotDePasseParDefaut() {
+  const car = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const tirage = new Uint32Array(8);
+  crypto.getRandomValues(tirage);
+  let mdp = Array.from(tirage, v => car[v % car.length]).join('');
+  if (!/[0-9]/.test(mdp)) mdp = mdp.slice(0, 7) + '7';
+  return mdp;
 }
+function suggererMotDePasse() { return genererMotDePasseParDefaut(); }
 
 function nomMembre(uid) {
   const m = membresParUid[uid];
@@ -955,7 +960,7 @@ async function chargerDemandesInscription() {
 }
 window.rejeterDemande = async (id) => {
   if (!confirm('Rejeter cette demande ?')) return;
-  await updateDoc(doc(db, 'demandes_inscription', id), { statut: 'rejetee' });
+  await updateDoc(doc(db, 'demandes_inscription', id), { statut: 'rejetee', motDePasseSouhaite: deleteField() });
   chargerDemandesInscription();
 };
 window.voirDemande = (id) => {
@@ -965,7 +970,7 @@ window.voirDemande = (id) => {
       <div class="modal-box" style="max-width:560px;">
         <h3>Demande de ${escapeHtml(d.prenom)} ${escapeHtml(d.nom)}</h3>
         <div style="font-size:0.9rem; line-height:1.7; max-height:50vh; overflow-y:auto;">
-          ${d.identifiantSouhaite ? `<div class="banner-alert info">Identifiant et mot de passe souhaités par le membre : <strong>${escapeHtml(d.identifiantSouhaite)}</strong> / <strong>${escapeHtml(d.motDePasseSouhaite||'')}</strong> — pré-remplis à l'étape suivante, tu peux les modifier si besoin (ex : identifiant déjà pris).</div>` : ''}
+          ${d.identifiantSouhaite ? `<div class="banner-alert info">Identifiant souhaité par le membre : <strong>${escapeHtml(d.identifiantSouhaite)}</strong> — pré-rempli à l'étape suivante, tu peux le modifier si besoin (ex : identifiant déjà pris). Le mot de passe par défaut est tiré au hasard.</div>` : ''}
           <p><strong>Type :</strong> ${labelTypeMembre(d.typeMembre)}<br>
           <strong>Naissance :</strong> ${d.dateNaissance || '—'}<br>
           <strong>Téléphone :</strong> ${escapeHtml(d.telephone)}<br>
@@ -1156,8 +1161,8 @@ window.ouvrirModalMembre = (membre, demandeId) => {
           </select>
         </div>
         ${estNouveau ? `<div class="form-grid">
-          <div class="field"><label>${d?.motDePasseSouhaite ? 'Mot de passe choisi par le membre *' : 'Mot de passe temporaire *'}</label><input id="fm-motdepasse" type="text" placeholder="ex: club4460" value="${escapeHtml(d?.motDePasseSouhaite || ('club' + Math.floor(1000+Math.random()*9000)))}"></div>
-          <div class="field"><label></label><div style="font-size:0.85rem;color:var(--terre);padding-top:8px;">${d?.motDePasseSouhaite ? "C'est ce que le membre a choisi lui-même — modifie si besoin (ex: en cas de doublon)." : "À communiquer au membre — il pourra le changer une fois connecté."}</div></div>
+          <div class="field"><label>Mot de passe par défaut *</label><input id="fm-motdepasse" type="text" autocomplete="off" value="${escapeHtml(genererMotDePasseParDefaut())}"></div>
+          <div class="field"><label></label><div style="font-size:0.85rem;color:var(--terre);padding-top:8px;">À communiquer au membre : il devra le changer à sa première connexion.</div></div>
         </div>` : ''}
         <div class="form-grid">
           <div class="field"><label>Prénom *</label><input id="fm-prenom" value="${escapeHtml(src.prenom||'')}"></div>
@@ -1243,7 +1248,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
     // prénom/nom/date de naissance — sauf si le membre a déjà choisi les
     // siens lui-même via le formulaire d'inscription (on respecte son choix).
     let identifiantAuto = !(d && d.identifiantSouhaite);
-    let motdepasseAuto = !(d && d.motDePasseSouhaite);
+    let motdepasseAuto = false; // V01-062 : déjà tiré au hasard, on n'y touche plus
     const champId = document.getElementById('fm-identifiant');
     const champMdp = document.getElementById('fm-motdepasse');
     const champPrenom = document.getElementById('fm-prenom');
@@ -1331,6 +1336,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
       archive: false
     };
     if (estNouveau) {
+      data.mdpAChanger = true; // V01-062 : à changer à la première connexion
       data.dateInscription = new Date().toISOString();
       if (d) {
         data.niveauEquitation = d.niveauEquitation || 'debutant';
@@ -1351,7 +1357,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
     try {
       await setDoc(doc(db, 'membres', uid), data, { merge: true });
       if (estNouveau && motDePasse) await enregistrerMotDePasse(uid, motDePasse);
-      if (demandeId) await updateDoc(doc(db, 'demandes_inscription', demandeId), { statut: 'traitee' });
+      if (demandeId) await updateDoc(doc(db, 'demandes_inscription', demandeId), { statut: 'traitee', motDePasseSouhaite: deleteField() });
       window.fermerModal();
       await chargerMembres(uid);
       renderMembres();
@@ -3213,10 +3219,17 @@ window.supprimerException = async (dateDebut, dateFin) => {
   chargerExceptionsAdmin();
 };
 
-// Migration (V01-061) : déplace les anciens mots de passe des fiches
+// Migration (V01-062) : déplace les anciens mots de passe des fiches
 // "membres" (lisibles par l'admin) vers "mots_de_passe" (super-admin seul),
 // puis efface le champ de la fiche. Sans effet une fois la migration faite.
 async function migrerMotsDePasse() {
+  // V01-062 : les demandes d'inscription ne gardent plus aucun mot de passe.
+  try {
+    const demandes = await getDocs(collection(db, 'demandes_inscription'));
+    for (const d of demandes.docs) {
+      if (d.data().motDePasseSouhaite !== undefined) await updateDoc(doc(db, 'demandes_inscription', d.id), { motDePasseSouhaite: deleteField() });
+    }
+  } catch (e) { console.warn('Nettoyage des demandes impossible :', e); }
   try {
     const snap = await getDocs(collection(db, 'membres'));
     for (const d of snap.docs) {
@@ -3290,14 +3303,15 @@ window.reinitialiserMotDePasse = async (uid, identifiant) => {
     ancien = prompt(`Le mot de passe actuel de "${identifiant}" n'est pas encore enregistré.\nSaisis le mot de passe actuellement en vigueur pour ce compte (nécessaire pour le changer) :`);
     if (!ancien) return;
   }
-  const nouveau = prompt(`Nouveau mot de passe pour "${identifiant}" (6 caractères minimum) :`);
+  const nouveau = prompt(`Nouveau mot de passe PAR DÉFAUT pour "${identifiant}" (le membre devra le changer à sa prochaine connexion) :`, genererMotDePasseParDefaut());
   if (!nouveau) return;
   if (nouveau.length < 6) { alert('Le nouveau mot de passe doit contenir au moins 6 caractères.'); return; }
   if (!motDePasseValide(nouveau)) { alert('Le mot de passe ne peut contenir que des lettres et des chiffres (pas d\'espace, pas de caractère spécial).'); return; }
   try {
     await reinitialiserMotDePasseCompte(identifiant, ancien, nouveau);
     await enregistrerMotDePasse(uid, nouveau);
-    alert(`Mot de passe de "${identifiant}" réinitialisé.`);
+    await updateDoc(doc(db, 'membres', uid), { mdpAChanger: true });
+    alert(`Mot de passe de "${identifiant}" réinitialisé. Il devra être changé à la prochaine connexion.`);
     await chargerMembres(uid);
     chargerMotsDePasseAdmin();
   } catch (err) {

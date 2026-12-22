@@ -1,5 +1,5 @@
 import { icone } from "./icones.js";
-// Projet : Larallegria — Version V01-061
+// Projet : Larallegria — Version V01-062
 // ==========================================================================
 // Météo — Grâce-Hollogne (4460), via Open-Meteo (gratuit, sans clé)
 // ==========================================================================

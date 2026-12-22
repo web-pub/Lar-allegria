@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-061
+// Projet : Larallegria — Version V01-062
 // Changement de mot de passe obligatoire chaque trimestre (1er janvier,
 // 1er avril, 1er juillet, 1er octobre), pour TOUS les comptes : membres,
 // admin et super-admin. Repris du site des Cabots.
@@ -13,7 +13,7 @@ import {
 } from "./firebase-config.js";
 import { icone } from "./icones.js";
 
-// Mise en place de la règle (V01-061) : un compte sans date connue est
+// Mise en place de la règle (V01-062) : un compte sans date connue est
 // considéré comme à jour à cette date. Personne n'est donc bloqué avant le
 // 1er janvier 2027.
 const DEBUT_REGLE = '2026-12-22T00:00:00';
@@ -43,6 +43,9 @@ function dateDernierChangement(data) {
 // l'échéance qui suit (pas de double changement à quelques jours d'écart).
 const MARGE_AVERTISSEMENT = 7 * 86400000;
 export function doitChangerMdp(data, maintenant = new Date()) {
+  // V01-062 : mot de passe par défaut (création du compte ou réinitialisation)
+  // à changer obligatoirement à la première connexion.
+  if (data && data.mdpAChanger === true) return true;
   return dateDernierChangement(data).getTime() < dateLimiteMdpActuelle(maintenant).getTime() - MARGE_AVERTISSEMENT;
 }
 
@@ -52,7 +55,7 @@ export function joursAvantEcheance(maintenant = new Date()) {
 
 // À appeler après chaque changement de mot de passe réussi.
 export async function noterChangementMdp(uid) {
-  await updateDoc(doc(db, 'membres', uid), { dateDernierChangementMdp: new Date().toISOString() });
+  await updateDoc(doc(db, 'membres', uid), { dateDernierChangementMdp: new Date().toISOString(), mdpAChanger: false });
 }
 
 // Avertissement non bloquant, 7 jours avant l'échéance.
@@ -66,14 +69,16 @@ export function avertissementMdp(zone, data) {
 
 // Fenêtre bloquante. aideOubli : texte (HTML sûr, écrit par le site) affiché
 // pour le cas où le mot de passe actuel est oublié.
-export function ouvrirChangementObligatoire(aideOubli) {
+export function ouvrirChangementObligatoire(aideOubli, premiereConnexion = false) {
   if (document.getElementById('modalOverlayMdpOblige')) return;
   const html = `
     <div class="modal-overlay" id="modalOverlayMdpOblige" data-noclose>
       <div class="modal-box">
-        <h3>${icone('cadenas')} Changement de mot de passe requis</h3>
-        <p>Pour la sécurité de tous, le club demande de changer son mot de passe chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Merci de choisir un nouveau mot de passe pour continuer.</p>
-        <div class="field"><label for="mdpo-actuel">Mot de passe actuel</label><input type="password" id="mdpo-actuel" autocomplete="current-password"></div>
+        <h3>${icone('cadenas')} ${premiereConnexion ? 'Choisissez votre mot de passe' : 'Changement de mot de passe requis'}</h3>
+        <p>${premiereConnexion
+          ? 'Bienvenue ! Le mot de passe reçu est un mot de passe par défaut. Pour votre sécurité, merci d\'en choisir un personnel pour continuer.'
+          : 'Pour la sécurité de tous, le club demande de changer son mot de passe chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Merci de choisir un nouveau mot de passe pour continuer.'}</p>
+        <div class="field"><label for="mdpo-actuel">${premiereConnexion ? 'Mot de passe reçu' : 'Mot de passe actuel'}</label><input type="password" id="mdpo-actuel" autocomplete="current-password"></div>
         <div class="field"><label for="mdpo-nouveau">Nouveau mot de passe (lettres et chiffres, 6 caractères minimum)</label><input type="password" id="mdpo-nouveau" autocomplete="new-password"></div>
         <div class="field"><label for="mdpo-confirme">Confirmer le nouveau mot de passe</label><input type="password" id="mdpo-confirme" autocomplete="new-password"></div>
         <div class="modal-actions">
