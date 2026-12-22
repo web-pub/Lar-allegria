@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-068
+// Site : Lar'Allegria by Lara Rossoux — V01-069
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -313,10 +313,14 @@ service cloud.firestore {
     // V01-068 : blog préparé par le super admin (plus d'onglet Blog pour l'admin).
     // Un article n'est lisible qu'une fois sa date de publication passée,
     // y compris par l'API (les lectures publiques doivent filtrer sur cette date).
+    // V01-069 : aucune liste publique (Firestore ne sait pas vérifier une liste
+    // filtrée sur l'heure). Le public lit un article à la fois, après sa date ;
+    // la liste du blog est le fichier blog/articles.json fabriqué par GitHub.
     match /articles_blog/{id} {
-      allow read: if (resource.data.datePublication is timestamp
-                      && resource.data.datePublication <= request.time)
-                   || estSuperAdmin();
+      allow get: if (resource.data.datePublication is timestamp
+                     && resource.data.datePublication <= request.time)
+                  || estSuperAdmin();
+      allow list: if estSuperAdmin();
       allow write: if estSuperAdmin();
     }
 

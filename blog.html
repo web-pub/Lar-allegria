@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-068 -->
+<!-- Projet : Larallegria — Version V01-069 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-068">
+<link rel="stylesheet" href="assets/style.css?v=V01-069">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -167,19 +167,18 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-068</span>
+      <span>Site V01-069</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=V01-068" defer></script>
+<script src="assets/nav.js?v=V01-069" defer></script>
 <script type="module">
   // V01-068 : blog sur le modèle du site de Céline. Un article par mercredi.
-  // La base ne laisse lire un article qu'après sa date de publication :
-  // la requête filtre donc sur cette date (sinon elle est refusée).
-  import { db, collection, getDocs, query, where, orderBy } from "./assets/firebase-config.js";
-  import { esc, dateFr, imageSure, slugValide, THEMES } from "./assets/blog-rendu.js?v=V01-068";
+  // V01-069 : la liste vient de blog/articles.json, fabriqué chaque mercredi
+  // par la tâche GitHub (la base ne donne aucune liste au public).
+  import { esc, dateFr, imageSure, slugValide, THEMES } from "./assets/blog-rendu.js?v=V01-069";
 
   const zone = document.getElementById('zoneBlogPublic');
   const filtres = document.getElementById('blogFiltres');
@@ -206,13 +205,15 @@
 
   (async () => {
     try {
-      const avant = new Date(Date.now() - 5 * 60 * 1000);
-      const snap = await getDocs(query(collection(db, 'articles_blog'), where('datePublication', '<=', avant), orderBy('datePublication', 'desc')));
-      snap.forEach(d => {
-        const a = d.data();
-        if (!slugValide(d.id) || !a.titre) return;
-        articles.push({ ...a, id: d.id, date: a.datePublication && a.datePublication.toDate ? a.datePublication.toDate() : null });
+      const rep = await fetch('blog/articles.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
+      const donnees = rep.ok ? await rep.json() : { articles: [] };
+      const maintenant = new Date();
+      (donnees.articles || []).forEach(a => {
+        const date = new Date(a.date);
+        if (!slugValide(a.id) || !a.titre || isNaN(date) || date > maintenant) return;
+        articles.push({ ...a, date });
       });
+      articles.sort((x, y) => y.date - x.date);
       if (!articles.length) {
         zone.innerHTML = '<div class="empty-state">Le premier article arrive bientôt : rendez-vous mercredi à 18 h 30.</div>';
         return;
@@ -246,7 +247,7 @@
     });
   }, 8000);
 </script>
-<script src="assets/protection.js?v=V01-068" defer></script>
+<script src="assets/protection.js?v=V01-069" defer></script>
 <aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

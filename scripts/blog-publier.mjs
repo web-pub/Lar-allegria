@@ -29,28 +29,28 @@ function champ(c) {
   return c.stringValue ?? c.timestampValue ?? c.booleanValue ?? c.integerValue;
 }
 
+// La base ne donne aucune liste au public (règle V01-069) : on lit les articles
+// un par un, d'après la liste des identifiants de scripts/photos-blog.json.
+// Un article pas encore paru répond 403 : il est ignoré.
 async function articlesPublies() {
   if (SOURCE) {
     const brut = JSON.parse(await readFile(SOURCE, 'utf8'));
     return brut.map(a => ({ ...a, date: new Date(a.datePublication) })).filter(a => a.date <= new Date());
   }
-  const avant = new Date(Date.now() - 5 * 60 * 1000).toISOString();
-  const url = `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents:runQuery?key=${CLE_API}`;
-  const corps = { structuredQuery: {
-    from: [{ collectionId: 'articles_blog' }],
-    where: { fieldFilter: { field: { fieldPath: 'datePublication' }, op: 'LESS_THAN_OR_EQUAL', value: { timestampValue: avant } } },
-    orderBy: [{ field: { fieldPath: 'datePublication' }, direction: 'DESCENDING' }]
-  } };
-  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
-  if (!r.ok) throw new Error('Lecture Firestore impossible : HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
-  const lignes = await r.json();
-  return lignes.filter(l => l.document).map(l => {
-    const f = l.document.fields || {};
-    const a = { id: l.document.name.split('/').pop() };
+  const ids = JSON.parse(await readFile('scripts/photos-blog.json', 'utf8')).photos.map(p => p.article).filter(slugValide);
+  const base = `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/articles_blog/`;
+  const out = [];
+  for (const id of [...new Set(ids)]) {
+    const r = await fetch(base + id + '?key=' + CLE_API);
+    if (r.status === 403 || r.status === 404) continue;           // pas encore paru, ou absent
+    if (!r.ok) throw new Error('Lecture Firestore impossible pour ' + id + ' : HTTP ' + r.status);
+    const f = (await r.json()).fields || {};
+    const a = { id };
     for (const k of ['titre', 'enBref', 'contenu', 'image', 'imageAlt', 'imageAuteur', 'theme', 'motsCles']) a[k] = champ(f[k]);
     a.date = new Date(champ(f.datePublication));
-    return a;
-  });
+    if (a.date <= new Date()) out.push(a);
+  }
+  return out;
 }
 
 function remplacer(s, motif, par) {
@@ -126,6 +126,11 @@ for (const f of await readdir('blog')) {
   if (f.endsWith('.html') && !attendus.has(f)) { await unlink('blog/' + f); console.log('Page retirée : blog/' + f); }
 }
 await majSitemap(articles);
+// Liste publique lue par blog.html et « À lire aussi » (sans le texte complet).
+const liste = articles.map(a => ({ id: a.id, titre: a.titre, enBref: a.enBref, theme: a.theme, image: a.image, date: a.date.toISOString() }));
+const listeJson = JSON.stringify({ maj: articles.length ? articles[0].date.toISOString() : null, articles: liste }, null, 1) + '\n';
+let ancienne = ''; try { ancienne = await readFile('blog/articles.json', 'utf8'); } catch (e) { /* premier passage */ }
+if (listeJson !== ancienne) { await writeFile('blog/articles.json', listeJson); console.log('Liste du blog mise à jour.'); }
 
 let etat = { publies: {} };
 try { etat = JSON.parse(await readFile(ETAT, 'utf8')); } catch (e) { /* premier passage */ }
