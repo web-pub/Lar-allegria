@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-067 -->
+<!-- Projet : Larallegria — Version V01-068 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-067">
+<link rel="stylesheet" href="assets/style.css?v=V01-068">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -108,8 +108,13 @@
 
 <section>
   <div class="container">
+    <div class="section-title-row"><span class="eyebrow">Agenda</span><h2>À venir</h2></div>
     <div class="media-grid" id="zoneEvenementsPublic">
       <div class="empty-state">Chargement des événements...</div>
+    </div>
+    <div id="zoneEvenementsPasses" hidden>
+      <div class="section-title-row mt-30"><span class="eyebrow">Souvenirs</span><h2>Déjà vécu au club</h2></div>
+      <div class="media-grid" id="listeEvenementsPasses"></div>
     </div>
   </div>
 </section>
@@ -155,6 +160,7 @@
           <li><a href="tel:+32497639618">0497 63 96 18</a></li>
           <li><a href="mailto:lara.rossoux@hotmail.com">lara.rossoux@hotmail.com</a></li>
           <li>Rue Mahay 66, 4460 Grâce-Hollogne</li>
+          <li><a href="https://www.facebook.com/byLaraRossoux/" target="_blank" rel="noopener">Facebook : byLaraRossoux</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="cgv.html">CGV</a></li>
         </ul>
@@ -165,13 +171,13 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-067</span>
+      <span>Site V01-068</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=V01-067" defer></script>
+<script src="assets/nav.js?v=V01-068" defer></script>
 <script type="module">
   import { db, collection, getDocs, linkify } from "./assets/firebase-config.js";
   import { donneesEvenements } from "./assets/donnees-google.js";
@@ -198,20 +204,30 @@
       evenements.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       try { donneesEvenements(evenements); } catch (e) { /* données Google facultatives */ }
 
-      if (evenements.length === 0) {
-        zone.innerHTML = '<div class="empty-state">Aucun événement programmé pour l\'instant. Revenez bientôt !</div>';
-        return;
-      }
-
-      zone.innerHTML = evenements.map(e => `
-        <div class="media-card">
+      // V01-068 : à venir (du plus proche au plus lointain) et déjà vécu (du plus récent au plus ancien).
+      // Un long texte se déplie avec « Lire la suite » (anciens articles du blog regroupés ici).
+      const auj = new Date(); const aujISO = `${auj.getFullYear()}-${String(auj.getMonth()+1).padStart(2,'0')}-${String(auj.getDate()).padStart(2,'0')}`;
+      const aVenir = evenements.filter(e => (e.date || '') >= aujISO);
+      const passes = evenements.filter(e => (e.date || '') < aujISO).reverse();
+      const carte = (e) => {
+        const texte = e.description || '';
+        const long = texte.length > 320;
+        const debut = long ? texte.slice(0, 300).replace(/\s+\S*$/, '') + '…' : texte;
+        return `
+        <article class="media-card">
           <div class="evenement-vignette">${e.photoUrl ? `<img src="${escapeHtml(e.photoUrl)}" alt="${escapeHtml(e.titre)}" loading="lazy">` : ''}</div>
           <div class="mc-body">
             <h3>${escapeHtml(e.titre)}</h3>
             <div class="mc-meta">${formatDateFr(e.date)}${e.heure ? ' à ' + escapeHtml(e.heure) : ''}</div>
-            <p>${linkify(e.description || '')}</p>
+            ${long ? `<details class="evt-suite"><summary><span class="evt-debut">${linkify(debut)}</span><span class="evt-lire">Lire la suite</span></summary><p>${linkify(texte)}</p></details>` : `<p>${linkify(texte)}</p>`}
           </div>
-        </div>`).join('');
+        </article>`;
+      };
+      zone.innerHTML = aVenir.length ? aVenir.map(carte).join('') : '<div class="empty-state">Aucun événement programmé pour l\'instant. Revenez bientôt !</div>';
+      if (passes.length) {
+        document.getElementById('listeEvenementsPasses').innerHTML = passes.map(carte).join('');
+        document.getElementById('zoneEvenementsPasses').hidden = false;
+      }
     } catch (err) {
       zone.innerHTML = '<div class="empty-state">Les événements ne sont pas disponibles pour le moment.</div>';
     }
@@ -229,7 +245,7 @@
     });
   }, 8000);
 </script>
-<script src="assets/protection.js?v=V01-067" defer></script>
+<script src="assets/protection.js?v=V01-068" defer></script>
 <aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

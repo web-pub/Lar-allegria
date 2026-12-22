@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-067';
+const VERSION_SITE = 'V01-068';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -253,7 +253,6 @@ const CHARGEURS_PAR_ONGLET = {
   tarifs: () => chargerTarifs(),
   activites: () => { chargerActivites(); chargerProgrammesActivites(); },
   evenements: () => chargerEvenementsAdmin(),
-  blog: () => chargerBlogAdmin(),
   livreor: () => chargerLivreOrAdmin(),
   boutique: () => { chargerBoutiqueAdmin(); chargerCommandesAdmin(); },
   stock: () => { chargerStockAdmin(); chargerStockSignalements(); },
@@ -2749,118 +2748,9 @@ window.ouvrirModalEvenement = (e) => {
   });
 };
 
-// ==========================================================================
-// BLOG (page publique, visible de tous)
-// ==========================================================================
-async function chargerBlogAdmin() {
-  const snap = await getDocs(collection(db, 'articles_blog'));
-  let articles = [];
-  snap.forEach(d => articles.push({ ...d.data(), id: d.id }));
-  articles.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  const wrap = document.getElementById('listeArticlesBlog');
-  if (articles.length === 0) { wrap.innerHTML = '<div class="empty-state">Aucun article créé.</div>'; return; }
-  wrap.innerHTML = articles.map(a => `
-    <div class="data-row">
-      ${a.photoUrl ? `<img src="${escapeHtml(a.photoUrl)}" style="width:52px; height:52px; border-radius:6px; object-fit:cover; flex:none;">` : ''}
-      <div class="data-main">
-        <div class="data-title">${escapeHtml(a.titre)}</div>
-        <div class="data-sub">${escapeHtml(a.date || '')} ${a.publie === false ? '<span class="badge badge-neutral">Brouillon</span>' : (a.date && a.date > dateISOLocale(new Date()) ? '<span class="badge badge-warn">Programmé</span>' : '')}</div>
-      </div>
-      <div class="data-actions">
-        ${a.publie !== false ? `<button class="btn-sm" onclick="window.texteGoogleBusiness('${a.id}')" title="Texte prêt à copier pour la fiche Google Business">Google Business</button>` : ''}
-        <button class="btn-sm" onclick="window.editerArticleBlog('${a.id}')">Modifier</button>
-        <button class="btn-sm danger" onclick="window.supprimerArticleBlog('${a.id}')">Supprimer</button>
-      </div>
-    </div>`).join('');
-  window._articlesBlog = {}; articles.forEach(a => window._articlesBlog[a.id] = a);
-}
-document.getElementById('btnAjouterArticleBlog').addEventListener('click', () => window.ouvrirModalArticleBlog());
-window.editerArticleBlog = (id) => window.ouvrirModalArticleBlog(window._articlesBlog[id]);
-window.supprimerArticleBlog = async (id) => { if (!confirm('Supprimer cet article ?')) return; await deleteDoc(doc(db, 'articles_blog', id)); chargerBlogAdmin(); };
-// V01-067 : texte de publication Google Business tiré d'un article du blog
-// (Lara le copie sur sa fiche Google ; limite Google : 1 500 caractères).
-// Le texte est placé avec .value (jamais en HTML) : pas de risque XSS.
-function texteGoogleBusinessDepuis(a) {
-  const propre = (t) => String(t || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim();
-  let corps = propre(a.resume) || propre(a.contenu).split(/\n\s*\n/)[0] || '';
-  const fin = "\n\nLa suite sur le blog de Lar'Allegria (lien sous la publication).";
-  const max = 1500 - propre(a.titre).length - fin.length - 4;
-  if (corps.length > max) corps = corps.slice(0, max).replace(/\s+\S*$/, '') + '…';
-  return propre(a.titre) + '\n\n' + corps + fin;
-}
-window.texteGoogleBusiness = (id) => {
-  const a = window._articlesBlog[id]; if (!a) return;
-  const lien = 'https://web-pub.github.io/Lar-allegria/blog.html#article-' + encodeURIComponent(id);
-  document.getElementById('modalZone').innerHTML = `
-    <div class="modal-overlay" id="modalOverlayGB">
-      <div class="modal-box" style="max-width:640px;">
-        <h3>Publication Google Business</h3>
-        <p class="note-aide">Sur la fiche Google : « Ajouter une actualité », coller le texte, puis bouton « En savoir plus » avec le lien ci-dessous. Ajouter si possible la photo de l'article.</p>
-        <div class="field"><label for="gb-texte">Texte <span class="hint" id="gb-compte"></span></label><textarea id="gb-texte" rows="9" readonly></textarea></div>
-        <div class="field"><label for="gb-lien">Lien du bouton « En savoir plus »</label><input id="gb-lien" readonly></div>
-        <div class="modal-actions">
-          <button class="btn-sm" type="button" id="gb-copier-lien">Copier le lien</button>
-          <button class="btn-sm primary" type="button" id="gb-copier">Copier le texte</button>
-          <button class="btn-sm" type="button" onclick="window.fermerModal()">Fermer</button>
-        </div>
-      </div>
-    </div>`;
-  const t = texteGoogleBusinessDepuis(a);
-  document.getElementById('gb-texte').value = t;
-  document.getElementById('gb-lien').value = lien;
-  document.getElementById('gb-compte').textContent = '— ' + t.length + ' / 1 500 caractères';
-  const copier = async (val, btn) => {
-    try { await navigator.clipboard.writeText(val); btn.textContent = 'Copié'; }
-    catch (e) { btn.textContent = 'Sélectionnez et copiez à la main'; }
-  };
-  document.getElementById('gb-copier').addEventListener('click', (e) => copier(t, e.currentTarget));
-  document.getElementById('gb-copier-lien').addEventListener('click', (e) => copier(lien, e.currentTarget));
-};
-window.ouvrirModalArticleBlog = (a) => {
-  const html = `
-    <div class="modal-overlay" id="modalOverlayArticleBlog">
-      <div class="modal-box" style="max-width:640px;">
-        <h3>${a ? "Modifier l'article" : 'Écrire un article'}</h3>
-        <div class="form-grid">
-          <div class="field"><label>Titre</label><input id="bl-titre" value="${escapeHtml(a?.titre||'')}"></div>
-          <div class="field"><label>Date <span class="hint">— une date future programme l'article</span></label><input type="date" id="bl-date" value="${escapeHtml(a?.date || dateISOLocale(new Date()))}"></div>
-        </div>
-        <div class="field"><label>Résumé <span class="hint">— 1 ou 2 phrases, affichées dans la liste (facultatif)</span></label><input id="bl-resume" maxlength="220" value="${escapeHtml(a?.resume||'')}"></div>
-        <div class="field"><label>Photo (URL, facultatif)</label><input id="bl-photo" value="${escapeHtml(a?.photoUrl||'')}"></div>
-        <div class="field"><label>Contenu <span class="hint">— laisser une ligne vide entre deux paragraphes</span></label><textarea id="bl-contenu" rows="10" spellcheck="true" lang="fr">${escapeHtml(a?.contenu||'')}</textarea></div>
-        <div class="field"><label>Statut</label>
-          <select id="bl-publie"><option value="oui" ${a?.publie!==false?'selected':''}>Publié</option><option value="non" ${a?.publie===false?'selected':''}>Brouillon (pas visible du public)</option></select>
-        </div>
-        <div class="modal-actions">
-          <button class="btn-sm" type="button" onclick="window.fermerModal()">Annuler</button>
-          <button class="btn-sm primary" type="button" id="bl-save">Enregistrer</button>
-        </div>
-      </div>
-    </div>`;
-  document.getElementById('modalZone').innerHTML = html;
-  document.getElementById('bl-save').addEventListener('click', async () => {
-    const data = {
-      titre: document.getElementById('bl-titre').value.trim(),
-      date: document.getElementById('bl-date').value,
-      photoUrl: document.getElementById('bl-photo').value.trim(),
-      resume: document.getElementById('bl-resume').value.trim().slice(0, 220),
-      contenu: document.getElementById('bl-contenu').value.trim(),
-      publie: document.getElementById('bl-publie').value === 'oui'
-    };
-    if (!data.titre) { alert('Merci d\'indiquer un titre.'); return; }
-    if (data.photoUrl && (!/^(assets\/[\w\-./]+|https:\/\/[^\s"'<>]+)$/i.test(data.photoUrl) || data.photoUrl.includes('..'))) {
-      alert('La photo doit être une adresse qui commence par https:// (ou un fichier du site dans assets/).'); return;
-    }
-    try {
-      if (a) await updateDoc(doc(db, 'articles_blog', a.id), data);
-      else await addDoc(collection(db, 'articles_blog'), data);
-      window.fermerModal();
-      chargerBlogAdmin();
-    } catch (err) {
-      alert('Erreur lors de l\'enregistrement : ' + (err.code || err.message) + '\n\nSi le message mentionne "permissions", il faut mettre à jour les règles Firestore (voir le README, section 4).');
-    }
-  });
-};
+// V01-068 : l'onglet Blog est retiré de l'administration (demande d'Hélène).
+// Les nouvelles du club passent par Événements ; les articles du blog sont
+// préparés et programmés par le super admin (voir README, V01-068).
 
 // ==========================================================================
 // STOCK (foin, nourriture...)

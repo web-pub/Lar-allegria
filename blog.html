@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-067 -->
+<!-- Projet : Larallegria — Version V01-068 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog — Lar'Allegria by Lara Rossoux | École équestre</title>
-<meta name="description" content="Le blog de l'école équestre Lar'Allegria by Lara Rossoux à Grâce-Hollogne : actualités, conseils et coulisses de l'écurie.">
+<title>Blog équitation et soins du cheval | Lar'Allegria Liège</title>
+<meta name="description" content="Conseils d'équitation et de soins du cheval, saison par saison, par l'école équestre Lar'Allegria à Grâce-Hollogne (Liège). Un article chaque mercredi.">
 <link rel="canonical" href="https://web-pub.github.io/Lar-allegria/blog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lar'Allegria by Lara Rossoux">
@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-067">
+<link rel="stylesheet" href="assets/style.css?v=V01-068">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -97,9 +97,9 @@
 
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow">Notre newsletter</span>
+    <span class="eyebrow">Conseils au fil des saisons</span>
     <h1>Blog</h1>
-    <p class="lead">Actualités, conseils et coulisses de l'écurie, par Lara.</p>
+    <p class="lead">Équitation, soins du cheval et vie du club à Grâce-Hollogne. Un nouvel article chaque mercredi.</p>
     <div class="flourish"><span></span><i>&#10022;</i><span></span></div>
   </div>
 </section>
@@ -108,6 +108,7 @@
 
 <section>
   <div class="container">
+    <div class="blog-filtres" id="blogFiltres" role="group" aria-label="Filtrer par thème" hidden></div>
     <div class="blog-liste" id="zoneBlogPublic">
       <div class="empty-state">Chargement des articles...</div>
     </div>
@@ -155,6 +156,7 @@
           <li><a href="tel:+32497639618">0497 63 96 18</a></li>
           <li><a href="mailto:lara.rossoux@hotmail.com">lara.rossoux@hotmail.com</a></li>
           <li>Rue Mahay 66, 4460 Grâce-Hollogne</li>
+          <li><a href="https://www.facebook.com/byLaraRossoux/" target="_blank" rel="noopener">Facebook : byLaraRossoux</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="cgv.html">CGV</a></li>
         </ul>
@@ -165,114 +167,68 @@
       <span>Site développé par Hélène Laruelle</span>
       <span>Contenu sous la responsabilité de Lara Rossoux</span>
       <span>TVA BE 0756.844.280</span>
-      <span>Site V01-067</span>
+      <span>Site V01-068</span>
     </div>
     <div class="footer-legal-links"><a href="securisation.html">Sécurisation</a> | <a href="confidentialite.html">Déclaration de confidentialité</a> | <a href="business-ethics-gouvernance.html">Business Ethics &amp; Governance</a> | <a href="confidentialite.html#cookies">Politique en matière de cookies</a> | <a href="limitation-responsabilite.html">Limitation de responsabilité</a> | <a href="mentions-legales.html">Mentions légales</a> / <a href="confidentialite.html#rgpd">RGPD</a> / <a href="cgv.html">CGV</a></div>
   </div>
 </footer>
 
-<script src="assets/nav.js?v=V01-067" defer></script>
+<script src="assets/nav.js?v=V01-068" defer></script>
 <script type="module">
-  import { db, collection, getDocs, linkify } from "./assets/firebase-config.js";
-  import { donneesBlog } from "./assets/donnees-google.js";
+  // V01-068 : blog sur le modèle du site de Céline. Un article par mercredi.
+  // La base ne laisse lire un article qu'après sa date de publication :
+  // la requête filtre donc sur cette date (sinon elle est refusée).
+  import { db, collection, getDocs, query, where, orderBy } from "./assets/firebase-config.js";
+  import { esc, dateFr, imageSure, slugValide, THEMES } from "./assets/blog-rendu.js?v=V01-068";
 
-  // V01-065 : blog présenté comme celui des Cabots. Articles l'un sous
-  // l'autre, du plus récent au plus ancien : date, titre, résumé, puis
-  // "Lire l'article" qui déplie le texte complet sur place (second clic :
-  // replie). Un article daté dans le futur reste caché jusqu'à sa date
-  // (heure de Belgique) : Lara peut programmer ses articles.
-  function escapeHtml(str) {
-    if (!str) return '';
-    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-  const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-  function formatDateFr(iso) {
-    const [y, m, d] = String(iso || '').split('-');
-    if (!y || !m || !d) return '';
-    return `${parseInt(d,10)} ${MOIS[parseInt(m,10)-1]} ${y}`;
-  }
-  function aujourdhuiBelgique() {
-    try {
-      return new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    } catch (e) {
-      const d = new Date();
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    }
-  }
-  // Seules les images du site (assets/...) ou en https sont affichées.
-  function photoSure(url) {
-    const u = String(url || '').trim();
-    return /^(assets\/[\w\-./]+|https:\/\/[^\s"'<>]+)$/i.test(u) && !u.includes('..') ? u : '';
-  }
-  // Résumé : celui saisi par Lara, sinon le début du texte.
-  function resumeDe(a) {
-    if (a.resume) return a.resume;
-    const t = String(a.contenu || '').replace(/\s+/g, ' ').trim();
-    return t.length > 170 ? t.slice(0, 170).replace(/\s+\S*$/, '') + '…' : t;
-  }
-  // Texte complet : un paragraphe par bloc séparé d'une ligne vide.
-  function corpsDe(a) {
-    const photo = photoSure(a.photoUrl);
-    const paras = String(a.contenu || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
-      .map(p => `<p>${linkify(p).replace(/\n/g, '<br>')}</p>`).join('');
-    return (photo ? `<img class="blog-item-photo" src="${escapeHtml(photo)}" alt="${escapeHtml(a.titre)}" loading="lazy">` : '') + paras;
-  }
+  const zone = document.getElementById('zoneBlogPublic');
+  const filtres = document.getElementById('blogFiltres');
+  let articles = [];
 
-  function ouvrirFermer(article, ouvrir) {
-    const bouton = article.querySelector('.blog-item-tete');
-    const corps = article.querySelector('.blog-item-corps');
-    corps.hidden = !ouvrir;
-    bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
-    article.classList.toggle('ouvert', ouvrir);
-    bouton.querySelector('.blog-item-libelle').textContent = ouvrir ? 'Replier' : "Lire l'article";
+  function afficher(theme) {
+    const liste = theme ? articles.filter(a => a.theme === theme) : articles;
+    zone.innerHTML = liste.map(a => {
+      const img = imageSure(a.image);
+      return `
+      <article class="blog-carte">
+        <a class="blog-carte-lien" href="blog/${a.id}.html">
+          <span class="blog-carte-photo">${img ? `<img src="${img}" alt="" loading="lazy" width="1200" height="630">` : ''}</span>
+          <span class="blog-carte-texte">
+            <span class="blog-item-date">${esc(dateFr(a.date))} · ${esc(THEMES[a.theme] || 'Blog')}</span>
+            <span class="blog-item-titre">${esc(a.titre)}</span>
+            <span class="blog-item-resume">${esc(a.enBref)}</span>
+            <span class="blog-item-action">Lire l'article</span>
+          </span>
+        </a>
+      </article>`;
+    }).join('') || '<div class="empty-state">Aucun article dans ce thème pour l\'instant.</div>';
   }
 
   (async () => {
-    const zone = document.getElementById('zoneBlogPublic');
     try {
-      const snap = await getDocs(collection(db, 'articles_blog'));
-      const jour = aujourdhuiBelgique();
-      const articles = [];
+      const avant = new Date(Date.now() - 5 * 60 * 1000);
+      const snap = await getDocs(query(collection(db, 'articles_blog'), where('datePublication', '<=', avant), orderBy('datePublication', 'desc')));
       snap.forEach(d => {
         const a = d.data();
-        if (a.publie === false) return;
-        if (a.date && a.date > jour) return; // programmé : pas encore visible
-        articles.push({ ...a, id: d.id });
+        if (!slugValide(d.id) || !a.titre) return;
+        articles.push({ ...a, id: d.id, date: a.datePublication && a.datePublication.toDate ? a.datePublication.toDate() : null });
       });
-      articles.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      try { donneesBlog(articles); } catch (e) { /* données Google facultatives */ }
-
-      if (articles.length === 0) {
-        zone.innerHTML = '<div class="empty-state">Aucun article publié pour l\'instant. Revenez bientôt !</div>';
+      if (!articles.length) {
+        zone.innerHTML = '<div class="empty-state">Le premier article arrive bientôt : rendez-vous mercredi à 18 h 30.</div>';
         return;
       }
-
-      zone.innerHTML = articles.map(a => {
-        const id = String(a.id).replace(/[^\w-]/g, '');
-        return `
-        <article class="blog-item" id="article-${id}">
-          <button type="button" class="blog-item-tete" aria-expanded="false" aria-controls="article-corps-${id}">
-            ${a.date ? `<span class="blog-item-date">${formatDateFr(a.date)}</span>` : ''}
-            <span class="blog-item-titre">${escapeHtml(a.titre)}</span>
-            <span class="blog-item-resume">${escapeHtml(resumeDe(a))}</span>
-            <span class="blog-item-action"><span class="blog-item-libelle">Lire l'article</span> <span class="blog-item-fleche" aria-hidden="true">▾</span></span>
-          </button>
-          <div class="blog-item-corps" id="article-corps-${id}" hidden>${corpsDe(a)}</div>
-        </article>`;
-      }).join('');
-
-      zone.querySelectorAll('.blog-item').forEach(article => {
-        article.querySelector('.blog-item-tete').addEventListener('click', () => {
-          ouvrirFermer(article, !article.classList.contains('ouvert'));
+      const presents = Object.keys(THEMES).filter(t => articles.some(a => a.theme === t));
+      if (presents.length > 1) {
+        filtres.innerHTML = '<button type="button" class="blog-filtre actif" data-theme="" aria-pressed="true">Tous</button>' +
+          presents.map(t => `<button type="button" class="blog-filtre" data-theme="${t}" aria-pressed="false">${esc(THEMES[t])}</button>`).join('');
+        filtres.hidden = false;
+        filtres.addEventListener('click', (e) => {
+          const b = e.target.closest('.blog-filtre'); if (!b) return;
+          filtres.querySelectorAll('.blog-filtre').forEach(x => { x.classList.toggle('actif', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          afficher(b.dataset.theme);
         });
-      });
-
-      // Lien direct vers un article (blog.html#article-xxx) : il s'ouvre.
-      const cible = location.hash && document.getElementById(location.hash.slice(1));
-      if (cible && cible.classList.contains('blog-item')) {
-        ouvrirFermer(cible, true);
-        cible.scrollIntoView({ block: 'start' });
       }
+      afficher('');
     } catch (err) {
       zone.innerHTML = '<div class="empty-state">Le blog n\'est pas disponible pour le moment.</div>';
     }
@@ -290,7 +246,7 @@
     });
   }, 8000);
 </script>
-<script src="assets/protection.js?v=V01-067" defer></script>
+<script src="assets/protection.js?v=V01-068" defer></script>
 <aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

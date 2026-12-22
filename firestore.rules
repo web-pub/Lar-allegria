@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-067
+// Site : Lar'Allegria by Lara Rossoux — V01-068
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -310,9 +310,14 @@ service cloud.firestore {
     }
 
     // Articles de blog / newsletter, publics.
+    // V01-068 : blog préparé par le super admin (plus d'onglet Blog pour l'admin).
+    // Un article n'est lisible qu'une fois sa date de publication passée,
+    // y compris par l'API (les lectures publiques doivent filtrer sur cette date).
     match /articles_blog/{id} {
-      allow read: if true;
-      allow write: if estAdmin();
+      allow read: if (resource.data.datePublication is timestamp
+                      && resource.data.datePublication <= request.time)
+                   || estSuperAdmin();
+      allow write: if estSuperAdmin();
     }
 
     // Planning des membres bénévoles (qui vient quand, pour quelle tâche).

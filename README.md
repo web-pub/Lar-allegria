@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-067)
+# Lar'Allegria by Lara Rossoux — site du club (V01-068)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -334,3 +334,17 @@ prochains stages/spectacles ouverts au public.
 - Dernières couleurs de l'ancienne palette remplacées (ornements des bandeaux, fonds légers, couleurs de secours).
 - Administration > Blog : bouton « Google Business » sur chaque article publié. Il prépare le texte de l'actualité (titre + résumé ou premier paragraphe, 1 500 caractères au plus) et le lien du bouton « En savoir plus » vers l'article. La fiche Google est gérée par Lara : elle copie et colle.
 - Aucun changement Firestore (seul le numéro de version des règles change).
+
+## V01-068 — Nouveau blog, Événements regroupés, Facebook
+
+- Événements : la page sépare « À venir » et « Déjà vécu au club ». Les deux anciens articles du blog (« Lar'Allegria en Feria », « La Pequeña Feria ») ont été copiés dans `evenements` (texte complet, photo) puis retirés du blog. Un long texte se déplie avec « Lire la suite ».
+- Administration : l'onglet Blog est retiré (admin et super admin). Les nouvelles du club passent par Événements.
+- Blog sur le modèle du site de Céline : titre, « En bref » (aussi description Google), texte avec intertitres (`## `), listes (`- `), liens internes `[texte](page.html)`, photo libre de droit.
+- `articles_blog/{id}` : l'identifiant est le nom de la page (`blog/<id>.html`). Champs : `titre`, `enBref`, `contenu`, `theme` (soins, equitation, club, pratique), `motsCles` (liste), `image` (`assets/blog/<id>.jpg`), `imageAlt`, `imageAuteur`, `datePublication` (horodatage).
+- Règle : un article n'est lisible, même par l'API, qu'une fois `datePublication` passée ; écriture réservée au super admin. Les lectures publiques filtrent donc sur `datePublication <= maintenant`.
+- 50 articles programmés : un chaque mercredi à 18 h 30, du 6 janvier au 15 décembre 2027.
+- Pages statiques : `scripts/blog-publier.mjs` (tâche GitHub « Publication du blog », mercredi 18 h 35 et chaque matin) fabrique `blog/<id>.html` à partir du modèle `article.html`, met à jour `sitemap.xml` et, si les secrets `FB_PAGE_ID` et `FB_PAGE_TOKEN` existent, publie l'article sur la page Facebook de Lara (https://www.facebook.com/byLaraRossoux/). Sans secrets : rien n'est publié sur Facebook.
+- Secours : tant que la page statique n'existe pas, `404.html` renvoie `blog/<id>.html` vers `article.html?id=<id>` (page dynamique, non indexée).
+- Photos : `scripts/photos-blog.json` + tâche « Photos du blog » (licence Unsplash), enregistrées dans `assets/blog/` en 1200 x 630.
+- Module partagé `assets/blog-rendu.js` (navigateur et script GitHub) : tout le texte est échappé.
+- Facebook : lien dans le pied de page et `sameAs` dans les données Google de l'accueil.
