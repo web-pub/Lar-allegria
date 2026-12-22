@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-078)
+# Lar'Allegria by Lara Rossoux — site du club (V01-079)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,11 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-079 — Google Business de la semaine
+
+- Onglet Blog > Blog public : encadré « Publication Google Business de la semaine » (texte tiré du dernier article paru, bouton Copier, lien vers Google Business).
+- Articles relus sans motifs d'écriture IA ; article 40 ramené sous 1000 mots.
 
 ## V01-078 — Correctif
 

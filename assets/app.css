@@ -730,3 +730,5 @@ button, input, select, textarea { font-family: inherit; }
 .info-membre h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .info-membre-date { color: var(--terre); font-size: .82rem; margin: 0 0 8px; }
 .info-membre p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.blog-gb { border: 1px solid var(--or, #C9A24A); background: #FFF8EA; border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; display: grid; gap: 8px; }
+.blog-gb textarea { width: 100%; font: inherit; font-size: 14px; border: 1px solid #E9DEC8; border-radius: 8px; padding: 8px; background: #fff; resize: vertical; }

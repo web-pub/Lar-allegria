@@ -48,10 +48,23 @@ function statut(a) {
   return a.date <= new Date() ? '<span class="badge badge-ok">En ligne</span>' : '<span class="badge badge-neutral">Programmé</span>';
 }
 
+// Publication Google Business de la semaine (règle d'Hélène) : texte prêt à
+// copier, tiré de l'article paru, à coller dans la fiche Google Business.
+function texteGB(a) {
+  const url = `https://web-pub.github.io/Lar-allegria/blog/${a.id}.html`;
+  return `${a.titre}\n\n${a.enBref || a.description || ''}\n\nÀ lire sur le blog de Lar'Allegria : ${url}`.slice(0, 1500);
+}
+function carteGB(a) {
+  return `<div class="blog-gb"><div><strong>Publication Google Business de la semaine</strong><br><span class="blog-admin-info">Article paru : ${esc(a.titre)} (${dateLisible(a.date)})</span></div>
+    <textarea readonly rows="5" id="gbTexte">${esc(texteGB(a))}</textarea>
+    <div class="blog-admin-actions" style="justify-content:flex-start"><button class="btn-sm primary" id="gbCopier">Copier le texte</button><a class="btn-sm" href="https://business.google.com/" target="_blank" rel="noopener">Ouvrir Google Business</a></div></div>`;
+}
+
 function afficherListe() {
   const tries = [...articles].sort((x, y) => y.date - x.date); // le plus récent en haut, comme chez Céline
   zone.innerHTML = `<div class="section-heading" style="margin-top:0"><p class="blog-admin-info" style="margin:0">${articles.length} articles. Un article programmé se met en ligne tout seul à la date indiquée (le dimanche à 20 h 30, « Sacrés Sabots ! » le premier mercredi du mois à 14 h 30).</p>
     <button class="btn-sm primary" id="blogNouveau">+ Nouvel article</button></div>
+  ${(() => { const p = [...articles].filter(x => !x.brouillon && x.date <= new Date()).sort((x, y) => y.date - x.date)[0]; return p ? carteGB(p) : ''; })()}
   <div class="field" style="max-width:360px"><label for="blogFiltre">Rechercher</label><input id="blogFiltre" type="search" placeholder="Titre ou thème"></div>
   <div class="table-wrap"><table class="blog-admin-table"><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody id="blogListe">${tries.map(a => `
     <tr class="blog-ligne" data-titre="${esc((a.titre + ' ' + (THEMES[a.theme] || '')).toLowerCase())}">
@@ -71,6 +84,8 @@ function afficherListe() {
     zone.querySelectorAll('#blogListe .blog-ligne').forEach(r => { r.hidden = q && !r.dataset.titre.includes(q); });
   });
   zone.querySelector('#blogNouveau').addEventListener('click', () => editer(null));
+  const gb = zone.querySelector('#gbCopier');
+  if (gb) gb.addEventListener('click', async () => { try { await navigator.clipboard.writeText(zone.querySelector('#gbTexte').value); gb.textContent = 'Texte copié'; } catch (e) { zone.querySelector('#gbTexte').select(); } });
   zone.querySelectorAll('[data-modifier]').forEach(b => b.addEventListener('click', () => editer(b.dataset.modifier)));
   zone.querySelectorAll('[data-programmer]').forEach(b => b.addEventListener('click', () => basculer(b.dataset.programmer, false)));
   zone.querySelectorAll('[data-brouillon]').forEach(b => b.addEventListener('click', () => basculer(b.dataset.brouillon, true)));
