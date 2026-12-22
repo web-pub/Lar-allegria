@@ -18,7 +18,8 @@ import { referencer } from './referencement.mjs';
 import { esc, articleHtml, ldArticle, voisins, slugValide, imageSure, SITE, metaDescription, titrePage } from '../assets/blog-rendu.js';
 
 const PROJET = 'lar-allegria';
-const CLE_API = 'AIzaSyDjm0tOjFpQ3V5_zEYyKsMf_X7F9bLx1ek'; // clé publique Firebase (déjà dans le site)
+// 22/12/2026 : lecture publique sans clé (les règles Firestore autorisent ces lectures ;
+// la clé du site est limitée à son adresse).
 const VERSION_API = process.env.FB_API_VERSION || 'v23.0';
 const ETAT = 'facebook-publies.json';
 const MAX_FACEBOOK = 2;            // garde-fou : jamais plus de 2 publications d'un coup
@@ -42,13 +43,13 @@ async function articlesPublies() {
   const ids = JSON.parse(await readFile('scripts/photos-blog.json', 'utf8')).photos.map(p => p.article);
   // V01-074 : les articles créés dans l'onglet Blog de l'administration sont
   // listés dans articles_blog_index/ids (identifiants seulement, lecture publique).
-  const ri = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/articles_blog_index/ids?key=${CLE_API}`);
+  const ri = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/articles_blog_index/ids`);
   if (ri.ok) ids.push(...(champ((await ri.json()).fields?.ids) || []));
   else if (ri.status !== 404) throw new Error('Lecture de la liste des articles impossible : HTTP ' + ri.status);
   const base = `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/articles_blog/`;
   const out = [];
   for (const id of [...new Set(ids.filter(slugValide))]) {
-    const r = await fetch(base + id + '?key=' + CLE_API);
+    const r = await fetch(base + id);
     if (r.status === 403 || r.status === 404) continue;           // pas encore paru, ou absent
     if (!r.ok) throw new Error('Lecture Firestore impossible pour ' + id + ' : HTTP ' + r.status);
     const f = (await r.json()).fields || {};
