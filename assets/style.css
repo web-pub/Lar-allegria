@@ -20,14 +20,14 @@
   --noir-dark: #1C110B;
   --terre: #5C4A3C;
   --terre-light: #6F5F4E; /* V01-065 : contraste (avant #8C7A68) */
-  --paper: #FFFBF2;
-  --paper-warm: #FCEBC7;
+  --paper: #FBF7EF; /* V01-066 : ivoire (avant #FFFBF2) */
+  --paper-warm: #E9DCC3; /* V01-066 : sable (avant #FCEBC7) */
   --white: #FFFFFF;
-  --or: #E8A230;
-  --or-light: #F4C463;
+  --or: #C9A24A; /* V01-066 : laiton (avant #E8A230) */
+  --or-light: #DDBE74; /* V01-066 (avant #F4C463) */
   --orange: #D9660B;
-  --rouge: #C9374C; /* V01-065 : contraste (avant #E2445A) */
-  --rouge-dark: #B8394C;
+  --rouge: #8E1F2F; /* V01-066 : sang-de-bœuf (avant #C9374C) */
+  --rouge-dark: #5E1320; /* V01-066 (avant #B8394C) */
   --ink: #1A0E0A;
 
   --font-display: "Yeseva One", "Fraunces", Georgia, "Times New Roman", serif;
@@ -1161,3 +1161,67 @@ h2.titre-h3 { font-size: 1.15rem; }
 .texte-rouge { color: var(--rouge-dark); } .texte-gras { font-weight: 600; }
 .mt-8 { margin-top: 8px; } .mt-10 { margin-top: 10px; } .mt-20 { margin-top: 20px; } .mt-22 { margin-top: 22px; } .mt-30 { margin-top: 30px; }
 .mb-8 { margin-bottom: 8px; } .mb-16 { margin-bottom: 16px; } .mb-20 { margin-bottom: 20px; }
+
+/* ==========================================================================
+   V01-066 : palette « arène et sang-de-bœuf » (cuir, sang-de-bœuf, laiton,
+   sable, ivoire) et effets graphiques : découpes en biais, filets dorés,
+   trait tracé à la main, photos sépia qui reprennent leurs couleurs au survol
+   (ordinateur seulement : sur téléphone, les photos restent en couleur).
+   ========================================================================== */
+body { background: var(--paper); }
+.site-header { border-bottom: 1px solid var(--or); }
+.hero { border-bottom: 0; }
+.hero::after { display: none; }
+@media (min-width: 861px) {
+  .hero { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); min-height: min(80vh, 700px); }
+  .hero-inner { padding: 90px 24px 140px; }
+  .hero-photo img { filter: sepia(.35) saturate(.9) brightness(.85); }
+  .hero-photo::after { background: linear-gradient(90deg, rgba(43,27,20,.96) 0%, rgba(43,27,20,.82) 40%, rgba(94,19,32,.35) 75%, rgba(43,27,20,.1) 100%); }
+}
+@media (max-width: 860px) {
+  .hero { clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%); padding-bottom: 76px; }
+}
+/* trait doré tracé à la main sous le titre (remplace l'ornement) */
+.hero .flourish, .page-hero .flourish {
+  max-width: 260px; height: 18px; margin: 4px 0 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14' fill='none' stroke='%23C9A24A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+  animation: trait-trace 1.4s ease-out .3s both;
+}
+.hero .flourish > *, .page-hero .flourish > * { display: none; }
+@keyframes trait-trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.section-title-row .eyebrow { display: flex; align-items: center; gap: 14px; }
+.section-title-row .eyebrow::before { content: ""; width: 42px; height: 1px; background: var(--or); flex-shrink: 0; }
+.section-alt { background: var(--paper); }
+
+/* cartes de l'accueil avec photo */
+.link-card { padding: 0; overflow: hidden; border: 1px solid var(--paper-warm); border-top: 0; display: flex; flex-direction: column; }
+.link-card .card-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 3px solid var(--rouge); background: var(--paper-warm); }
+.link-card .card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .5s ease, transform .6s ease; }
+.link-card .card-corps { display: block; padding: 22px 22px 24px; }
+.link-card h3 { font-size: 1.25rem; }
+.pos-40 { object-position: 50% 40%; } .pos-30 { object-position: 50% 30%; } .pos-22 { object-position: 50% 45%; } .pos-gauche { object-position: 22% 40%; }
+@media (hover: hover) and (pointer: fine) {
+  .link-card .card-photo img { filter: grayscale(1) sepia(.55) contrast(1.05) brightness(.92); }
+  .link-card:hover .card-photo img, .link-card:focus-visible .card-photo img { filter: none; transform: scale(1.04); }
+}
+
+/* « Comment ça se passe » : bande sable inclinée, grands numéros */
+section:has(> .container > .activity-grid) { background: var(--paper-warm); clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%); padding: 100px 0; }
+.activity-card { background: transparent; box-shadow: none; border: 0; padding: 0; }
+.activity-card .num { color: var(--rouge); font-size: 0.8rem; letter-spacing: .08em; padding-bottom: 12px; margin-bottom: 14px; position: relative; }
+.activity-card .num::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 2px; background: var(--or); }
+.activity-card p { color: #4A3A2E; }
+
+/* bande de contact : sang-de-bœuf et pointillés dorés */
+.cta-band { background: var(--rouge-dark); border-top: 0; padding-top: 0; }
+.cta-band::after { content: ""; display: block; height: 6px; position: absolute; top: 0; left: 0; right: 0; background: repeating-linear-gradient(90deg, var(--or) 0 14px, transparent 14px 26px); }
+.cta-band .container { padding-top: 64px; }
+.contact-card { border: 1px solid var(--or); }
+.site-footer { border-top: 1px solid var(--or); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .flourish, .page-hero .flourish { animation: none; }
+  .link-card .card-photo img { transition: none; }
+  .link-card:hover .card-photo img { transform: none; }
+}

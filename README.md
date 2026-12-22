@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-065)
+# Lar'Allegria by Lara Rossoux — site du club (V01-066)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -320,3 +320,11 @@ prochains stages/spectacles ouverts au public.
 - **SEO** : fiche d'identité de l'organisation (`#organisation`) sur toutes les pages publiques, `WebSite` sur l'accueil, `Person` sur la page Lara, **questions fréquentes** visibles sur la page Activités avec `FAQPage` (textes repris du site, à faire relire par Lara).
 - **Événements et blog** : données Google (`Event`, `BlogPosting`) générées à partir de ce que Lara saisit (`assets/donnees-google.js`), sans risque d'injection (texte échappé).
 - **Code** : styles collés dans les pages publiques remplacés par des classes (`style.css`), sans changement visible (vérifié élément par élément).
+
+## V01-066 — Nouveau look « arène et sang-de-bœuf »
+
+- Palette : cuir #2B1B14, sang-de-bœuf #8E1F2F, laiton #C9A24A, sable #E9DCC3, ivoire #FBF7EF (variables de `assets/style.css`).
+- Accueil : découpe en biais sous la grande photo, trait doré tracé à la main sous le titre, cartes avec photo (sépia, couleur au survol sur ordinateur ; toujours en couleur sur téléphone), bande « Comment ça se passe » en sable inclinée, pointillés dorés sur la bande de contact.
+- Nouvelle photo : `assets/photo-lara-cheval.webp` (carte Lara). `assets/hero-lara.webp` sert à la carte Inscription.
+- Animations coupées si l'appareil demande moins de mouvement.
+- Aucun changement Firestore (seul le numéro de version des règles change).
