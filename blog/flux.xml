@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Blog de Lar'Allegria</title>
+  <link>https://web-pub.github.io/Lar-allegria/blog.html</link>
+  <atom:link href="https://web-pub.github.io/Lar-allegria/blog/flux.xml" rel="self" type="application/rss+xml"/>
+  <description>Articles sur les chevaux et l'équitation, et le magazine jeunesse « Sacrés Sabots ! ».</description>
+  <language>fr-BE</language>
+
+</channel>
+</rss>
