@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-066';
+const VERSION_SITE = 'V01-067';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -2767,6 +2767,7 @@ async function chargerBlogAdmin() {
         <div class="data-sub">${escapeHtml(a.date || '')} ${a.publie === false ? '<span class="badge badge-neutral">Brouillon</span>' : (a.date && a.date > dateISOLocale(new Date()) ? '<span class="badge badge-warn">Programmé</span>' : '')}</div>
       </div>
       <div class="data-actions">
+        ${a.publie !== false ? `<button class="btn-sm" onclick="window.texteGoogleBusiness('${a.id}')" title="Texte prêt à copier pour la fiche Google Business">Google Business</button>` : ''}
         <button class="btn-sm" onclick="window.editerArticleBlog('${a.id}')">Modifier</button>
         <button class="btn-sm danger" onclick="window.supprimerArticleBlog('${a.id}')">Supprimer</button>
       </div>
@@ -2776,6 +2777,45 @@ async function chargerBlogAdmin() {
 document.getElementById('btnAjouterArticleBlog').addEventListener('click', () => window.ouvrirModalArticleBlog());
 window.editerArticleBlog = (id) => window.ouvrirModalArticleBlog(window._articlesBlog[id]);
 window.supprimerArticleBlog = async (id) => { if (!confirm('Supprimer cet article ?')) return; await deleteDoc(doc(db, 'articles_blog', id)); chargerBlogAdmin(); };
+// V01-067 : texte de publication Google Business tiré d'un article du blog
+// (Lara le copie sur sa fiche Google ; limite Google : 1 500 caractères).
+// Le texte est placé avec .value (jamais en HTML) : pas de risque XSS.
+function texteGoogleBusinessDepuis(a) {
+  const propre = (t) => String(t || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim();
+  let corps = propre(a.resume) || propre(a.contenu).split(/\n\s*\n/)[0] || '';
+  const fin = "\n\nLa suite sur le blog de Lar'Allegria (lien sous la publication).";
+  const max = 1500 - propre(a.titre).length - fin.length - 4;
+  if (corps.length > max) corps = corps.slice(0, max).replace(/\s+\S*$/, '') + '…';
+  return propre(a.titre) + '\n\n' + corps + fin;
+}
+window.texteGoogleBusiness = (id) => {
+  const a = window._articlesBlog[id]; if (!a) return;
+  const lien = 'https://web-pub.github.io/Lar-allegria/blog.html#article-' + encodeURIComponent(id);
+  document.getElementById('modalZone').innerHTML = `
+    <div class="modal-overlay" id="modalOverlayGB">
+      <div class="modal-box" style="max-width:640px;">
+        <h3>Publication Google Business</h3>
+        <p class="note-aide">Sur la fiche Google : « Ajouter une actualité », coller le texte, puis bouton « En savoir plus » avec le lien ci-dessous. Ajouter si possible la photo de l'article.</p>
+        <div class="field"><label for="gb-texte">Texte <span class="hint" id="gb-compte"></span></label><textarea id="gb-texte" rows="9" readonly></textarea></div>
+        <div class="field"><label for="gb-lien">Lien du bouton « En savoir plus »</label><input id="gb-lien" readonly></div>
+        <div class="modal-actions">
+          <button class="btn-sm" type="button" id="gb-copier-lien">Copier le lien</button>
+          <button class="btn-sm primary" type="button" id="gb-copier">Copier le texte</button>
+          <button class="btn-sm" type="button" onclick="window.fermerModal()">Fermer</button>
+        </div>
+      </div>
+    </div>`;
+  const t = texteGoogleBusinessDepuis(a);
+  document.getElementById('gb-texte').value = t;
+  document.getElementById('gb-lien').value = lien;
+  document.getElementById('gb-compte').textContent = '— ' + t.length + ' / 1 500 caractères';
+  const copier = async (val, btn) => {
+    try { await navigator.clipboard.writeText(val); btn.textContent = 'Copié'; }
+    catch (e) { btn.textContent = 'Sélectionnez et copiez à la main'; }
+  };
+  document.getElementById('gb-copier').addEventListener('click', (e) => copier(t, e.currentTarget));
+  document.getElementById('gb-copier-lien').addEventListener('click', (e) => copier(lien, e.currentTarget));
+};
 window.ouvrirModalArticleBlog = (a) => {
   const html = `
     <div class="modal-overlay" id="modalOverlayArticleBlog">

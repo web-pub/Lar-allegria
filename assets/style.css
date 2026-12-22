@@ -274,7 +274,7 @@ nav.main-nav { margin-left: auto; }
   right: 0;
   bottom: 3px;
   height: 14px;
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDM2IDE4Ij48cmVjdCB4PSIxMyIgeT0iMyIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iI0U4QTIzMCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMTYuNSA2LjUpIi8+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjYuNSIgcj0iMS4zIiBmaWxsPSIjMkIxQjE0Ii8+PC9zdmc+"), linear-gradient(90deg, transparent 0%, rgba(232,162,48,0.5) 15%, rgba(232,162,48,0.5) 85%, transparent 100%);
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDM2IDE4Ij48cmVjdCB4PSIxMyIgeT0iMyIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iI0M5QTI0QSIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMTYuNSA2LjUpIi8+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjYuNSIgcj0iMS4zIiBmaWxsPSIjMkIxQjE0Ii8+PC9zdmc+"), linear-gradient(90deg, transparent 0%, rgba(201,162,74,0.5) 15%, rgba(201,162,74,0.5) 85%, transparent 100%);
   background-size: 36px 14px, 100% 1px;
   background-repeat: repeat-x, no-repeat;
   background-position: bottom left, bottom left;
@@ -301,7 +301,7 @@ nav.main-nav { margin-left: auto; }
   border-radius: 10px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
-  border: 1px solid rgba(216, 174, 95, 0.35);
+  border: 1px solid rgba(201,162,74, 0.35);
 }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -352,7 +352,7 @@ nav.main-nav { margin-left: auto; }
   right: 0;
   bottom: 3px;
   height: 14px;
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDM2IDE4Ij48cmVjdCB4PSIxMyIgeT0iMyIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iI0U4QTIzMCIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMTYuNSA2LjUpIi8+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjYuNSIgcj0iMS4zIiBmaWxsPSIjMkIxQjE0Ii8+PC9zdmc+"), linear-gradient(90deg, transparent 0%, rgba(232,162,48,0.5) 15%, rgba(232,162,48,0.5) 85%, transparent 100%);
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDM2IDE4Ij48cmVjdCB4PSIxMyIgeT0iMyIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iI0M5QTI0QSIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMTYuNSA2LjUpIi8+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjYuNSIgcj0iMS4zIiBmaWxsPSIjMkIxQjE0Ii8+PC9zdmc+"), linear-gradient(90deg, transparent 0%, rgba(201,162,74,0.5) 15%, rgba(201,162,74,0.5) 85%, transparent 100%);
   background-size: 36px 14px, 100% 1px;
   background-repeat: repeat-x, no-repeat;
   background-position: bottom left, bottom left;
@@ -398,7 +398,7 @@ nav.main-nav { margin-left: auto; }
   background: var(--rouge);
   color: var(--white);
 }
-.btn-rouge:hover { box-shadow: 0 8px 18px -6px rgba(156,43,51,0.55); }
+.btn-rouge:hover { box-shadow: 0 8px 18px -6px rgba(142,31,47,0.55); }
 
 .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
 
@@ -750,7 +750,7 @@ blockquote.pull-quote {
 .flourish span {
   flex: 1;
   height: 1px;
-  background: rgba(216, 174, 95, 0.45);
+  background: rgba(201,162,74, 0.45);
 }
 .flourish i {
   font-style: normal;
@@ -759,7 +759,7 @@ blockquote.pull-quote {
   line-height: 1;
 }
 .hero .flourish i, .page-hero .flourish i { color: var(--or-light); }
-.section-alt .flourish span, section:not(.hero):not(.page-hero) .flourish span { background: rgba(156, 43, 51, 0.3); }
+.section-alt .flourish span, section:not(.hero):not(.page-hero) .flourish span { background: rgba(142,31,47, 0.3); }
 .section-alt .flourish i, section:not(.hero):not(.page-hero) .flourish i { color: var(--rouge); }
 
 /* ---------- Cartes médias (chevaux, événements, blog) ---------- */
@@ -1071,7 +1071,7 @@ nav.main-nav ul.sous-menu a { display: block; }
 @media (min-width: 861px) {
   nav.main-nav > ul { flex-wrap: nowrap; gap: 4px; align-items: center; }
   nav.main-nav > ul > li > a { font-size: 0.92rem; padding: 8px 14px; }
-  nav.main-nav ul.sous-menu { min-width: 190px; padding: 8px; gap: 2px; border: 1px solid rgba(232,162,48,0.35); }
+  nav.main-nav ul.sous-menu { min-width: 190px; padding: 8px; gap: 2px; border: 1px solid rgba(201,162,74,0.35); }
   nav.main-nav ul.sous-menu a { padding: 8px 12px; border-radius: 8px; font-size: 0.88rem; }
   nav.main-nav ul.sous-menu a.active { background: var(--or); color: var(--noir-dark); }
 }

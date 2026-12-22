@@ -210,7 +210,7 @@
   line-height: 1.15;
   cursor: pointer;
 }
-.tab-btn .ic { flex: 0 0 18px; width: 18px; height: 18px; color: var(--rouge-dark, #8B2E2E); }
+.tab-btn .ic { flex: 0 0 18px; width: 18px; height: 18px; color: var(--rouge-dark, #5E1320); }
 .tab-btn.active .ic { color: currentColor; }
 .tab-btn span { overflow-wrap: normal; hyphens: auto; -webkit-hyphens: auto; }
 .tab-btn.hidden { display: none; }
@@ -611,7 +611,7 @@
   letter-spacing: 0.03em; color: var(--terre);
 }
 .compta-table td { padding: 8px 10px; border-bottom: 1px solid #EDE3D0; vertical-align: top; }
-.compta-table tr:hover td { background: rgba(232,162,48,0.06); }
+.compta-table tr:hover td { background: rgba(201,162,74,0.06); }
 .compta-table td.montant-recette { color: #2C6E3F; font-weight: 600; white-space: nowrap; }
 .compta-table td.montant-depense { color: #8A2E2E; font-weight: 600; white-space: nowrap; }
 .compta-table td.solde { font-weight: 700; white-space: nowrap; }
@@ -660,13 +660,13 @@
 /* Sous-onglets (Comptabilité, Paramètres) */
 .subtab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid #DCCBA8; }
 .subtab-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid #DCCBA8; background: var(--white); color: var(--noir-dark); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-.subtab-btn.active { background: var(--rouge-dark, #8B2E2E); border-color: var(--rouge-dark, #8B2E2E); color: var(--white); }
+.subtab-btn.active { background: var(--rouge-dark, #5E1320); border-color: var(--rouge-dark, #5E1320); color: var(--white); }
 .subtab-btn.hidden { display: none; }
 .sub-panel.hidden { display: none; }
 
 /* V01-065 : icônes dessinées (remplacent les émojis) */
 .ic { display: inline-block; vertical-align: -0.2em; flex-shrink: 0; }
-h2 .ic, h3 .ic { color: var(--rouge-dark, #8B2E2E); vertical-align: -0.12em; }
+h2 .ic, h3 .ic { color: var(--rouge-dark, #5E1320); vertical-align: -0.12em; }
 .subtab-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
 .form-success .ic, .banner-alert .ic, .data-sub .ic { vertical-align: -0.25em; }
 .carte-tampon .ic, .carte-cadeau .ic { width: 26px; height: 26px; }

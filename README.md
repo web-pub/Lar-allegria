@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-066)
+# Lar'Allegria by Lara Rossoux — site du club (V01-067)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -327,4 +327,10 @@ prochains stages/spectacles ouverts au public.
 - Accueil : découpe en biais sous la grande photo, trait doré tracé à la main sous le titre, cartes avec photo (sépia, couleur au survol sur ordinateur ; toujours en couleur sur téléphone), bande « Comment ça se passe » en sable inclinée, pointillés dorés sur la bande de contact.
 - Nouvelle photo : `assets/photo-lara-cheval.webp` (carte Lara). `assets/hero-lara.webp` sert à la carte Inscription.
 - Animations coupées si l'appareil demande moins de mouvement.
+- Aucun changement Firestore (seul le numéro de version des règles change).
+
+## V01-067 — Harmonisation et texte Google Business
+
+- Dernières couleurs de l'ancienne palette remplacées (ornements des bandeaux, fonds légers, couleurs de secours).
+- Administration > Blog : bouton « Google Business » sur chaque article publié. Il prépare le texte de l'actualité (titre + résumé ou premier paragraphe, 1 500 caractères au plus) et le lien du bouton « En savoir plus » vers l'article. La fiche Google est gérée par Lara : elle copie et colle.
 - Aucun changement Firestore (seul le numéro de version des règles change).
