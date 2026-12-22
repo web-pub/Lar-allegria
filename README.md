@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-077)
+# Lar'Allegria by Lara Rossoux — site du club (V01-078)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,10 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-078 — Correctif
+
+- Onglet Blog : le tableau des articles s'affiche en vraies lignes sur ordinateur (les lignes reprenaient par erreur le style des fiches `.data-row`).
 
 ## V01-077 — Blog modifiable par l'admin et le super admin, Infos membres
 

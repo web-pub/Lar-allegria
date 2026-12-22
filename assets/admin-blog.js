@@ -54,21 +54,21 @@ function afficherListe() {
     <button class="btn-sm primary" id="blogNouveau">+ Nouvel article</button></div>
   <div class="field" style="max-width:360px"><label for="blogFiltre">Rechercher</label><input id="blogFiltre" type="search" placeholder="Titre ou thème"></div>
   <div class="table-wrap"><table class="blog-admin-table"><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody id="blogListe">${tries.map(a => `
-    <tr class="data-row" data-titre="${esc((a.titre + ' ' + (THEMES[a.theme] || '')).toLowerCase())}">
+    <tr class="blog-ligne" data-titre="${esc((a.titre + ' ' + (THEMES[a.theme] || '')).toLowerCase())}">
       <td data-label="Titre"><strong>${esc(a.titre)}</strong><br><span class="blog-admin-info">${esc(THEMES[a.theme] || a.theme || '')}</span>
         ${(a.titreSeo || a.titre).length > TITRE_MAX ? '<span class="badge badge-warn">Titre Google trop long</span>' : ''} ${(a.description || '').length > META_MAX ? '<span class="badge badge-warn">Description trop longue</span>' : ''}</td>
       <td data-label="Statut">${statut(a)}</td>
       <td data-label="Mise en ligne">${dateLisible(a.date)}</td>
-      <td class="blog-admin-actions">
+      <td><div class="blog-admin-actions">
         <button class="btn-sm" data-modifier="${esc(a.id)}">Modifier</button>
         ${a.brouillon ? `<button class="btn-sm primary" data-programmer="${esc(a.id)}">Programmer</button>` : `<button class="btn-sm" data-brouillon="${esc(a.id)}">Repasser en brouillon</button>`}
         ${a.date > new Date() || a.brouillon ? '' : `<a class="btn-sm" href="blog/${esc(a.id)}.html" target="_blank" rel="noopener">Voir</a>`}
         <button class="btn-sm danger" data-supprimer="${esc(a.id)}">Supprimer</button>
-      </td>
+      </div></td>
     </tr>`).join('')}</tbody></table></div>`;
   zone.querySelector('#blogFiltre').addEventListener('input', e => {
     const q = e.target.value.trim().toLowerCase();
-    zone.querySelectorAll('#blogListe .data-row').forEach(r => { r.hidden = q && !r.dataset.titre.includes(q); });
+    zone.querySelectorAll('#blogListe .blog-ligne').forEach(r => { r.hidden = q && !r.dataset.titre.includes(q); });
   });
   zone.querySelector('#blogNouveau').addEventListener('click', () => editer(null));
   zone.querySelectorAll('[data-modifier]').forEach(b => b.addEventListener('click', () => editer(b.dataset.modifier)));
@@ -203,7 +203,7 @@ function listeInfos() {
   zoneInfos.innerHTML = `<div class="table-wrap"><table class="blog-admin-table"><thead><tr><th>Titre</th><th>Date</th><th></th></tr></thead><tbody>${infos.map(x => `
     <tr><td data-label="Titre"><strong>${esc(x.titre)}</strong><br><span class="blog-admin-info">${esc((x.texte || '').slice(0, 120))}${(x.texte || '').length > 120 ? '…' : ''}</span></td>
     <td data-label="Mise en ligne">${dateLisible(x.d)}</td>
-    <td class="blog-admin-actions"><button class="btn-sm" data-info-modifier="${esc(x.id)}">Modifier</button><button class="btn-sm danger" data-info-supprimer="${esc(x.id)}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>`;
+    <td><div class="blog-admin-actions"><button class="btn-sm" data-info-modifier="${esc(x.id)}">Modifier</button><button class="btn-sm danger" data-info-supprimer="${esc(x.id)}">Supprimer</button></div></td></tr>`).join('')}</tbody></table></div>`;
   zoneInfos.querySelectorAll('[data-info-modifier]').forEach(b => b.addEventListener('click', () => editerInfo(b.dataset.infoModifier)));
   zoneInfos.querySelectorAll('[data-info-supprimer]').forEach(b => b.addEventListener('click', () => supprimerInfo(b.dataset.infoSupprimer)));
 }
