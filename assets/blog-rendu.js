@@ -146,7 +146,7 @@ export function articleHtml(a, autres = []) {
     <h1>${esc(a.titre)}</h1>
   </header>
   ${img ? `<figure class="article-photo"><img src="${img}" width="1200" height="630" alt="${esc(a.imageAlt || a.titre)}"><figcaption>Photo${a.imageAuteur ? ' : ' + esc(a.imageAuteur) : ''} (Unsplash)</figcaption></figure>` : ''}
-  ${a.theme === 'enfants' ? `<p class="sacres-sabots-bandeau"><img class="mascotte" src="assets/sacres-sabots/mascotte.svg" alt="" width="44" height="44"><span>Sacrés Sabots !</span> Le magazine des jeunes curieux du monde équestre, avec Lucero, notre cheval espagnol malicieux. <button type="button" class="btn-fiche" data-imprimer-fiche>Imprimer la fiche</button></p>` : ''}
+  ${a.theme === 'enfants' ? `<p class="sacres-sabots-bandeau"><img class="mascotte" src="assets/sacres-sabots/lucero-tete.webp" alt="" width="52" height="52"><span>Sacrés Sabots !</span> Le magazine des jeunes curieux du monde équestre, avec Lucero, notre cheval espagnol malicieux. <button type="button" class="btn-fiche" data-imprimer-fiche>Imprimer la fiche</button></p>` : ''}
   <aside class="article-enbref" aria-label="En bref"><p class="article-enbref-titre">En bref</p><p>${esc(a.enBref)}</p></aside>
   <div class="article-corps">
 ${corpsHtml(a.contenu, 'q-' + a.id)}

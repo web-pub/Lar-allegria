@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-075)
+# Lar'Allegria by Lara Rossoux — site du club (V01-076)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,10 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-076 — Lucero, l'illustration d'Hélène
+
+- La mascotte du magazine jeunesse est l'illustration de Lucero fournie par Hélène (`assets/sacres-sabots/lucero.webp`, tête : `lucero-tete.webp`), dans le bandeau de chaque numéro et les encadrés « Mission observation ».
 
 ## V01-075 — Sabots « fantômes » sur l'accueil
 

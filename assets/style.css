@@ -1372,7 +1372,7 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 .schema img { width: 100%; height: auto; display: block; }
 .schema figcaption { font-size: .88rem; color: var(--terre); margin-top: 8px; text-align: center; }
 .encadre { position: relative; background: #FFF6E4; border: 2px dashed var(--or); border-radius: var(--radius); padding: 16px 18px 16px 84px; margin: 22px 0; min-height: 84px; }
-.encadre::before { content: ""; position: absolute; left: 12px; top: 12px; width: 60px; height: 60px; background: url("sacres-sabots/mascotte.svg") center / contain no-repeat; }
+.encadre::before { content: ""; position: absolute; left: 12px; top: 12px; width: 60px; height: 60px; background: url("sacres-sabots/lucero-tete.webp") center / cover no-repeat; border-radius: 50%; border: 2px solid var(--or); box-shadow: 0 2px 6px rgba(43,27,20,.2); }
 .encadre p { margin: 0 0 6px; }
 .encadre .encadre-titre { font-family: var(--font-display); color: var(--rouge); font-size: 1.08rem; }
 @media (max-width: 520px) { .encadre { padding: 74px 14px 14px; } .encadre::before { left: 14px; top: 10px; width: 54px; height: 54px; } }
@@ -1402,6 +1402,6 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 .reponses summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--rouge); }
 .reponses[open] { padding-bottom: 12px; }
 @media print { .reponses { display: none !important; } }
-.sacres-sabots-bandeau .mascotte { width: 44px; height: 44px; flex: none; background: #F4EFE6; border-radius: 50%; padding: 3px; animation: lucero-hoche 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
+.sacres-sabots-bandeau .mascotte { width: 52px; height: 52px; flex: none; object-fit: cover; background: #fff; border-radius: 50%; border: 2px solid var(--or); animation: lucero-hoche 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes lucero-hoche { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-8deg); } 90% { transform: rotate(6deg); } 95% { transform: rotate(-3deg); } }
 @media (prefers-reduced-motion: reduce) { .sacres-sabots-bandeau .mascotte { animation: none; } }
