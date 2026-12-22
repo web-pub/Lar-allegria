@@ -291,3 +291,4 @@ prochains stages/spectacles ouverts au public.
 - Numéro de version `?v=V01-061` sur les CSS et JS (le navigateur recharge la nouvelle version).
 - **Changement de mot de passe obligatoire chaque trimestre** (1er janvier, 1er avril, 1er juillet, 1er octobre), pour tous les comptes, comme sur le site des Cabots (`assets/mdp-trimestre.js`). Fenêtre bloquante le jour J, avertissement 7 jours avant. Un changement fait pendant ces 7 jours compte pour l'échéance. Point de départ : 22/12/2026, donc premier changement demandé le 1er janvier 2027.
 - Nouveau champ Firestore : `membres.dateDernierChangementMdp` (le membre peut l'écrire sur sa propre fiche).
+- Fichier `googleba32b5e5b6a34871.html` à la racine : vérification Google Search Console. **Ne jamais le supprimer.**
