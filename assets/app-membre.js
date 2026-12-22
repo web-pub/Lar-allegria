@@ -8,7 +8,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, avertissementMdp, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-073';
+const VERSION_SITE = 'V01-074';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Date lisible : « Dimanche 27/09/2026 »

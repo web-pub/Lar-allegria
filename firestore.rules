@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-073
+// Site : Lar'Allegria by Lara Rossoux — V01-074
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -317,11 +317,24 @@ service cloud.firestore {
     // filtrée sur l'heure). Le public lit un article à la fois, après sa date ;
     // la liste du blog est le fichier blog/articles.json fabriqué par GitHub.
     match /articles_blog/{id} {
+      // Lisible par tous une fois paru, sauf s'il est en brouillon (V01-074).
       allow get: if (resource.data.datePublication is timestamp
-                     && resource.data.datePublication <= request.time)
+                     && resource.data.datePublication <= request.time
+                     && resource.data.get('brouillon', false) != true)
                   || estSuperAdmin();
       allow list: if estSuperAdmin();
       allow write: if estSuperAdmin();
+    }
+
+    // Liste des identifiants d'articles (sans contenu), lue par la publication
+    // automatique pour savoir quels articles chercher (V01-074).
+    match /articles_blog_index/{doc} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if estSuperAdmin()
+                   && request.resource.data.keys().hasOnly(['ids', 'maj'])
+                   && request.resource.data.ids is list
+                   && request.resource.data.ids.size() <= 1000;
     }
 
     // Planning des membres bénévoles (qui vient quand, pour quelle tâche).

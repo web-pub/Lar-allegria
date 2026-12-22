@@ -709,3 +709,19 @@ button, input, select, textarea { font-family: inherit; }
 .compteur { display: block; font-size: .8rem; color: var(--terre); text-align: right; margin-top: 4px; }
 .compteur.trop, .blog-admin-msg.erreur { color: #A11D2B; font-weight: 700; }
 .blog-admin-msg.ok { color: #2E6B34; font-weight: 700; }
+/* V01-074 : tableau des articles, comme l'onglet Blog du site de Céline */
+.blog-admin-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.blog-admin-table th { text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--terre); padding: 8px 10px; border-bottom: 2px solid #EDE3D0; }
+.blog-admin-table td { padding: 10px; border-bottom: 1px solid #EDE3D0; vertical-align: top; }
+.blog-admin-table tr:hover td { background: rgba(201,162,74,0.06); }
+.blog-admin-table tr[hidden] { display: none; }
+.blog-admin-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.blog-admin-actions a.btn-sm { text-decoration: none; display: inline-flex; align-items: center; }
+@media (max-width: 700px) {
+  .blog-admin-table thead { display: none; }
+  .blog-admin-table, .blog-admin-table tbody, .blog-admin-table tr, .blog-admin-table td { display: block; width: 100%; }
+  .blog-admin-table tr { border: 1px solid #EDE3D0; border-radius: 10px; margin-bottom: 10px; background: #fff; }
+  .blog-admin-table td { border: 0; padding: 6px 12px; }
+  .blog-admin-table td[data-label="Statut"]::before, .blog-admin-table td[data-label="Mise en ligne"]::before { content: attr(data-label) " : "; color: var(--terre); font-size: .8rem; }
+  .blog-admin-actions { justify-content: flex-start; padding-bottom: 12px !important; }
+}

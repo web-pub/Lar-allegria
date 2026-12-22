@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-073)
+# Lar'Allegria by Lara Rossoux — site du club (V01-074)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,14 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-074 — Onglet Blog comme sur le site de Céline, mascotte Lucero
+
+- Onglet « Blog » du Super Admin présenté comme chez Céline : tableau Titre / Statut (Brouillon, Programmé, En ligne) / Mise en ligne, le plus récent en haut ; boutons Nouvel article, Modifier, Programmer, Repasser en brouillon, Voir, Supprimer.
+- Nouvel article : adresse tirée du titre, date proposée au prochain dimanche libre à 20 h 30.
+- Champ `brouillon` : un article en brouillon n'est jamais lisible par le public (règle Firestore), et sa page est retirée au passage suivant de la publication.
+- `articles_blog_index/ids` : liste publique des identifiants (sans contenu), tenue à jour par l'onglet Blog et lue par la publication automatique.
+- Mascotte du magazine jeunesse : Lucero, dans le bandeau de chaque numéro.
 
 ## V01-073 — Référencement automatique, onglet Blog, sabots et effets 3D
 

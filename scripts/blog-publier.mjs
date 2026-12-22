@@ -39,10 +39,15 @@ async function articlesPublies() {
     const brut = JSON.parse(await readFile(SOURCE, 'utf8'));
     return brut.map(a => ({ ...a, date: new Date(a.datePublication) })).filter(a => a.date <= new Date());
   }
-  const ids = JSON.parse(await readFile('scripts/photos-blog.json', 'utf8')).photos.map(p => p.article).filter(slugValide);
+  const ids = JSON.parse(await readFile('scripts/photos-blog.json', 'utf8')).photos.map(p => p.article);
+  // V01-074 : les articles créés dans l'onglet Blog de l'administration sont
+  // listés dans articles_blog_index/ids (identifiants seulement, lecture publique).
+  const ri = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/articles_blog_index/ids?key=${CLE_API}`);
+  if (ri.ok) ids.push(...(champ((await ri.json()).fields?.ids) || []));
+  else if (ri.status !== 404) throw new Error('Lecture de la liste des articles impossible : HTTP ' + ri.status);
   const base = `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/articles_blog/`;
   const out = [];
-  for (const id of [...new Set(ids)]) {
+  for (const id of [...new Set(ids.filter(slugValide))]) {
     const r = await fetch(base + id + '?key=' + CLE_API);
     if (r.status === 403 || r.status === 404) continue;           // pas encore paru, ou absent
     if (!r.ok) throw new Error('Lecture Firestore impossible pour ' + id + ' : HTTP ' + r.status);
