@@ -14,7 +14,7 @@ export const THEMES = {
   culture: 'Chevaux espagnols',
   club: 'Vie du club et humour',
   pratique: 'Conseils pratiques',
-  enfants: 'Pour les enfants'
+  enfants: 'Sacrés Sabots ! (jeunesse)'
 };
 
 const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -47,20 +47,62 @@ function liens(texteEchappe) {
     (m, t, href) => `<a href="${href}">${t}</a>`);
 }
 
-// Texte : paragraphes séparés par une ligne vide ; « ## » = intertitre ;
-// lignes commençant par « - » = liste.
-export function corpsHtml(contenu) {
+// Texte : paragraphes séparés par une ligne vide.
+//   ## Titre            intertitre (ouvre une rubrique)
+//   - élément           liste (toutes les lignes du bloc)
+//   ![légende](assets/sacres-sabots/x.svg)   schéma ou image du site
+//   >> Titre            encadré (« Le savais-tu ? »…) ; lignes suivantes = texte
+//   Q: question / - mauvaise réponse / + bonne réponse / = explication   (quiz)
+// Rubriques imprimées sur la fiche A4 (magazine jeunesse) :
+const FICHE = ['ce que tu dois retenir', 'les mots des pros', 'le défi du mois', 'vrai ou faux ?'];
+const SCHEMA = /^!\[([^\]\n]{1,200})\]\((assets\/[a-z0-9\-\/]+\.(svg|webp|jpg|png))\)$/i;
+export function corpsHtml(contenu, cle = 'q') {
   const blocs = String(contenu || '').replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-  return blocs.map(b => {
-    if (b.startsWith('## ')) return `<h2>${liens(esc(b.slice(3).trim()))}</h2>`;
+  let nq = 0;
+  const parts = blocs.map(b => {
+    if (b.startsWith('## ')) return { h2: b.slice(3).trim() };
+    if (b.startsWith('### ')) return { html: `<h3>${esc(b.slice(4).trim())}</h3>` };
     const lignes = b.split('\n').map(l => l.trim());
-    if (lignes.every(l => l.startsWith('- '))) return `<ul>${lignes.map(l => `<li>${liens(esc(l.slice(2)))}</li>`).join('')}</ul>`;
-    return `<p>${liens(esc(lignes.join(' ')))}</p>`;
-  }).join('\n');
+    const m = lignes.length === 1 && lignes[0].match(SCHEMA);
+    if (m && !m[2].includes('..')) return { html: `<figure class="schema"><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"><figcaption>${esc(m[1])}</figcaption></figure>` };
+    if (lignes[0].startsWith('>> ')) {
+      return { html: `<aside class="encadre"><p class="encadre-titre">${esc(lignes[0].slice(3))}</p>${lignes.slice(1).map(l => `<p>${liens(esc(l))}</p>`).join('')}</aside>` };
+    }
+    if (lignes[0].startsWith('Q: ')) {
+      nq += 1;
+      const opts = lignes.filter(l => /^[-+] /.test(l));
+      const bonne = opts.findIndex(l => l.startsWith('+ '));
+      const expl = (lignes.find(l => l.startsWith('= ')) || '= ').slice(2);
+      const nom = `${cle}-${nq}`;
+      return { html: `<fieldset class="quiz-q" data-bonne="${bonne}"><legend>${esc(lignes[0].slice(3))}</legend>${opts.map((o, i) => `<label><input type="radio" name="${nom}" value="${i}"> <span>${esc(o.slice(2))}</span></label>`).join('')}<button type="button" class="btn-quiz">Vérifier</button><p class="quiz-explic" hidden><strong class="quiz-verdict"></strong> ${esc(expl)}</p></fieldset>` };
+    }
+    if (lignes.every(l => /^\d+\. /.test(l))) {
+      const debut = parseInt(lignes[0], 10);
+      return { html: `<ol${debut > 1 ? ` start="${debut}"` : ''}>${lignes.map(l => `<li>${liens(esc(l.replace(/^\d+\. /, '')))}</li>`).join('')}</ol>` };
+    }
+    if (lignes.every(l => l.startsWith('- '))) return { html: `<ul>${lignes.map(l => `<li>${liens(esc(l.slice(2)))}</li>`).join('')}</ul>` };
+    return { html: `<p>${liens(esc(lignes.join(' ')))}</p>` };
+  });
+  // regroupement en rubriques (une par intertitre)
+  // Une rubrique « Correction… » se replie : les réponses restent cachées jusqu'au clic.
+  let out = '', ouvert = '';
+  for (const p of parts) {
+    if (p.h2 !== undefined) {
+      if (ouvert) out += `</${ouvert}>\n`;
+      if (/^correction/i.test(p.h2)) {
+        out += `<details class="rubrique reponses"><summary>${esc(p.h2)} : voir les réponses</summary>\n`; ouvert = 'details';
+      } else {
+        const fiche = FICHE.some(f => p.h2.toLowerCase().startsWith(f)) ? ' fiche' : '';
+        out += `<section class="rubrique${fiche}"><h2>${liens(esc(p.h2))}</h2>\n`; ouvert = 'section';
+      }
+    } else out += p.html + '\n';
+  }
+  if (ouvert) out += `</${ouvert}>\n`;
+  return out;
 }
 
 export function nbMots(contenu) {
-  return String(contenu || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^## /gm, '').split(/\s+/).filter(Boolean).length;
+  return String(contenu || '').replace(/^!\[.*$/gm, '').replace(/^(>> |Q: |[-+=] |#+ |\d+\. )/gm, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^## /gm, '').split(/\s+/).filter(Boolean).length;
 }
 
 // Article complet (partie centrale de la page).
@@ -69,15 +111,16 @@ export function articleHtml(a, autres = []) {
   const minutes = Math.max(2, Math.round(nbMots(a.contenu) / 220));
   const suite = autres.slice(0, 3);
   return `
-<article class="article-blog">
+<article class="article-blog${a.theme === 'enfants' ? ' article-enfants' : ''}">
   <header class="article-tete">
     <p class="article-meta"><span>${esc(THEMES[a.theme] || 'Blog')}</span> · <time datetime="${a.date ? a.date.toISOString() : ''}">${esc(dateFr(a.date))}</time> · ${minutes} min de lecture</p>
     <h1>${esc(a.titre)}</h1>
   </header>
   ${img ? `<figure class="article-photo"><img src="${img}" width="1200" height="630" alt="${esc(a.imageAlt || a.titre)}"><figcaption>Photo${a.imageAuteur ? ' : ' + esc(a.imageAuteur) : ''} (Unsplash)</figcaption></figure>` : ''}
+  ${a.theme === 'enfants' ? `<p class="sacres-sabots-bandeau"><span>Sacrés Sabots !</span> Le magazine des jeunes curieux du monde équestre <button type="button" class="btn-fiche" data-imprimer-fiche>Imprimer la fiche</button></p>` : ''}
   <aside class="article-enbref" aria-label="En bref"><p class="article-enbref-titre">En bref</p><p>${esc(a.enBref)}</p></aside>
   <div class="article-corps">
-${corpsHtml(a.contenu)}
+${corpsHtml(a.contenu, 'q-' + a.id)}
   </div>
   <div class="article-appel">
     <p>Envie d'essayer ? Les cours sont individuels, d'une heure, sur le manège privé de Lara à Grâce-Hollogne.</p>

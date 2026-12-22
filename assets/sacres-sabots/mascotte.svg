@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Bravo, la mascotte de Sacrés Sabots !">
+  <path d="M28 116 C22 86 27 58 43 42 L47 18 L56 33 C63 27 72 26 80 30 C93 37 106 55 110 69 C113 80 106 88 96 86 C88 84 81 80 73 78 C68 92 64 104 63 116 Z" fill="#E4E0D8" stroke="#2B1B14" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M43 42 C33 54 28 72 30 92 C34 74 40 60 50 50 C44 66 42 82 44 98 C48 78 54 62 62 52 Z" fill="#8E8A85" stroke="#2B1B14" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M47 18 L56 33 L50 34 Z" fill="#B9B3AA"/>
+  <circle cx="76" cy="47" r="5.5" fill="#2B1B14"/><circle cx="78" cy="45" r="1.8" fill="#fff"/>
+  <ellipse cx="101" cy="73" rx="3" ry="2.2" fill="#2B1B14"/>
+  <path d="M90 82 C95 85 100 85 104 82" fill="none" stroke="#2B1B14" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M40 104 C50 100 58 100 66 104" fill="none" stroke="#8E1F2F" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="53" cy="103" r="3.5" fill="#C9A24A"/>
+</svg>

@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-071)
+# Lar'Allegria by Lara Rossoux — site du club (V01-072)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,16 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-072 — 50 articles du dimanche et magazine « Sacrés Sabots ! »
+
+- Les 50 articles d'Hélène (série « Blog équestre 2027 ») sont dans Firestore, un chaque dimanche à 20 h 30 (du 3 janvier au 26 décembre 2027, pauses les 25 juillet et 22 août).
+- Magazine jeunesse « Sacrés Sabots ! » (8 à 18 ans, tutoiement) : 12 numéros, le premier mercredi du mois à 14 h 30. Thème `enfants`, catégorie « Sacrés Sabots ! », identifiants `sacres-sabots-…`.
+- Schémas dessinés pour le site (SVG, couleurs du site) dans `assets/sacres-sabots/`, avec la mascotte (cheval espagnol gris) dans les encadrés « Mission ».
+- Syntaxe du contenu (assets/blog-rendu.js) : `## ` rubrique, `### ` sous-titre, `1. ` liste numérotée, `- ` liste, `![légende](assets/… .svg)` schéma, `>> Titre` encadré. Une rubrique « Correction… » se replie (réponses cachées jusqu'au clic).
+- `assets/quiz.js` : bouton « Imprimer la fiche » (A4 : mots des pros et défi du mois, sans les réponses) et quiz à choix (syntaxe `Q:` / `- ` / `+ ` / `= `, gardée pour plus tard).
+- Publication automatique : dimanche 20 h 35 et mercredi 14 h 35 (heure belge), plus le rattrapage du matin.
+- Photos libres de droit (Unsplash) pour les 62 articles, téléchargées par la tâche « Photos du blog ».
 
 ## V01-071 — Articles d'Hélène, dimanche 20 h 30, sabots animés, rubrique enfants
 

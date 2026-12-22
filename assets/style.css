@@ -1333,3 +1333,46 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
   .piste-anim span { animation: none; opacity: .45; }
 }
 @media (max-width: 860px) { .hero::before { display: none; } }
+
+/* ==========================================================================
+   V01-072 : magazine jeunesse « Sacrés Sabots ! » : schémas, encadrés avec la
+   mascotte Bravo, quiz interactif, fiche A4 imprimable.
+   ========================================================================== */
+.sacres-sabots-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--noir); color: #F1E2D3; padding: 12px 16px; border-radius: var(--radius); margin: 0 0 20px; font-size: .95rem; }
+.sacres-sabots-bandeau span { font-family: var(--font-display); color: var(--or-light); font-size: 1.2rem; }
+.btn-fiche { margin-left: auto; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--or); background: transparent; color: var(--white); font: inherit; font-weight: 600; cursor: pointer; }
+.article-corps .rubrique { margin: 0 0 8px; padding: 0; }
+.schema { margin: 20px 0 24px; background: var(--white); border: 1px solid var(--paper-warm); border-radius: var(--radius); padding: 14px; }
+.schema img { width: 100%; height: auto; display: block; }
+.schema figcaption { font-size: .88rem; color: var(--terre); margin-top: 8px; text-align: center; }
+.encadre { position: relative; background: #FFF6E4; border: 2px dashed var(--or); border-radius: var(--radius); padding: 16px 18px 16px 84px; margin: 22px 0; min-height: 84px; }
+.encadre::before { content: ""; position: absolute; left: 12px; top: 12px; width: 60px; height: 60px; background: url("sacres-sabots/mascotte.svg") center / contain no-repeat; }
+.encadre p { margin: 0 0 6px; }
+.encadre .encadre-titre { font-family: var(--font-display); color: var(--rouge); font-size: 1.08rem; }
+@media (max-width: 520px) { .encadre { padding: 74px 14px 14px; } .encadre::before { left: 14px; top: 10px; width: 54px; height: 54px; } }
+.quiz-q { border: 1px solid var(--paper-warm); border-radius: var(--radius); background: var(--white); padding: 14px 16px; margin: 0 0 14px; }
+.quiz-q legend { font-weight: 700; padding: 0 6px; color: var(--noir-dark); }
+.quiz-q label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+.quiz-q label input { width: 20px; height: 20px; accent-color: var(--rouge); flex: none; }
+.quiz-q label.juste { background: #E6F2E1; }
+.quiz-q label.faux { background: #F8E1E1; }
+.btn-quiz { margin-top: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--rouge); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
+.quiz-explic { margin: 10px 0 0; color: var(--noir); }
+.quiz-score { font-family: var(--font-display); font-size: 1.15rem; color: var(--rouge); }
+@media print {
+  .site-header, .site-footer, .zone-badge, .lien-evitement, .fil-ariane-article, .article-appel, .article-suite, .btn-fiche, .btn-quiz, .piste-anim { display: none !important; }
+  body { background: #fff; }
+  .encadre { break-inside: avoid; }
+  body.impression-fiche .article-photo, body.impression-fiche .article-enbref, body.impression-fiche .rubrique:not(.fiche), body.impression-fiche .article-corps > p, body.impression-fiche .article-corps > figure, body.impression-fiche .article-corps > aside { display: none !important; }
+  body.impression-fiche .article-tete h1 { font-size: 20pt; }
+  body.impression-fiche .rubrique.fiche { break-inside: avoid; }
+  .quiz-explic[hidden] { display: none; }
+  @page { size: A4; margin: 14mm; }
+}
+.article-corps h3 { font-family: var(--font-display); color: var(--rouge); font-size: 1.1rem; margin: 18px 0 8px; }
+.article-corps ol { padding-left: 1.4em; }
+.article-corps ol li { margin-bottom: 6px; }
+.reponses { border: 2px solid var(--or); border-radius: var(--radius); background: #FFF6E4; padding: 0 16px; margin: 18px 0 26px; }
+.reponses summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--rouge); }
+.reponses[open] { padding-bottom: 12px; }
+@media print { .reponses { display: none !important; } }

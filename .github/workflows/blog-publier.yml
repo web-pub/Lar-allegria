@@ -1,5 +1,5 @@
 # Lar'Allegria — publication du blog (V01-068)
-# Le dimanche après 20 h 30 (articles), le mercredi après 18 h 30 (rubrique enfants,
+# Le dimanche après 20 h 30 (articles), le mercredi après 14 h 30 (Sacrés Sabots !,
 # premier mercredi du mois), heure belge été comme hiver, + rattrapage chaque matin.
 # Fabrique les pages blog/<article>.html, met à jour le sitemap et, si les secrets
 # FB_PAGE_ID et FB_PAGE_TOKEN existent, publie le nouvel article sur Facebook.
@@ -9,8 +9,8 @@ on:
   schedule:
     - cron: '35 18 * * 0'   # dimanche 20h35 heure d'été
     - cron: '35 19 * * 0'   # dimanche 20h35 heure d'hiver
-    - cron: '35 16 * * 3'   # mercredi 18h35 heure d'été (rubrique enfants, 1er mercredi du mois)
-    - cron: '35 17 * * 3'   # mercredi 18h35 heure d'hiver
+    - cron: '35 12 * * 3'   # mercredi 14h35 heure d'été (Sacrés Sabots !, 1er mercredi du mois)
+    - cron: '35 13 * * 3'   # mercredi 14h35 heure d'hiver
     - cron: '35 5 * * *'    # rattrapage chaque matin (page manquante, article déplacé)
   workflow_dispatch:
     inputs:
