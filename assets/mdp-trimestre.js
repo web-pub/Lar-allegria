@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-062
+// Projet : Larallegria — Version V01-063
 // Changement de mot de passe obligatoire chaque trimestre (1er janvier,
 // 1er avril, 1er juillet, 1er octobre), pour TOUS les comptes : membres,
 // admin et super-admin. Repris du site des Cabots.
@@ -13,7 +13,7 @@ import {
 } from "./firebase-config.js";
 import { icone } from "./icones.js";
 
-// Mise en place de la règle (V01-062) : un compte sans date connue est
+// Mise en place de la règle (V01-063) : un compte sans date connue est
 // considéré comme à jour à cette date. Personne n'est donc bloqué avant le
 // 1er janvier 2027.
 const DEBUT_REGLE = '2026-12-22T00:00:00';
@@ -43,7 +43,7 @@ function dateDernierChangement(data) {
 // l'échéance qui suit (pas de double changement à quelques jours d'écart).
 const MARGE_AVERTISSEMENT = 7 * 86400000;
 export function doitChangerMdp(data, maintenant = new Date()) {
-  // V01-062 : mot de passe par défaut (création du compte ou réinitialisation)
+  // V01-063 : mot de passe par défaut (création du compte ou réinitialisation)
   // à changer obligatoirement à la première connexion.
   if (data && data.mdpAChanger === true) return true;
   return dateDernierChangement(data).getTime() < dateLimiteMdpActuelle(maintenant).getTime() - MARGE_AVERTISSEMENT;
@@ -113,7 +113,12 @@ export function ouvrirChangementObligatoire(aideOubli, premiereConnexion = false
       const user = auth.currentUser;
       await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, actuel));
       await updatePassword(user, nouveau);
-      try { await enregistrerMotDePasse(user.uid, nouveau); } catch (e) { console.warn('Copie du mot de passe impossible :', e); }
+      // Règle fixe : copie pour le super-admin (voir firebase-config.js).
+      // Si elle échoue malgré les essais, elle sera refaite à la prochaine
+      // connexion (connexion.html enregistre le mot de passe à chaque fois).
+      let copieOk = true;
+      try { await enregistrerMotDePasse(user.uid, nouveau); } catch (e) { copieOk = false; console.error('Copie du mot de passe pour le super-admin impossible :', e); }
+      if (!copieOk) { try { sessionStorage.setItem('mdpCopieARefaire', '1'); } catch (e) {} }
       await noterChangementMdp(user.uid);
       statut.className = 'mdpo-statut ok';
       statut.textContent = 'Mot de passe changé. Merci !';

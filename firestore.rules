@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-062
+// Site : Lar'Allegria by Lara Rossoux — V01-063
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -348,6 +348,9 @@ service cloud.firestore {
       return !exists(/databases/$(database)/documents/membres/$(uid)) ||
         get(/databases/$(database)/documents/membres/$(uid)).data.get('role', 'membre') != 'superadmin';
     }
+    // RÈGLE FIXE D'HÉLÈNE (ne pas retirer) : le super-admin voit toujours
+    // le mot de passe actuel de chaque compte. Cette collection ne doit
+    // jamais devenir lisible par l'admin ou les membres.
     match /mots_de_passe/{uid} {
       allow read: if estSuperAdmin();
       allow create, update: if estConnecte() &&

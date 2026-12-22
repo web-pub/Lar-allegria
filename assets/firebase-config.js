@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-062
+// Projet : Larallegria — Version V01-063
 // ==========================================================================
 // Configuration Firebase — Lar'Allegria by Lara Rossoux
 // ==========================================================================
@@ -46,15 +46,31 @@ export {
   serverTimestamp, deleteField
 };
 
-// Mots de passe : rangés à part, dans la collection "mots_de_passe"
-// (un document par compte, même id que la fiche "membres").
-// Les règles Firestore n'en autorisent la LECTURE qu'au super-admin.
-// L'admin (Lara) et le membre lui-même peuvent seulement les écrire.
+// =====================================================================
+// RÈGLE FIXE D'HÉLÈNE (ne pas retirer) : le super-admin voit TOUJOURS le
+// mot de passe actuel de chaque compte, dans l'onglet « Mots de passe ».
+// Chaque création, changement ou réinitialisation de mot de passe, et
+// chaque connexion réussie, doit appeler enregistrerMotDePasse().
+// Stockage : collection "mots_de_passe" (un document par compte, même id
+// que la fiche "membres"). LECTURE réservée au super-admin par les règles
+// Firestore ; l'admin (Lara) et le membre peuvent seulement les écrire.
+// =====================================================================
 export async function enregistrerMotDePasse(uid, motDePasse) {
-  await setDoc(doc(db, 'mots_de_passe', uid), {
-    motDePasseActuel: motDePasse,
-    maj: serverTimestamp()
-  });
+  // Jusqu'à 3 essais : une coupure réseau ne doit pas faire perdre la copie.
+  let derniereErreur;
+  for (let essai = 1; essai <= 3; essai++) {
+    try {
+      await setDoc(doc(db, 'mots_de_passe', uid), {
+        motDePasseActuel: motDePasse,
+        maj: serverTimestamp()
+      });
+      return;
+    } catch (e) {
+      derniereErreur = e;
+      await new Promise(r => setTimeout(r, 600 * essai));
+    }
+  }
+  throw derniereErreur;
 }
 
 // Crée un compte Firebase Authentication (identifiant + mot de passe) sans

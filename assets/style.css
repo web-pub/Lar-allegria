@@ -1,4 +1,4 @@
-/* Projet : Larallegria — Version V01-062 */
+/* Projet : Larallegria — Version V01-063 */
 /* ==========================================================================
    Lar'Allegria by Lara Rossoux — Charte graphique
    Ambiance espagnole & flamenco, version plus chaleureuse et joyeuse :
@@ -7,7 +7,7 @@
    clin d'œil aux robes de flamenco.
    ========================================================================== */
 
-/* V01-062 : polices hébergées sur le site (plus d'appel à Google Fonts : RGPD).
+/* V01-063 : polices hébergées sur le site (plus d'appel à Google Fonts : RGPD).
    Licence SIL OFL 1.1 — voir assets/fonts/LICENCE-OFL.txt */
 @font-face { font-family: "Yeseva One"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/yeseva-one-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Playball"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/playball-latin-400-normal.woff2") format("woff2"); }
@@ -984,7 +984,7 @@ body:not(.app-body) textarea {
 .in-memoriam { display:inline-block; margin:2px 0 6px; padding:2px 10px; border:1px solid #CDBFA0; border-radius:999px; font-size:0.8rem; letter-spacing:0.04em; color:var(--terre); background:var(--paper-warm); }
 .in-memoriam-card .cheval-vignette img { filter:grayscale(0.85); }
 
-/* V01-062 : blog en liste verticale, comme celui des Cabots. Chaque
+/* V01-063 : blog en liste verticale, comme celui des Cabots. Chaque
    article est un cadre dépliable : date, titre, résumé, texte au clic. */
 .blog-liste { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .blog-item {
@@ -1026,7 +1026,7 @@ body:not(.app-body) textarea {
   .blog-item-titre { font-size: 1.1rem; }
 }
 
-/* V01-062 : sous-menus. "Nos chevaux" est rangé sous "Le Club",
+/* V01-063 : sous-menus. "Nos chevaux" est rangé sous "Le Club",
    "Inscription" sous "Nous contacter". Sur ordinateur : menu déroulant au
    survol ou au clavier. Sur smartphone : sous-liens affichés en retrait. */
 nav.main-nav li.has-sub { position: relative; }
@@ -1076,7 +1076,7 @@ nav.main-nav ul.sous-menu a { display: block; }
   nav.main-nav li.has-sub > a::after { content: ""; }
 }
 
-/* V01-062 : page 404 */
+/* V01-063 : page 404 */
 .liens-404 { list-style: none; padding: 0; margin: 28px auto 0; max-width: 620px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 .liens-404 a { display: flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid #EADFCB; border-radius: 10px; background: var(--white); color: var(--rouge-dark); font-weight: 700; text-decoration: none; }
 .liens-404 a:hover { background: var(--paper-warm); }

@@ -1,4 +1,4 @@
-// Projet : Lar-allegria — V01-062
+// Projet : Lar-allegria — V01-063
 // Icônes dessinées (remplacent les émojis). Trait de la couleur du texte.
 // Généré depuis outils/icones.py : ne pas modifier à la main.
 const DESSINS = {

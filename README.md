@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-062)
+# Lar'Allegria by Lara Rossoux — site du club (V01-063)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -300,3 +300,9 @@ prochains stages/spectacles ouverts au public.
 - **Inscription** : le candidat ne choisit plus de mot de passe dans le formulaire (il était stocké en clair dans la demande et lisible par l'admin). Les anciens mots de passe souhaités sont effacés des demandes à la connexion du super-admin.
 - **Comptabilité sur smartphone** : sous 700 px, les tableaux (caisse, achats et ventes, recettes) s'affichent en fiches, avec le nom de la colonne devant chaque valeur (`assets/tableaux-fiches.js`).
 - **SEO local** : données structurées de l'accueil complétées (nom de la fiche Google, adresse du site, image, logo, lien Google Maps).
+
+## V01-063 — Règle fixe : mots de passe visibles par le super-admin
+
+- **Règle fixe d'Hélène, écrite dans le code** (`assets/firebase-config.js`, `firestore.rules`) : le super-admin voit toujours le mot de passe actuel de chaque compte (onglet « Mots de passe »). Lecture réservée au super-admin ; l'admin et les membres ne peuvent que l'écrire.
+- Chaque chemin qui crée ou change un mot de passe enregistre la copie : création de compte et compte démo, changement volontaire (admin et membre), réinitialisation par le super-admin, changement obligatoire (trimestriel et première connexion), et chaque connexion réussie.
+- La copie est retentée jusqu'à 3 fois en cas de coupure. Si elle échoue quand même, elle est refaite à la connexion suivante.
