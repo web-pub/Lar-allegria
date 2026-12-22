@@ -2,254 +2,79 @@
  "licence": "Licence Unsplash : utilisation gratuite, y compris commerciale, sans autorisation (https://unsplash.com/license)",
  "photos": [
   {
-   "article": "objectifs-equitation-2027",
-   "fichier": "assets/blog/objectifs-equitation-2027.jpg",
-   "image": "photo-1726209431921-71cb661b4dbf"
+   "article": "bonnes-resolutions-cavalier-2027",
+   "fichier": "assets/blog/bonnes-resolutions-cavalier-2027.jpg",
+   "image": "photo-1757496798868-5c3c870a8a35"
   },
   {
-   "article": "monter-a-cheval-en-hiver-tenue",
-   "fichier": "assets/blog/monter-a-cheval-en-hiver-tenue.jpg",
-   "image": "photo-1677755293968-5d897487ff4f"
+   "article": "decouvrir-cheval-andalou",
+   "fichier": "assets/blog/decouvrir-cheval-andalou.jpg",
+   "image": "photo-1790429244423-e22733d9db4e"
   },
   {
-   "article": "cheval-en-hiver-eau-foin-couverture",
-   "fichier": "assets/blog/cheval-en-hiver-eau-foin-couverture.jpg",
-   "image": "photo-1733100911415-71709cda1b49"
+   "article": "cheval-en-hiver-froid-neige",
+   "fichier": "assets/blog/cheval-en-hiver-froid-neige.jpg",
+   "image": "photo-1692299213737-18145e864336"
   },
   {
-   "article": "gale-de-boue-cheval",
-   "fichier": "assets/blog/gale-de-boue-cheval.jpg",
-   "image": "photo-1792965290440-5c713690c53f"
+   "article": "commencer-equitation-adulte-debutant",
+   "fichier": "assets/blog/commencer-equitation-adulte-debutant.jpg",
+   "image": "photo-1563606618120-215d944afe63"
   },
   {
-   "article": "premiere-lecon-equitation-grace-hollogne",
-   "fichier": "assets/blog/premiere-lecon-equitation-grace-hollogne.jpg",
-   "image": "photo-1698653223457-05e00ad9cec2"
+   "article": "10-signes-passion-chevaux",
+   "fichier": "assets/blog/10-signes-passion-chevaux.jpg",
+   "image": "photo-1689886677031-dea330cdd378"
   },
   {
-   "article": "cours-equitation-individuel-ou-groupe",
-   "fichier": "assets/blog/cours-equitation-individuel-ou-groupe.jpg",
-   "image": "photo-1563606618307-9549e58243ad"
+   "article": "cheval-boue-automne-humour-conseils",
+   "fichier": "assets/blog/cheval-boue-automne-humour-conseils.jpg",
+   "image": "photo-1797952623505-089f2970b8b7"
   },
   {
-   "article": "conge-de-detente-enfants-chevaux-liege",
-   "fichier": "assets/blog/conge-de-detente-enfants-chevaux-liege.jpg",
-   "image": "photo-1764889745676-8dd4037ebfe7"
+   "article": "halloween-comprendre-peur-cheval",
+   "fichier": "assets/blog/halloween-comprendre-peur-cheval.jpg",
+   "image": "photo-1791560684816-c9d6f76fad8e"
   },
   {
-   "article": "peur-de-tomber-a-cheval",
-   "fichier": "assets/blog/peur-de-tomber-a-cheval.jpg",
-   "image": "photo-1739249678653-105d71f61463"
+   "article": "ennui-cheval-enrichissement-quotidien",
+   "fichier": "assets/blog/ennui-cheval-enrichissement-quotidien.jpg",
+   "image": "photo-1782852685311-d192151e5ad1"
   },
   {
-   "article": "bombe-equitation-choisir-remplacer",
-   "fichier": "assets/blog/bombe-equitation-choisir-remplacer.jpg",
-   "image": "photo-1610766920689-5d4c57e1dfba"
+   "article": "entretien-sabots-cheval-soins-pieds",
+   "fichier": "assets/blog/entretien-sabots-cheval-soins-pieds.jpg",
+   "image": "photo-1681759176398-f7fa0df9780f"
   },
   {
-   "article": "mise-a-lherbe-printemps-fourbure",
-   "fichier": "assets/blog/mise-a-lherbe-printemps-fourbure.jpg",
-   "image": "photo-1783940249780-38da570b3242"
+   "article": "cheval-age-senior-vieillir-ensemble",
+   "fichier": "assets/blog/cheval-age-senior-vieillir-ensemble.jpg",
+   "image": "photo-1765046067408-d56b4a46fb4f"
   },
   {
-   "article": "erable-sycomore-myopathie-atypique",
-   "fichier": "assets/blog/erable-sycomore-myopathie-atypique.jpg",
-   "image": "photo-1771140281139-6d98d80d83af"
+   "article": "ecurie-familiale-bien-plus-que-equitation",
+   "fichier": "assets/blog/ecurie-familiale-bien-plus-que-equitation.jpg",
+   "image": "photo-1612225330653-4ea8f72a86e8"
   },
   {
-   "article": "mue-de-printemps-pansage",
-   "fichier": "assets/blog/mue-de-printemps-pansage.jpg",
-   "image": "photo-1607273225241-035d579b8452"
+   "article": "saint-nicolas-friandises-cheval",
+   "fichier": "assets/blog/saint-nicolas-friandises-cheval.jpg",
+   "image": "photo-1574174170574-c3a7955a227a"
   },
   {
-   "article": "dressage-explique-simplement",
-   "fichier": "assets/blog/dressage-explique-simplement.jpg",
-   "image": "photo-1594145379871-2c3a20bc9cfd"
+   "article": "chevaux-espagnols-culture-imaginaire",
+   "fichier": "assets/blog/chevaux-espagnols-culture-imaginaire.jpg",
+   "image": "photo-1630702061214-fc8363b7e48e"
   },
   {
-   "article": "calendrier-sante-cheval",
-   "fichier": "assets/blog/calendrier-sante-cheval.jpg",
-   "image": "photo-1563443803769-a5c44bd91e39"
+   "article": "15-idees-cadeaux-noel-passionnes-chevaux",
+   "fichier": "assets/blog/15-idees-cadeaux-noel-passionnes-chevaux.jpg",
+   "image": "photo-1765507378418-7821c7c059d6"
   },
   {
-   "article": "stage-equitation-conge-de-printemps",
-   "fichier": "assets/blog/stage-equitation-conge-de-printemps.jpg",
-   "image": "photo-1631551845828-b72c3552aae5"
-  },
-  {
-   "article": "demi-pension-cheval",
-   "fichier": "assets/blog/demi-pension-cheval.jpg",
-   "image": "photo-1513966366894-cfe5196c11c0"
-  },
-  {
-   "article": "position-du-cavalier",
-   "fichier": "assets/blog/position-du-cavalier.jpg",
-   "image": "photo-1594768816441-1dd241ffaa67"
-  },
-  {
-   "article": "tiques-et-chevaux",
-   "fichier": "assets/blog/tiques-et-chevaux.jpg",
-   "image": "photo-1603989888581-3115416784fa"
-  },
-  {
-   "article": "transitions-cheval-attentif",
-   "fichier": "assets/blog/transitions-cheval-attentif.jpg",
-   "image": "photo-1595676800779-7d98f941e494"
-  },
-  {
-   "article": "travail-a-pied-cheval",
-   "fichier": "assets/blog/travail-a-pied-cheval.jpg",
-   "image": "photo-1712088279718-97f7c7fc6904"
-  },
-  {
-   "article": "chevaux-iberiques-pre-lusitaniens",
-   "fichier": "assets/blog/chevaux-iberiques-pre-lusitaniens.jpg",
-   "image": "photo-1654609346025-5b50ec12324d"
-  },
-  {
-   "article": "feria-spectacle-equestre-espagnol",
-   "fichier": "assets/blog/feria-spectacle-equestre-espagnol.jpg",
-   "image": "photo-1576183448756-b50211a9f079"
-  },
-  {
-   "article": "mouches-insectes-cheval",
-   "fichier": "assets/blog/mouches-insectes-cheval.jpg",
-   "image": "photo-1796819643070-695eedef2d5d"
-  },
-  {
-   "article": "blocus-examens-equitation",
-   "fichier": "assets/blog/blocus-examens-equitation.jpg",
-   "image": "photo-1508343919546-4a5792fee935"
-  },
-  {
-   "article": "equitation-adolescence",
-   "fichier": "assets/blog/equitation-adolescence.jpg",
-   "image": "photo-1514121999587-09c57bd4d8e7"
-  },
-  {
-   "article": "debuter-equitation-adulte",
-   "fichier": "assets/blog/debuter-equitation-adulte.jpg",
-   "image": "photo-1598711033236-3e0b403a14e8"
-  },
-  {
-   "article": "chaleur-monter-a-cheval-ete",
-   "fichier": "assets/blog/chaleur-monter-a-cheval-ete.jpg",
-   "image": "photo-1735128375946-72b5ac1e13a4"
-  },
-  {
-   "article": "stage-ete-sac-du-cavalier",
-   "fichier": "assets/blog/stage-ete-sac-du-cavalier.jpg",
-   "image": "photo-1783696922407-5be52802776f"
-  },
-  {
-   "article": "pansage-etape-par-etape",
-   "fichier": "assets/blog/pansage-etape-par-etape.jpg",
-   "image": "photo-1725565960090-7c8111a8f226"
-  },
-  {
-   "article": "langage-du-cheval",
-   "fichier": "assets/blog/langage-du-cheval.jpg",
-   "image": "photo-1609005871184-16473fd7e7a7"
-  },
-  {
-   "article": "combien-boit-un-cheval",
-   "fichier": "assets/blog/combien-boit-un-cheval.jpg",
-   "image": "photo-1776056834518-e479573d2483"
-  },
-  {
-   "article": "entretien-selle-filet-cuir",
-   "fichier": "assets/blog/entretien-selle-filet-cuir.jpg",
-   "image": "photo-1571829604981-ea159f94e5ad"
-  },
-  {
-   "article": "reprise-en-musique",
-   "fichier": "assets/blog/reprise-en-musique.jpg",
-   "image": "photo-1763130063664-d96acf0aec97"
-  },
-  {
-   "article": "reprendre-equitation-rentree",
-   "fichier": "assets/blog/reprendre-equitation-rentree.jpg",
-   "image": "photo-1767135251613-a67e948bf9f7"
-  },
-  {
-   "article": "choisir-club-equitation-liege",
-   "fichier": "assets/blog/choisir-club-equitation-liege.jpg",
-   "image": "photo-1761245048235-8e089f329d29"
-  },
-  {
-   "article": "allures-du-cheval-pas-trot-galop",
-   "fichier": "assets/blog/allures-du-cheval-pas-trot-galop.jpg",
-   "image": "photo-1553284965-5dd8352ff1bd"
-  },
-  {
-   "article": "equitation-assurance-belgique",
-   "fichier": "assets/blog/equitation-assurance-belgique.jpg",
-   "image": "photo-1780873861160-159dcdeeb4c2"
-  },
-  {
-   "article": "marechal-ferrant-fers-ou-pieds-nus",
-   "fichier": "assets/blog/marechal-ferrant-fers-ou-pieds-nus.jpg",
-   "image": "photo-1456419753477-6950a7f45546"
-  },
-  {
-   "article": "ecurie-en-automne",
-   "fichier": "assets/blog/ecurie-en-automne.jpg",
-   "image": "photo-1665171567333-f3d6bc0951ab"
-  },
-  {
-   "article": "glands-feuilles-automne-pre",
-   "fichier": "assets/blog/glands-feuilles-automne-pre.jpg",
-   "image": "photo-1762543417158-675752f61c8c"
-  },
-  {
-   "article": "monter-a-cheval-nuit-visibilite",
-   "fichier": "assets/blog/monter-a-cheval-nuit-visibilite.jpg",
-   "image": "photo-1633767979501-6225d151ba70"
-  },
-  {
-   "article": "halloween-deguiser-son-cheval",
-   "fichier": "assets/blog/halloween-deguiser-son-cheval.jpg",
-   "image": "photo-1667352530174-7d556eac0f12"
-  },
-  {
-   "article": "conge-de-toussaint-club",
-   "fichier": "assets/blog/conge-de-toussaint-club.jpg",
-   "image": "photo-1719431042025-0ef90c57140a"
-  },
-  {
-   "article": "tonte-cheval-hiver",
-   "fichier": "assets/blog/tonte-cheval-hiver.jpg",
-   "image": "photo-1542263347-f564bbfd35a1"
-  },
-  {
-   "article": "cheval-age-hiver",
-   "fichier": "assets/blog/cheval-age-hiver.jpg",
-   "image": "photo-1552908768-910f4cd7b201"
-  },
-  {
-   "article": "figures-de-manege",
-   "fichier": "assets/blog/figures-de-manege.jpg",
-   "image": "photo-1686207611463-bbdb37fd985a"
-  },
-  {
-   "article": "equipement-cavalier-bottes-pantalon",
-   "fichier": "assets/blog/equipement-cavalier-bottes-pantalon.jpg",
-   "image": "photo-1796819642803-1b8f6ec4988f"
-  },
-  {
-   "article": "cadeaux-cavaliers-saint-nicolas-noel",
-   "fichier": "assets/blog/cadeaux-cavaliers-saint-nicolas-noel.jpg",
-   "image": "photo-1642705333151-c55470b6c104"
-  },
-  {
-   "article": "asbl-equestre-vie-du-club",
-   "fichier": "assets/blog/asbl-equestre-vie-du-club.jpg",
-   "image": "photo-1576692192914-9abed71b3ef9"
-  },
-  {
-   "article": "bilan-annee-a-cheval",
-   "fichier": "assets/blog/bilan-annee-a-cheval.jpg",
-   "image": "photo-1778145304474-2fba6a2deb2b"
+   "article": "une-annee-de-passion-chevaux-2027",
+   "fichier": "assets/blog/une-annee-de-passion-chevaux-2027.jpg",
+   "image": "photo-1516832970803-325be7a92aa5"
   }
  ]
 }

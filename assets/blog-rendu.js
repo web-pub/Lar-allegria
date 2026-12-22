@@ -9,10 +9,12 @@
 export const SITE = 'https://web-pub.github.io/Lar-allegria/';
 
 export const THEMES = {
-  soins: 'Soins du cheval',
-  equitation: 'Bien monter',
-  club: 'Vie du club',
-  pratique: 'Conseils pratiques'
+  soins: 'Soins et bien-être',
+  equitation: 'Apprendre et comprendre',
+  culture: 'Chevaux espagnols',
+  club: 'Vie du club et humour',
+  pratique: 'Conseils pratiques',
+  enfants: 'Pour les enfants'
 };
 
 const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -99,7 +101,7 @@ export function ldArticle(a) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: a.titre,
-    description: a.enBref,
+    description: a.description || a.enBref,
     datePublished: a.date ? a.date.toISOString() : undefined,
     dateModified: a.date ? a.date.toISOString() : undefined,
     inLanguage: 'fr-BE',

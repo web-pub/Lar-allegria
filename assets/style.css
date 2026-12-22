@@ -1307,3 +1307,29 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 .site-footer { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' stroke='%23ffffff'%3E%3Cg transform='translate(32 38) rotate(-15) scale(0.75)'%3E%3Cpath d='M-9 9 C-13 -4 -8 -13 0 -13 C8 -13 13 -4 9 9' fill='none' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M-3.5 6 L0 -4 L3.5 6' fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate(88 90) rotate(20) scale(0.75)'%3E%3Cpath d='M-9 9 C-13 -4 -8 -13 0 -13 C8 -13 13 -4 9 9' fill='none' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M-3.5 6 L0 -4 L3.5 6' fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E"); background-size: 120px 120px; background-repeat: repeat; position: relative; }
 .site-footer::after { content: ""; position: absolute; inset: 0; background: rgba(28, 17, 11, 0.95); pointer-events: none; }
 .site-footer > * { position: relative; z-index: 1; }
+
+/* ==========================================================================
+   V01-071 : sabots qui avancent sur la page d'accueil (demande d'Hélène).
+   Une empreinte apparaît après l'autre, de gauche à droite, puis s'efface.
+   Arrêtés (empreintes fixes) si l'appareil demande moins d'animations.
+   ========================================================================== */
+.piste-anim { position: absolute; z-index: 2; pointer-events: none; left: max(24px, calc((100vw - var(--max-width)) / 2 + 24px)); bottom: 56px; width: min(560px, 46vw); height: 50px; }
+.piste-anim span {
+  position: absolute; width: 26px; height: 26px; opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32' stroke='%23C9A24A'%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M-9 9 C-13 -4 -8 -13 0 -13 C8 -13 13 -4 9 9' fill='none' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M-3.5 6 L0 -4 L3.5 6' fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  animation: sabot-pas 5.6s ease-out infinite;
+}
+@keyframes sabot-pas {
+  0% { opacity: 0; transform: scale(.6); }
+  6% { opacity: .75; transform: scale(1); }
+  55% { opacity: .6; }
+  80%, 100% { opacity: 0; }
+}
+@media (max-width: 860px) {
+  .piste-anim { left: 20px; right: 20px; width: auto; bottom: 26px; height: 44px; }
+  .piste-anim span { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piste-anim span { animation: none; opacity: .45; }
+}
+@media (max-width: 860px) { .hero::before { display: none; } }

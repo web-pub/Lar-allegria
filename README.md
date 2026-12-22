@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-070)
+# Lar'Allegria by Lara Rossoux — site du club (V01-071)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,3 +358,11 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-071 — Articles d'Hélène, dimanche 20 h 30, sabots animés, rubrique enfants
+
+- Les 50 articles de départ sont retirés de la base (copie gardée hors du dépôt, sur demande). Ils sont remplacés par la série d'Hélène « Blog équestre 2027 » : lots 1 (articles 1 à 5) et 9-10 (articles 41 à 50) reçus ; lots 2 à 8 attendus.
+- Publication : le dimanche à 20 h 30 (dates du calendrier d'Hélène), photo Unsplash par article.
+- Nouveaux champs : `description` (méta-description Google, à défaut « En bref ») et `categorie` (catégorie éditoriale d'Hélène). Thèmes : soins, equitation, culture, club, pratique, enfants.
+- Rubrique enfants : un article le premier mercredi du mois (thème `enfants`), la tâche GitHub passe aussi le mercredi à 18 h 35.
+- Accueil : piste de sabots qui avance (animation CSS), arrêtée si l'appareil demande moins d'animations. Sur téléphone, elle remplace la piste fixe.

@@ -46,7 +46,7 @@ async function articlesPublies() {
     if (!r.ok) throw new Error('Lecture Firestore impossible pour ' + id + ' : HTTP ' + r.status);
     const f = (await r.json()).fields || {};
     const a = { id };
-    for (const k of ['titre', 'enBref', 'contenu', 'image', 'imageAlt', 'imageAuteur', 'theme', 'motsCles']) a[k] = champ(f[k]);
+    for (const k of ['titre', 'enBref', 'description', 'categorie', 'contenu', 'image', 'imageAlt', 'imageAuteur', 'theme', 'motsCles']) a[k] = champ(f[k]);
     a.date = new Date(champ(f.datePublication));
     if (a.date <= new Date()) out.push(a);
   }
@@ -72,11 +72,11 @@ function pageArticle(modele, a, tous) {
 
   let s = modele;
   s = remplacer(s, /<title>[^<]*<\/title>/, `<title>${esc(a.titre)} | Lar'Allegria</title>`);
-  s = remplacer(s, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(a.enBref)}">`);
+  s = remplacer(s, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(a.description || a.enBref)}">`);
   s = remplacer(s, /<meta name="robots" content="noindex, follow">\n?/, '');
   s = remplacer(s, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
   s = remplacer(s, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(a.titre)}">`);
-  s = remplacer(s, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(a.enBref)}">`);
+  s = remplacer(s, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(a.description || a.enBref)}">`);
   s = remplacer(s, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   s = remplacer(s, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${img}">`);
   s = remplacer(s, /<!--LD-->/, ld);
