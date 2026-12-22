@@ -1,4 +1,4 @@
-/* Projet : Larallegria — Version V01-063 */
+/* Projet : Larallegria — Version V01-064 */
 /* ==========================================================================
    Module de gestion — Espace admin / membre
    S'appuie sur les variables définies dans style.css
@@ -183,7 +183,7 @@
 
 .btn-block { width: 100%; justify-content: center; }
 
-/* Tab bar — V01-063 : tuiles compactes (règle de tous les sites d'Hélène) :
+/* Tab bar — V01-064 : tuiles compactes (règle de tous les sites d'Hélène) :
    environ 46 px de haut, icône de 18 px à côté du texte, 5 tuiles par ligne
    sur ordinateur, 4 sur tablette, 3 sur téléphone. */
 .tab-bar {
@@ -664,7 +664,7 @@
 .subtab-btn.hidden { display: none; }
 .sub-panel.hidden { display: none; }
 
-/* V01-063 : icônes dessinées (remplacent les émojis) */
+/* V01-064 : icônes dessinées (remplacent les émojis) */
 .ic { display: inline-block; vertical-align: -0.2em; flex-shrink: 0; }
 h2 .ic, h3 .ic { color: var(--rouge-dark, #8B2E2E); vertical-align: -0.12em; }
 .subtab-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
@@ -677,18 +677,18 @@ input.champ-recherche {
 .toggle-pw .ic, .lightbox-close .ic, .modal-close-x .ic { vertical-align: middle; }
 .in-memoriam .ic { width: 15px; height: 15px; }
 
-/* V01-063 : les boutons et champs prennent la police du site */
+/* V01-064 : les boutons et champs prennent la police du site */
 button, input, select, textarea { font-family: inherit; }
 .app-home-link { display: inline-flex; align-items: center; justify-content: center; }
 
-/* V01-063 : changement de mot de passe trimestriel */
+/* V01-064 : changement de mot de passe trimestriel */
 .mdpo-statut { font-size: 0.88rem; margin-top: 8px; min-height: 1.2em; }
 .mdpo-statut.erreur { color: #B3432B; }
 .mdpo-statut.ok { color: #2F6B4F; }
 .mdpo-aide { font-size: 0.82rem; color: var(--terre); margin-top: 14px; padding-top: 12px; border-top: 1px solid #EADFCB; }
 #zoneAvertissementMdp .banner-alert { margin-bottom: 16px; }
 
-/* V01-063 : tableaux de comptabilité en fiches sur smartphone */
+/* V01-064 : tableaux de comptabilité en fiches sur smartphone */
 @media (max-width: 700px) {
   .compta-table { min-width: 0; font-size: 0.9rem; }
   .compta-table thead { display: none; }

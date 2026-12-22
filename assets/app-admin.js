@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-063
+// Projet : Larallegria — Version V01-064
 import {
   auth, db, onAuthStateChanged, signOut,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-063';
+const VERSION_SITE = 'V01-064';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -296,7 +296,7 @@ onAuthStateChanged(auth, async (user) => {
   }
   await chargerMembres();
   afficherAccordCollaborationSiBesoin();
-  // V01-063 : changement de mot de passe obligatoire chaque trimestre,
+  // V01-064 : changement de mot de passe obligatoire chaque trimestre,
   // pour l'admin comme pour le super-admin.
   if (doitChangerMdp(compteActuel)) {
     ouvrirChangementObligatoire(compteActuel.role === 'superadmin'
@@ -402,7 +402,7 @@ function suggererIdentifiant(prenom, nom) {
 // Mot de passe suggéré par défaut : 3 premières lettres du prénom + 3
 // premières lettres du nom + date de naissance en JJMM.
 // Ex: "Jean Dupont", né le 03/07/1990 -> "jeandup0307"
-// V01-063 : mot de passe PAR DÉFAUT tiré au hasard (8 lettres et chiffres,
+// V01-064 : mot de passe PAR DÉFAUT tiré au hasard (8 lettres et chiffres,
 // sans caractères qui se confondent : 0/O, 1/l/I). Avant, il se devinait
 // (début du prénom + du nom + jour et mois de naissance). Le membre doit le
 // changer à sa première connexion (champ mdpAChanger).
@@ -1248,7 +1248,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
     // prénom/nom/date de naissance — sauf si le membre a déjà choisi les
     // siens lui-même via le formulaire d'inscription (on respecte son choix).
     let identifiantAuto = !(d && d.identifiantSouhaite);
-    let motdepasseAuto = false; // V01-063 : déjà tiré au hasard, on n'y touche plus
+    let motdepasseAuto = false; // V01-064 : déjà tiré au hasard, on n'y touche plus
     const champId = document.getElementById('fm-identifiant');
     const champMdp = document.getElementById('fm-motdepasse');
     const champPrenom = document.getElementById('fm-prenom');
@@ -1336,7 +1336,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
       archive: false
     };
     if (estNouveau) {
-      data.mdpAChanger = true; // V01-063 : à changer à la première connexion
+      data.mdpAChanger = true; // V01-064 : à changer à la première connexion
       data.dateInscription = new Date().toISOString();
       if (d) {
         data.niveauEquitation = d.niveauEquitation || 'debutant';
@@ -3219,11 +3219,11 @@ window.supprimerException = async (dateDebut, dateFin) => {
   chargerExceptionsAdmin();
 };
 
-// Migration (V01-063) : déplace les anciens mots de passe des fiches
+// Migration (V01-064) : déplace les anciens mots de passe des fiches
 // "membres" (lisibles par l'admin) vers "mots_de_passe" (super-admin seul),
 // puis efface le champ de la fiche. Sans effet une fois la migration faite.
 async function migrerMotsDePasse() {
-  // V01-063 : les demandes d'inscription ne gardent plus aucun mot de passe.
+  // V01-064 : les demandes d'inscription ne gardent plus aucun mot de passe.
   try {
     const demandes = await getDocs(collection(db, 'demandes_inscription'));
     for (const d of demandes.docs) {

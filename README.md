@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-063)
+# Lar'Allegria by Lara Rossoux — site du club (V01-064)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -306,3 +306,10 @@ prochains stages/spectacles ouverts au public.
 - **Règle fixe d'Hélène, écrite dans le code** (`assets/firebase-config.js`, `firestore.rules`) : le super-admin voit toujours le mot de passe actuel de chaque compte (onglet « Mots de passe »). Lecture réservée au super-admin ; l'admin et les membres ne peuvent que l'écrire.
 - Chaque chemin qui crée ou change un mot de passe enregistre la copie : création de compte et compte démo, changement volontaire (admin et membre), réinitialisation par le super-admin, changement obligatoire (trimestriel et première connexion), et chaque connexion réussie.
 - La copie est retentée jusqu'à 3 fois en cas de coupure. Si elle échoue quand même, elle est refaite à la connexion suivante.
+
+## V01-064 — Look : menu, accueil, bande de contact
+
+- **Menu sur une seule ligne** (ordinateur) : 5 entrées. Le Club (Lara, Nos chevaux, Partenaires, Livre d'or), Activités (Événements, Blog), Nous contacter (Inscription), avec menus déroulants. Onglets en haut de chaque page d'un groupe. Fil d'Ariane Google mis à jour.
+- **Accueil** : sur ordinateur, la photo occupe tout le bandeau (texte sur un dégradé sombre) ; sur smartphone, la photo vient en premier, bord à bord.
+- **Bande de contact** en rouge profond et brun avec un filet or (au lieu du rose-rouge) ; motif à points retiré du pied de page et de la bande, allégé ailleurs.
+- Correctif : titres des fiches « Informations pratiques » qui dépassaient entre 861 et 1000 px.
