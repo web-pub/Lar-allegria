@@ -56,6 +56,35 @@ function liens(texteEchappe) {
 // Rubriques imprimées sur la fiche A4 (magazine jeunesse) :
 const FICHE = ['ce que tu dois retenir', 'les mots des pros', 'le défi du mois', 'vrai ou faux ?'];
 const SCHEMA = /^!\[([^\]\n]{1,200})\]\((assets\/[a-z0-9\-\/]+\.(svg|webp|jpg|png))\)$/i;
+// RÈGLE FIXE D'HÉLÈNE (en dur, ne pas retirer) : une méta-description fait au plus
+// 155 caractères (limite d'affichage de Google). Au-delà, coupure au dernier mot
+// entier, puis « … ». Utilisée pour <meta name="description">, og:description et
+// les données Google (BlogPosting).
+export const META_MAX = 155;
+export function metaDescription(texte) {
+  const t = String(texte || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= META_MAX) return t;
+  const coupe = t.slice(0, META_MAX - 1);
+  const dernier = coupe.lastIndexOf(' ');
+  return (dernier > 80 ? coupe.slice(0, dernier) : coupe).replace(/[\s,;:.!?…-]+$/, '') + '…';
+}
+
+// RÈGLE FIXE D'HÉLÈNE (en dur, ne pas retirer) : le titre de page (<title>, og:title)
+// fait au plus 60 caractères pour ne pas être coupé par Google. On prend le titre court
+// « titreSeo » de l'article (sinon le titre complet), suivi de « | Lar'Allegria » s'il
+// reste la place ; au-delà, coupure au dernier mot entier. Le grand titre (H1) de la
+// page garde le titre complet.
+export const TITRE_MAX = 60;
+const SUFFIXE_TITRE = " | Lar'Allegria";
+export function titrePage(a) {
+  const t = String(a.titreSeo || a.titre || '').replace(/\s+/g, ' ').trim();
+  if (t.length + SUFFIXE_TITRE.length <= TITRE_MAX) return t + SUFFIXE_TITRE;
+  if (t.length <= TITRE_MAX) return t;
+  const coupe = t.slice(0, TITRE_MAX - 1);
+  const dernier = coupe.lastIndexOf(' ');
+  return (dernier > 30 ? coupe.slice(0, dernier) : coupe).replace(/[\s,;:.!?…-]+$/, '') + '…';
+}
+
 export function corpsHtml(contenu, cle = 'q') {
   const blocs = String(contenu || '').replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
   let nq = 0;
@@ -144,7 +173,7 @@ export function ldArticle(a) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: a.titre,
-    description: a.description || a.enBref,
+    description: metaDescription(a.description || a.enBref),
     datePublished: a.date ? a.date.toISOString() : undefined,
     dateModified: a.date ? a.date.toISOString() : undefined,
     inLanguage: 'fr-BE',

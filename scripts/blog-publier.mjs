@@ -6,14 +6,16 @@
 //    (lecture publique, aucune clé secrète : la règle n'autorise rien d'autre).
 // 2. Fabrique une vraie page HTML par article : blog/<id>.html (meilleur pour
 //    Google que la page dynamique article.html, qui sert seulement de secours).
-// 3. Met à jour sitemap.xml.
+// 3. Met à jour sitemap.xml, puis référence les nouveaux articles
+//    (flux RSS, IndexNow, Search Console, texte Google Business).
 // 4. Publie les nouveaux articles sur la page Facebook de Lara, seulement si
 //    les secrets FB_PAGE_ID et FB_PAGE_TOKEN existent (sinon : rien).
 //    Le jeton n'est jamais affiché dans les journaux.
 // Lancement à la main : ESSAI_A_BLANC=true n'envoie rien à Facebook.
 // ===================================================================
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
-import { esc, articleHtml, ldArticle, voisins, slugValide, imageSure, SITE } from '../assets/blog-rendu.js';
+import { referencer } from './referencement.mjs';
+import { esc, articleHtml, ldArticle, voisins, slugValide, imageSure, SITE, metaDescription, titrePage } from '../assets/blog-rendu.js';
 
 const PROJET = 'lar-allegria';
 const CLE_API = 'AIzaSyDjm0tOjFpQ3V5_zEYyKsMf_X7F9bLx1ek'; // clé publique Firebase (déjà dans le site)
@@ -46,7 +48,7 @@ async function articlesPublies() {
     if (!r.ok) throw new Error('Lecture Firestore impossible pour ' + id + ' : HTTP ' + r.status);
     const f = (await r.json()).fields || {};
     const a = { id };
-    for (const k of ['titre', 'enBref', 'description', 'categorie', 'contenu', 'image', 'imageAlt', 'imageAuteur', 'theme', 'motsCles']) a[k] = champ(f[k]);
+    for (const k of ['titre', 'titreSeo', 'enBref', 'description', 'categorie', 'contenu', 'image', 'imageAlt', 'imageAuteur', 'theme', 'motsCles']) a[k] = champ(f[k]);
     a.date = new Date(champ(f.datePublication));
     if (a.date <= new Date()) out.push(a);
   }
@@ -71,12 +73,12 @@ function pageArticle(modele, a, tous) {
   }].map(o => '<script type="application/ld+json">\n' + JSON.stringify(o, null, 1).replace(/</g, '\\u003c') + '\n</script>').join('\n');
 
   let s = modele;
-  s = remplacer(s, /<title>[^<]*<\/title>/, `<title>${esc(a.titre)} | Lar'Allegria</title>`);
-  s = remplacer(s, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(a.description || a.enBref)}">`);
+  s = remplacer(s, /<title>[^<]*<\/title>/, `<title>${esc(titrePage(a))}</title>`);
+  s = remplacer(s, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(metaDescription(a.description || a.enBref))}">`);
   s = remplacer(s, /<meta name="robots" content="noindex, follow">\n?/, '');
   s = remplacer(s, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
-  s = remplacer(s, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(a.titre)}">`);
-  s = remplacer(s, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(a.description || a.enBref)}">`);
+  s = remplacer(s, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titrePage(a))}">`);
+  s = remplacer(s, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(metaDescription(a.description || a.enBref))}">`);
   s = remplacer(s, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   s = remplacer(s, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${img}">`);
   s = remplacer(s, /<!--LD-->/, ld);
@@ -134,6 +136,10 @@ if (listeJson !== ancienne) { await writeFile('blog/articles.json', listeJson); 
 
 let etat = { publies: {} };
 try { etat = JSON.parse(await readFile(ETAT, 'utf8')); } catch (e) { /* premier passage */ }
+// Référencement automatique de chaque nouvel article (règle fixe, voir referencement.mjs).
+// Au tout premier passage, les articles déjà en ligne sont aussi signalés.
+if (!SOURCE) await referencer(articles, etat, { essai: ESSAI });
+await writeFile(ETAT, JSON.stringify(etat, null, 2) + '\n');
 const nouveaux = articles.filter(a => !etat.publies[a.id]).slice(0, MAX_FACEBOOK);
 if (!nouveaux.length) console.log('Rien de nouveau pour Facebook.');
 else if (ESSAI) nouveaux.forEach(a => console.log('--- ESSAI À BLANC (rien n\'est publié) ---\n' + texteFacebook(a)));

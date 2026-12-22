@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-072)
+# Lar'Allegria by Lara Rossoux — site du club (V01-073)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -358,6 +358,14 @@ prochains stages/spectacles ouverts au public.
 ## V01-070 — Traces de sabots
 
 - Comme les petites pattes des Cabots : piste de sabots en laiton dans les bandeaux de titre (et sous la photo d'accueil sur téléphone), petit fer à cheval devant les petits titres, motif de sabots très discret au pied de page. Dessins SVG dans `assets/style.css`, aucun émoji.
+
+## V01-073 — Référencement automatique, onglet Blog, sabots et effets 3D
+
+- Titre pour Google (`titreSeo`, 60 caractères au plus) et description (155 au plus) : règle en dur dans `assets/blog-rendu.js` (`titrePage`, `metaDescription`). Titres courts fournis par Hélène pour les 62 articles.
+- Référencement automatique à chaque parution (`scripts/referencement.mjs`) : flux RSS `blog/flux.xml`, IndexNow (Bing et autres, clé publique `329ad2d79d4897ccf4a09c4111f48a8d.txt`), renvoi du sitemap à Search Console si le secret `GSC_COMPTE_SERVICE` existe, texte prêt pour Google Business dans `google-business/<id>.txt`.
+- Onglet « Blog » dans l'administration, visible par le Super Admin seulement : liste des articles (en ligne / programmés) et modification (titre, titre Google, description, date, texte…).
+- Accueil : sabots refaits (vraie empreinte, bande en bas du bandeau, hors du texte).
+- Effets 3D : cartes qui s'inclinent vers la souris, boutons qui s'enfoncent, relief du grand titre (rien sur écran tactile ni en mode « moins d'animations »).
 
 ## V01-072 — 50 articles du dimanche et magazine « Sacrés Sabots ! »
 

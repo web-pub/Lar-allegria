@@ -1309,30 +1309,62 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 .site-footer > * { position: relative; z-index: 1; }
 
 /* ==========================================================================
-   V01-071 : sabots qui avancent sur la page d'accueil (demande d'Hélène).
-   Une empreinte apparaît après l'autre, de gauche à droite, puis s'efface.
-   Arrêtés (empreintes fixes) si l'appareil demande moins d'animations.
+   V01-073 : sabots qui avancent sur l'accueil, version corrigée (demande d'Hélène).
+   Une vraie empreinte de sabot (paroi, talons, fourchette), sur une bande « piste »
+   au bas du bandeau, de gauche à droite, pied gauche et pied droit en alternance.
+   Hors du texte et des boutons. Empreintes fixes si l'appareil demande moins
+   d'animations.
    ========================================================================== */
-.piste-anim { position: absolute; z-index: 2; pointer-events: none; left: max(24px, calc((100vw - var(--max-width)) / 2 + 24px)); bottom: 56px; width: min(560px, 46vw); height: 50px; }
-.piste-anim span {
-  position: absolute; width: 26px; height: 26px; opacity: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32' stroke='%23C9A24A'%3E%3Cg transform='rotate(90)'%3E%3Cpath d='M-9 9 C-13 -4 -8 -13 0 -13 C8 -13 13 -4 9 9' fill='none' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M-3.5 6 L0 -4 L3.5 6' fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-  animation: sabot-pas 5.6s ease-out infinite;
+.piste-sabots { position: relative; height: 66px; overflow: hidden; pointer-events: none;
+  background: radial-gradient(circle at 30% 40%, rgba(255,255,255,.12) 0 1px, transparent 1.6px) 0 0 / 7px 11px,
+              radial-gradient(circle at 60% 70%, rgba(90,59,40,.10) 0 1px, transparent 1.6px) 3px 5px / 13px 9px,
+              radial-gradient(circle at 50% 50%, rgba(90,59,40,.07) 0 1.4px, transparent 2px) 5px 2px / 23px 17px,
+              linear-gradient(#E6D6B8, #D8C39E);
+  box-shadow: inset 0 6px 10px -6px rgba(60,35,20,.35), inset 0 -6px 10px -6px rgba(60,35,20,.25); }
+.piste-sabots-rail { position: relative; height: 100%; max-width: var(--max-width); margin: 0 auto; }
+.piste-sabots span {
+  position: absolute; width: 27px; height: 27px; opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cpath fill='%236B4630' d='M0 -14 C9 -14 13 -6 13 2 C13 8 11 12 7 13 C5 13.5 3 12 2 10 L-2 10 C-3 12 -5 13.5 -7 13 C-11 12 -13 8 -13 2 C-13 -6 -9 -14 0 -14 Z'/%3E%3Cpath fill='none' stroke='%23C9A87A' stroke-width='1.6' stroke-linecap='round' d='M-9.5 7 C-11 -2 -7 -10.5 0 -10.5 C7 -10.5 11 -2 9.5 7'/%3E%3Cpath fill='none' stroke='%23C9A87A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M-3.2 9 L0 -0.5 L3.2 9'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(calc(90deg + var(--r, 0deg)));
+  animation: sabot-pas 6.1s ease-out infinite;
 }
 @keyframes sabot-pas {
-  0% { opacity: 0; transform: scale(.6); }
-  6% { opacity: .75; transform: scale(1); }
-  55% { opacity: .6; }
-  80%, 100% { opacity: 0; }
+  0% { opacity: 0; transform: rotate(calc(90deg + var(--r, 0deg))) scale(.6); }
+  5% { opacity: .9; transform: rotate(calc(90deg + var(--r, 0deg))) scale(1); }
+  60% { opacity: .65; }
+  85%, 100% { opacity: 0; transform: rotate(calc(90deg + var(--r, 0deg))); }
 }
 @media (max-width: 860px) {
-  .piste-anim { left: 20px; right: 20px; width: auto; bottom: 26px; height: 44px; }
-  .piste-anim span { width: 22px; height: 22px; }
+  .piste-sabots { height: 56px; }
+  .piste-sabots span { width: 21px; height: 21px; }
+  .piste-sabots span:nth-child(odd) { top: 7px !important; }
+  .piste-sabots span:nth-child(even) { top: 25px !important; }
+  .piste-sabots span:nth-child(n+11) { display: none; }
+  .piste-sabots-rail { width: 160%; max-width: none; margin: 0 0 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .piste-anim span { animation: none; opacity: .45; }
+  .piste-sabots span { animation: none; opacity: .5; }
 }
 @media (max-width: 860px) { .hero::before { display: none; } }
+
+/* ==========================================================================
+   V01-073 : effets 3D (règle fixe d'Hélène : effets 3D et micro-animations).
+   Les cartes s'inclinent doucement vers la souris (assets/nav.js), les boutons
+   s'enfoncent au clic, le grand titre a du relief. Rien sur écran tactile ni si
+   l'appareil demande moins d'animations.
+   ========================================================================== */
+.hero h1 { text-shadow: 0 1px 0 rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.45); }
+.btn, .btn-sm { transition: transform .15s ease, box-shadow .15s ease; }
+.btn:active, .btn-sm:active { transform: translateY(2px) scale(.98); box-shadow: inset 0 2px 6px rgba(0,0,0,.25); }
+.effet-3d { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; will-change: transform; }
+.effet-3d.actif { transition: transform .08s linear, box-shadow .2s ease; box-shadow: 0 18px 36px -14px rgba(28,17,11,.45); }
+.effet-3d img { transition: transform .5s ease; }
+.effet-3d.actif img { transform: scale(1.04); }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .effet-3d, .effet-3d.actif { transform: none; }
+  .effet-3d.actif img { transform: none; }
+}
 
 /* ==========================================================================
    V01-072 : magazine jeunesse « Sacrés Sabots ! » : schémas, encadrés avec la

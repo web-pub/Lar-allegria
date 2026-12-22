@@ -701,3 +701,11 @@ button, input, select, textarea { font-family: inherit; }
   .compta-table td.cellule-pleine { display: block; text-align: left; }
   .compta-table tr:hover td { background: none; }
 }
+
+/* V01-073 : onglet Blog (super admin) */
+.blog-admin-info { color: var(--terre); font-size: .88rem; margin: 0 0 12px; }
+.blog-admin-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 14px; }
+.blog-admin-texte { font-family: ui-monospace, Consolas, monospace; font-size: 14px; line-height: 1.5; min-height: 360px; }
+.compteur { display: block; font-size: .8rem; color: var(--terre); text-align: right; margin-top: 4px; }
+.compteur.trop, .blog-admin-msg.erreur { color: #A11D2B; font-weight: 700; }
+.blog-admin-msg.ok { color: #2E6B34; font-weight: 700; }
