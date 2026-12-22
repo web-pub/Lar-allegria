@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-080)
+# Lar'Allegria by Lara Rossoux — site du club (V01-081)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -424,3 +424,8 @@ prochains stages/spectacles ouverts au public.
 - Le point s'éteint dès que le membre ouvre le blog, un article, ou clique sur la tuile.
 - Aucune règle Firebase à changer.
 
+
+## V01-081 — Boutons des articles sur une ligne
+
+- Onglet Blog > Blog public : Modifier, Repasser en brouillon (ou Programmer), Voir et Supprimer restent sur une seule ligne sur ordinateur, comme aux Cabots. Sur téléphone, rien ne change.
+- Espaces connectés (admin, super admin, membre) : largeur maximale portée de 980 à 1440 px sur ordinateur, comme sur le site de Céline. Tablette et téléphone inchangés.
