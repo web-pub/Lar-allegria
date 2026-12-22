@@ -17,6 +17,17 @@ function imageSure(url) {
   if (/^assets\/[\w\-./]+$/i.test(u) && !u.includes('..')) return BASE + u;
   return undefined;
 }
+// Heure belge : +02:00 en été (du dernier dimanche de mars au dernier
+// dimanche d'octobre), +01:00 le reste de l'année.
+function dernierDimanche(annee, mois) {
+  const d = new Date(Date.UTC(annee, mois + 1, 0));
+  d.setUTCDate(d.getUTCDate() - d.getUTCDay());
+  return d.toISOString().slice(0, 10);
+}
+function decalageBelgique(dateISO) {
+  const annee = parseInt(dateISO.slice(0, 4), 10);
+  return (dateISO >= dernierDimanche(annee, 2) && dateISO < dernierDimanche(annee, 9)) ? '+02:00' : '+01:00';
+}
 function texteCourt(t, max) {
   const s = String(t || '').replace(/\s+/g, ' ').trim();
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
@@ -33,7 +44,7 @@ function ajouterBloc(id, objet) {
 
 export function donneesEvenements(evenements) {
   const liste = evenements.filter(e => /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') && e.titre).map(e => {
-    const debut = e.date + (/^\d{2}:\d{2}$/.test(e.heure || '') ? 'T' + e.heure + ':00+01:00' : '');
+    const debut = e.date + (/^\d{2}:\d{2}$/.test(e.heure || '') ? 'T' + e.heure + ':00' + decalageBelgique(e.date) : '');
     const o = {
       '@type': 'Event',
       name: texteCourt(e.titre, 110),
