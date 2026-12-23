@@ -6,6 +6,40 @@
   <atom:link href="https://web-pub.github.io/Lar-allegria/blog/flux.xml" rel="self" type="application/rss+xml"/>
   <description>Articles sur les chevaux et l'équitation, et le magazine jeunesse « Sacrés Sabots ! ».</description>
   <language>fr-BE</language>
-
+  <item>
+    <title>Noël à l&#39;écurie : la magie des fêtes à quatre sabots</title>
+    <link>https://web-pub.github.io/Lar-allegria/blog/noel-ecurie-magie-fetes.html</link>
+    <guid isPermaLink="true">https://web-pub.github.io/Lar-allegria/blog/noel-ecurie-magie-fetes.html</guid>
+    <pubDate>Sun, 20 Dec 2026 19:30:00 GMT</pubDate>
+    <description>Découvrez la magie de Noël à l&#39;écurie, entre petits bonheurs, traditions, moments de complicité et tendres pensées pour nos compagnons.</description>
+  </item>
+  <item>
+    <title>À l&#39;écurie, le bonheur se trouve dans les petits riens</title>
+    <link>https://web-pub.github.io/Lar-allegria/blog/petits-bonheurs-ecurie.html</link>
+    <guid isPermaLink="true">https://web-pub.github.io/Lar-allegria/blog/petits-bonheurs-ecurie.html</guid>
+    <pubDate>Sun, 13 Dec 2026 19:30:00 GMT</pubDate>
+    <description>Découvrez les petits bonheurs de la vie à l&#39;écurie, ces moments simples et authentiques qui rendent la passion des chevaux si particulière.</description>
+  </item>
+  <item>
+    <title>L&#39;équitation, une passion qui change notre quotidien</title>
+    <link>https://web-pub.github.io/Lar-allegria/blog/equitation-passion-quotidien.html</link>
+    <guid isPermaLink="true">https://web-pub.github.io/Lar-allegria/blog/equitation-passion-quotidien.html</guid>
+    <pubDate>Sun, 06 Dec 2026 19:30:00 GMT</pubDate>
+    <description>Découvrez pourquoi l&#39;équitation devient souvent bien plus qu&#39;un loisir : une passion faite de rencontres, d&#39;apprentissages et de petits bonheurs.</description>
+  </item>
+  <item>
+    <title>Acheter un cheval : entre rêve et responsabilité</title>
+    <link>https://web-pub.github.io/Lar-allegria/blog/acheter-cheval-reve-responsabilite.html</link>
+    <guid isPermaLink="true">https://web-pub.github.io/Lar-allegria/blog/acheter-cheval-reve-responsabilite.html</guid>
+    <pubDate>Sun, 29 Nov 2026 19:30:00 GMT</pubDate>
+    <description>Acheter un cheval est une aventure extraordinaire. Découvrez les questions essentielles à vous poser avant de devenir propriétaire.</description>
+  </item>
+  <item>
+    <title>Le cheval espagnol : une élégance qui ne s&#39;invente pas</title>
+    <link>https://web-pub.github.io/Lar-allegria/blog/elegance-cheval-espagnol.html</link>
+    <guid isPermaLink="true">https://web-pub.github.io/Lar-allegria/blog/elegance-cheval-espagnol.html</guid>
+    <pubDate>Sun, 22 Nov 2026 19:30:00 GMT</pubDate>
+    <description>Découvrez le cheval espagnol, son élégance naturelle, son histoire et cette présence exceptionnelle qui séduit les passionnés d&#39;équitation.</description>
+  </item>
 </channel>
 </rss>

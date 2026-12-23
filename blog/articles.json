@@ -1,4 +1,45 @@
 {
- "maj": null,
- "articles": []
+ "maj": "2026-12-20T19:30:00.000Z",
+ "articles": [
+  {
+   "id": "noel-ecurie-magie-fetes",
+   "titre": "Noël à l'écurie : la magie des fêtes à quatre sabots",
+   "enBref": "À quelques jours de Noël, prenons le temps de célébrer les chevaux, les rencontres et les moments précieux qui donnent tant de sens à notre passion.",
+   "theme": "club",
+   "image": "assets/blog/noel-ecurie-magie-fetes.jpg",
+   "date": "2026-12-20T19:30:00.000Z"
+  },
+  {
+   "id": "petits-bonheurs-ecurie",
+   "titre": "À l'écurie, le bonheur se trouve dans les petits riens",
+   "enBref": "L'univers équestre regorge de petits instants précieux. Des matins paisibles aux conversations improvisées, voici une chronique consacrée au bonheur ordinaire.",
+   "theme": "club",
+   "image": "assets/blog/petits-bonheurs-ecurie.jpg",
+   "date": "2026-12-13T19:30:00.000Z"
+  },
+  {
+   "id": "equitation-passion-quotidien",
+   "titre": "L'équitation, une passion qui change notre quotidien",
+   "enBref": "L'équitation transforme parfois notre manière de regarder le monde, de gérer notre temps et d'apprécier les petites réussites du quotidien.",
+   "theme": "club",
+   "image": "assets/blog/equitation-passion-quotidien.jpg",
+   "date": "2026-12-06T19:30:00.000Z"
+  },
+  {
+   "id": "acheter-cheval-reve-responsabilite",
+   "titre": "Acheter un cheval : entre rêve et responsabilité",
+   "enBref": "Devenir propriétaire d'un cheval apporte un bonheur immense, mais représente aussi un engagement financier, personnel et affectif. Comment transformer ce rêve en une aventure durable ?",
+   "theme": "pratique",
+   "image": "assets/blog/acheter-cheval-reve-responsabilite.jpg",
+   "date": "2026-11-29T19:30:00.000Z"
+  },
+  {
+   "id": "elegance-cheval-espagnol",
+   "titre": "Le cheval espagnol : une élégance qui ne s'invente pas",
+   "enBref": "Une crinière généreuse, une encolure majestueuse et une présence incomparable. Le cheval espagnol possède bien des qualités qui expliquent la fascination qu'il exerce.",
+   "theme": "culture",
+   "image": "assets/blog/elegance-cheval-espagnol.jpg",
+   "date": "2026-11-22T19:30:00.000Z"
+  }
+ ]
 }
