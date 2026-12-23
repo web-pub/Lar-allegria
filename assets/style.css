@@ -1411,3 +1411,9 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
    (voir assets/affichage-sans-saut.js). */
 .contenu-en-attente [id^="site-"]:not(.contenu-pret),
 .contenu-en-attente [id^="zone"]:not(.contenu-pret) { visibility: hidden; }
+
+/* V01-089 : tableaux dans les articles du blog */
+.table-article{overflow-x:auto;margin:1.2rem 0}
+.table-article table{width:100%;border-collapse:collapse;font-size:.95rem}
+.table-article th,.table-article td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+.table-article thead th{background:rgba(196,154,108,.18);font-weight:700}

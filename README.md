@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-088)
+# Lar'Allegria by Lara Rossoux — site du club (V01-089)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -465,6 +465,12 @@ prochains stages/spectacles ouverts au public.
 ## V01-086 — Affichage sans « saut » : prise en charge plus tôt
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
+
+## V01-089 — 5 articles de fin 2026 déjà parus, tableaux dans les articles
+
+- 5 articles fournis par Hélène, publiés tels quels pour voir le rendu (corrections plus tard si besoin), datés des dimanches 22/11, 29/11, 06/12, 13/12 et 20/12/2026 à 20 h 30 : cheval espagnol, acheter un cheval, passion de l'équitation, petits bonheurs de l'écurie, Noël à l'écurie.
+- Photos libres de droit (Unsplash) ajoutées à `scripts/photos-blog.json`.
+- Les articles acceptent un tableau simple au format `| a | b |` (1re ligne = en-têtes, 2e = `|---|`). Le gras `**…**` n'est pas géré : il a été retiré du texte.
 
 ## V01-088 — La monitrice est toujours indiquée
 
