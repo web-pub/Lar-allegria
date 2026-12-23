@@ -1,4 +1,25 @@
 {
   "publies": {},
-  "references": {}
+  "references": {
+    "noel-ecurie-magie-fetes": {
+      "le": "2026-12-23T12:37:26.371Z",
+      "indexNow": true
+    },
+    "petits-bonheurs-ecurie": {
+      "le": "2026-12-23T12:37:26.371Z",
+      "indexNow": true
+    },
+    "equitation-passion-quotidien": {
+      "le": "2026-12-23T12:37:26.371Z",
+      "indexNow": true
+    },
+    "acheter-cheval-reve-responsabilite": {
+      "le": "2026-12-23T12:37:26.371Z",
+      "indexNow": true
+    },
+    "elegance-cheval-espagnol": {
+      "le": "2026-12-23T12:37:26.371Z",
+      "indexNow": true
+    }
+  }
 }
