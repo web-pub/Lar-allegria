@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-081)
+# Lar'Allegria by Lara Rossoux — site du club (V01-082)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -424,6 +424,11 @@ prochains stages/spectacles ouverts au public.
 - Le point s'éteint dès que le membre ouvre le blog, un article, ou clique sur la tuile.
 - Aucune règle Firebase à changer.
 
+
+## V01-082 — Activités, Événements et Blog dans le menu
+
+- Menu du haut : Activités, Événements et Blog visibles directement (plus de sous-menu sous Activités), sur toutes les pages.
+- Espace membre : nouvel onglet « Événements » (mêmes événements que la page publique, à venir et déjà vécus).
 
 ## V01-081 — Boutons des articles sur une ligne
 

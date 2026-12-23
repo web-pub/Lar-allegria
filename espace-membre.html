@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-081 -->
+<!-- Projet : Larallegria — Version V01-082 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,8 +11,8 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-081">
-<link rel="stylesheet" href="assets/app.css?v=V01-081">
+<link rel="stylesheet" href="assets/style.css?v=V01-082">
+<link rel="stylesheet" href="assets/app.css?v=V01-082">
 </head>
 <body class="app-body">
 
@@ -41,6 +41,7 @@
     <button class="tab-btn" data-tab="boutique" id="tabBoutiqueBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span>Boutique</span></button>
     <button class="tab-btn hidden" data-tab="stock" id="tabStockBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg><span>Stock</span></button>
     <button class="tab-btn" data-tab="abonnement" id="tabAbonnementBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Abonnement</span></button>
+    <button class="tab-btn" data-tab="evenements"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span>Événements</span></button>
     <button class="tab-btn" data-tab="infos"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span>Infos du club</span></button>
     <a class="tab-btn" id="tabBlogLien" href="blog.html"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M8 8h6M8 12h6M8 16h3"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/></svg><span>Blog</span></a>
     <button class="tab-btn" data-tab="messages" id="tabMessagesBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span></button>
@@ -215,6 +216,13 @@
   </div>
 
   <!-- ==================== MESSAGES ==================== -->
+  <div id="panel-evenements" class="tab-panel hidden">
+    <div class="app-panel">
+      <div class="section-heading"><h2>Événements du club</h2><a class="btn-sm" href="evenements.html" target="_blank" rel="noopener">Voir la page publique</a></div>
+      <div id="listeEvenementsMembre"><div class="empty-state">Chargement…</div></div>
+    </div>
+  </div>
+
   <div id="panel-infos" class="tab-panel hidden">
     <div class="app-panel">
       <div class="section-heading"><h2>Infos du club</h2></div>
@@ -302,10 +310,11 @@
     });
   });
 </script>
-<script type="module" src="assets/app-membre.js?v=V01-081"></script>
-<script type="module" src="assets/membre-infos.js?v=V01-081"></script>
-<script src="assets/modal-close.js?v=V01-081" defer></script>
-<script src="assets/nouveaux-articles.js?v=V01-081" defer></script>
-<script src="assets/protection.js?v=V01-081" defer></script>
+<script type="module" src="assets/app-membre.js?v=V01-082"></script>
+<script type="module" src="assets/membre-infos.js?v=V01-082"></script>
+<script type="module" src="assets/membre-evenements.js?v=V01-082"></script>
+<script src="assets/modal-close.js?v=V01-082" defer></script>
+<script src="assets/nouveaux-articles.js?v=V01-082" defer></script>
+<script src="assets/protection.js?v=V01-082" defer></script>
 </body>
 </html>
