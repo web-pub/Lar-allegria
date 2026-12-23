@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-083)
+# Lar'Allegria by Lara Rossoux — site du club (V01-084)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -424,6 +424,15 @@ prochains stages/spectacles ouverts au public.
 - Le point s'éteint dès que le membre ouvre le blog, un article, ou clique sur la tuile.
 - Aucune règle Firebase à changer.
 
+
+## V01-084 — Compteur de pages sans cookie et onglet Statistiques
+
+- Chaque page publique ajoute +1 au compteur du jour (collection `stats_vues`, documents `AAAA-MM-JJ__cle`, champs `n`, `jour`, `cle`). À l'arrivée sur le site, +1 aussi pour la provenance : Google, autre moteur, Facebook, Instagram, autre site, accès direct.
+- Aucun cookie, aucun stockage sur l'appareil, aucune adresse IP ni identifiant : pas de bandeau de consentement. Code dans `assets/nav.js` (appel REST Firestore, sans charger Firebase).
+- Pages non comptées : administration, espace membre, connexion, tarifs. Les robots de test (`navigator.webdriver`) et les tests en local non plus.
+- Règles : n'importe qui peut seulement ajouter +1 ; lecture réservée au super admin. Les chiffres peuvent être un peu gonflés par des robots.
+- Lecture : Paramètres > Statistiques (super admin) : pages les plus vues, provenance, articles les plus lus, vues par jour, sur 7, 30 ou 90 jours.
+- Rapport mensuel : chaque 5 du mois, à partir du 05/01/2027 (Search Console, Google Business et ces compteurs).
 
 ## V01-083 — Menu : Activités dans Le Club, Livre d'or au premier niveau
 

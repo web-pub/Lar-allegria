@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-083 -->
+<!-- Projet : Larallegria — Version V01-084 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,8 +11,8 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-083">
-<link rel="stylesheet" href="assets/app.css?v=V01-083">
+<link rel="stylesheet" href="assets/style.css?v=V01-084">
+<link rel="stylesheet" href="assets/app.css?v=V01-084">
 </head>
 <body class="app-body">
 
@@ -400,7 +400,7 @@
 
   <!-- ==================== PARAMÈTRES ==================== -->
   <div id="panel-reglages" class="tab-panel hidden">
-    <div class="subtab-bar" data-parent="reglages"><button class="subtab-btn active" data-sub="parametres" data-parent="reglages">Paramètres</button><button class="subtab-btn" data-sub="contenu" data-parent="reglages">Contenu du site</button><button class="subtab-btn" data-sub="contrat" data-parent="reglages"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg> Contrat</button><button class="subtab-btn hidden" data-sub="maintenance" data-parent="reglages" id="tabMaintenanceBtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg> Maintenance</button><button class="subtab-btn hidden" data-sub="motsdepasse" data-parent="reglages" id="tabMotsDePasseBtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg> Mots de passe</button></div>
+    <div class="subtab-bar" data-parent="reglages"><button class="subtab-btn active" data-sub="parametres" data-parent="reglages">Paramètres</button><button class="subtab-btn" data-sub="contenu" data-parent="reglages">Contenu du site</button><button class="subtab-btn" data-sub="contrat" data-parent="reglages"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg> Contrat</button><button class="subtab-btn hidden" data-sub="maintenance" data-parent="reglages" id="tabMaintenanceBtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg> Maintenance</button><button class="subtab-btn hidden" data-sub="motsdepasse" data-parent="reglages" id="tabMotsDePasseBtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg> Mots de passe</button><button class="subtab-btn hidden" data-sub="statistiques" data-parent="reglages" id="tabStatsBtn"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg> Statistiques</button></div>
 <div id="panel-parametres" class="sub-panel">
     <div class="app-panel">
       <h2>Mon mot de passe</h2>
@@ -505,6 +505,15 @@
       </div>
     </div>
   </div>
+<div id="panel-statistiques" class="sub-panel hidden">
+  <div class="stats-entete">
+    <h2>Statistiques du site</h2>
+    <p class="muted">Pages vues comptées sans cookie et sans donnée personnelle. Visible par le super admin seulement.</p>
+    <label for="statsPeriode">Période</label>
+    <select id="statsPeriode"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select>
+  </div>
+  <div id="statsZone"><p class="muted">Chargement…</p></div>
+</div>
 <div id="panel-motsdepasse" class="sub-panel hidden">
     <div class="app-panel">
       <h2><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg> Mots de passe des comptes</h2>
@@ -574,10 +583,11 @@
 <div id="modalZone"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script type="module" src="assets/app-admin.js?v=V01-083"></script>
-<script type="module" src="assets/admin-blog.js?v=V01-083"></script>
-<script src="assets/tableaux-fiches.js?v=V01-083" defer></script>
-<script src="assets/modal-close.js?v=V01-083" defer></script>
-<script src="assets/protection.js?v=V01-083" defer></script>
+<script type="module" src="assets/app-admin.js?v=V01-084"></script>
+<script type="module" src="assets/admin-blog.js?v=V01-084"></script>
+<script type="module" src="assets/admin-stats.js?v=V01-084"></script>
+<script src="assets/tableaux-fiches.js?v=V01-084" defer></script>
+<script src="assets/modal-close.js?v=V01-084" defer></script>
+<script src="assets/protection.js?v=V01-084" defer></script>
 </body>
 </html>

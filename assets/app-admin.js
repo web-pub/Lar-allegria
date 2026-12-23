@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-083';
+const VERSION_SITE = 'V01-084';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -291,6 +291,7 @@ onAuthStateChanged(auth, async (user) => {
   if (compteActuel.role === 'superadmin') {
     document.getElementById('tabMotsDePasseBtn').classList.remove('hidden');
     document.getElementById('tabMaintenanceBtn').classList.remove('hidden');
+    document.getElementById('tabStatsBtn').classList.remove('hidden');
     await migrerMotsDePasse();
   }
   await chargerMembres();

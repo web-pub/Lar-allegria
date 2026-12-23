@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-077
+// Site : Lar'Allegria by Lara Rossoux — V01-084
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -316,6 +316,21 @@ service cloud.firestore {
     // V01-069 : aucune liste publique (Firestore ne sait pas vérifier une liste
     // filtrée sur l'heure). Le public lit un article à la fois, après sa date ;
     // la liste du blog est le fichier blog/articles.json fabriqué par GitHub.
+    // RÈGLE FIXE D'HÉLÈNE (V01-084) : compteur de pages sans cookie.
+    // Tout visiteur peut seulement ajouter +1 ; seul le super admin lit.
+    match /stats_vues/{id} {
+      allow read, delete: if estSuperAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['n', 'jour', 'cle'])
+                    && request.resource.data.n == 1
+                    && request.resource.data.jour is string
+                    && request.resource.data.jour.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+                    && request.resource.data.cle is string
+                    && request.resource.data.cle.matches('^[ps]-[a-z0-9-]{1,90}$')
+                    && id == request.resource.data.jour + '__' + request.resource.data.cle;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+                    && request.resource.data.n == resource.data.n + 1;
+    }
+
     match /articles_blog/{id} {
       // Lisible par tous une fois paru, sauf s'il est en brouillon (V01-074).
       allow get: if (resource.data.datePublication is timestamp
