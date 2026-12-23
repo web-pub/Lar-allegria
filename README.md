@@ -468,6 +468,7 @@ prochains stages/spectacles ouverts au public.
 
 ## V01-094 — Retour au site de base
 
+- Règle en dur : logo HL (lien vers hexelya.web.app) sur toutes les pages publiques ; contrôle automatique à chaque publication (croix rouge sur GitHub si une page publique n'a pas le logo). Nouveau : outils/controle_site.py et .github/workflows/controle-site.yml.
 - Retour au site de base : habillage de Noël retiré (couleurs, guirlande, neige, boules, carte de vœux, chapeaux). Les fichiers noel.js, noel.css et chapeau-noel.svg sont supprimés. Le logo HL net (V01-093) reste.
 
 ## V01-093 — Logo HL bien visible, comme sur le site des Cabots

@@ -1,0 +1,12 @@
+# Lar'Allegria : à chaque publication, contrôle « en dur » (logo HL sur toutes les pages publiques).
+name: Contrôle du site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/controle_site.py
