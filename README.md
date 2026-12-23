@@ -466,6 +466,10 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-091 — Noël renforcé
+
+- Noël renforcé : guirlande lumineuse qui clignote, sapin illuminé avec étoile, boules qui se balancent, plus de neige. Sapin et boules sur grand écran seulement (dans les marges, rien ne cache le texte ni les boutons) ; sur téléphone : guirlande, neige et couleurs. Arrêt automatique le 03/01/2027 à 23 h.
+
 ## V01-090 — Habillage de Noël jusqu'au 03/01/2027 à 23 h
 
 - `assets/noel.js` et `assets/noel.css` sur toutes les pages (articles du blog compris, via le modèle `article.html`) : couleurs de Noël, guirlande fine en haut de l'écran, neige légère dessinée en CSS.
