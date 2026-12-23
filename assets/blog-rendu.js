@@ -105,7 +105,7 @@ export function corpsHtml(contenu, cle = 'q') {
       const nom = `${cle}-${nq}`;
       return { html: `<fieldset class="quiz-q" data-bonne="${bonne}"><legend>${esc(lignes[0].slice(3))}</legend>${opts.map((o, i) => `<label><input type="radio" name="${nom}" value="${i}"> <span>${esc(o.slice(2))}</span></label>`).join('')}<button type="button" class="btn-quiz">Vérifier</button><p class="quiz-explic" hidden><strong class="quiz-verdict"></strong> ${esc(expl)}</p></fieldset>` };
     }
-    // V01-093 : tableau simple au format « | a | b | » (1re ligne = en-têtes, 2e = |---|).
+    // V01-094 : tableau simple au format « | a | b | » (1re ligne = en-têtes, 2e = |---|).
     if (lignes.length >= 3 && lignes.every(l => l.startsWith('|') && l.endsWith('|')) && /^\|[\s:|-]+\|$/.test(lignes[1])) {
       const cel = l => l.slice(1, -1).split('|').map(c => liens(esc(c.trim())));
       const tete = cel(lignes[0]);

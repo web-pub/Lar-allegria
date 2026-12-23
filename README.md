@@ -466,6 +466,10 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-094 — Retour au site de base
+
+- Retour au site de base : habillage de Noël retiré (couleurs, guirlande, neige, boules, carte de vœux, chapeaux). Les fichiers noel.js, noel.css et chapeau-noel.svg sont supprimés. Le logo HL net (V01-093) reste.
+
 ## V01-093 — Logo HL bien visible, comme sur le site des Cabots
 
 - Le logo HL (lien vers hexelya.web.app) passe à 64 px et devient net (il était à moitié transparent), 48 px sur téléphone.
