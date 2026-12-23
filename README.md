@@ -466,6 +466,13 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-098 — Le cheval du logo galope dans l'en-tête
+
+- `assets/galop-logo.js` (chargé par `assets/nav.js` sur les pages qui ont le logo) : le cheval du logo, découpé en morceaux (`assets/galop/` : corps avec la cavalière, queue, jambes en deux segments), galope avec les jambes articulées, un léger relief (ombre au sol, reflet, inclinaison 3D) et revient exactement dans la pose du logo.
+- 3 foulées à l'arrivée sur la page, puis au survol du logo. Rien si l'appareil demande moins d'animations ; le logo fixe reste affiché si une image ne charge pas.
+- Le logo n'est remplacé qu'une fois toutes les images chargées : aucun changement visible au chargement.
+- Logo source en 200 px : un logo de Lara en haute définition rendrait le galop plus net en grand.
+
 ## V01-097
 - Correctif « Accès Hexelya » : la règle de sécurité (CSP) de la page de connexion autorise maintenant le script Google (apis.google.com) nécessaire à la fenêtre de connexion Google. Sans lui, Google répondait « auth/internal-error ».
 - Règles Firestore inchangées (en-tête toujours V01-096).

@@ -1424,3 +1424,11 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 .login-google{text-align:center;margin:12px 0 0}
 .lien-discret{background:none;border:0;padding:8px;min-height:44px;color:var(--terre);font-size:.85rem;text-decoration:underline;cursor:pointer}
 .lien-discret:hover{color:var(--rouge-dark)}
+
+/* V01-098 : galop du cheval dans le logo de l'en-tête (assets/galop-logo.js) */
+.brand-logo { position: relative; }
+.brand-logo.galop-pret { background: var(--white) url(galop/base.webp) center / cover no-repeat; }
+.brand-logo img.galop-cache { visibility: hidden; }
+.galop-place { position: absolute; left: 3%; top: 24%; width: 51.5%; height: 48%; pointer-events: none; }
+.galop-place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.galop-cv { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; opacity: 0; }

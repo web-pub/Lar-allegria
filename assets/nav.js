@@ -92,3 +92,13 @@
     }).catch(function () {});
   } catch (e) {}
 })();
+
+// V01-098 : galop du cheval dans le logo de l'en-tête (chargé seulement sur les pages qui ont le logo).
+(function () {
+  if (!document.querySelector('.brand-logo')) return;
+  var moi = document.currentScript && document.currentScript.src;
+  var s = document.createElement('script');
+  s.src = moi ? moi.replace(/nav\.js(\?.*)?$/, 'galop-logo.js$1') : 'assets/galop-logo.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
