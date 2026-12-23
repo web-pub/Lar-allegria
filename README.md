@@ -466,6 +466,11 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-090 — Habillage de Noël jusqu'au 03/01/2027 à 23 h
+
+- `assets/noel.js` et `assets/noel.css` sur toutes les pages (articles du blog compris, via le modèle `article.html`) : couleurs de Noël, guirlande fine en haut de l'écran, neige légère dessinée en CSS.
+- Arrêt automatique le dimanche 3 janvier 2027 à 23 h, heure belge, sans nouvelle publication. Pas de neige si l'appareil demande moins d'animations.
+
 ## V01-089 — 5 articles de fin 2026 déjà parus, tableaux dans les articles
 
 - 5 articles fournis par Hélène, publiés tels quels pour voir le rendu (corrections plus tard si besoin), datés des dimanches 22/11, 29/11, 06/12, 13/12 et 20/12/2026 à 20 h 30 : cheval espagnol, acheter un cheval, passion de l'équitation, petits bonheurs de l'écurie, Noël à l'écurie.
