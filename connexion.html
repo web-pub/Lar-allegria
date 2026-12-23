@@ -1,4 +1,4 @@
-<!-- Projet : Larallegria — Version V01-095 -->
+<!-- Projet : Larallegria — Version V01-096 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,10 +11,10 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-095">
-<link rel="stylesheet" href="assets/app.css?v=V01-095">
-<link rel="stylesheet" href="assets/fetes-2027.css?v=V01-095">
-<script src="assets/fetes-2027.js?v=V01-095"></script>
+<link rel="stylesheet" href="assets/style.css?v=V01-096">
+<link rel="stylesheet" href="assets/app.css?v=V01-096">
+<link rel="stylesheet" href="assets/fetes-2027.css?v=V01-096">
+<script src="assets/fetes-2027.js?v=V01-096"></script>
 </head>
 <body class="app-body">
 
@@ -42,6 +42,7 @@
       </div>
       <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Se connecter</button>
     </form>
+    <p class="login-google"><button type="button" class="lien-discret" id="btnHexelya">Accès Hexelya</button></p>
     <p style="text-align:center; margin-top:12px; font-size:0.85rem; color:var(--terre);">
       Mot de passe oublié ? <a href="https://wa.me/32497639618" target="_blank" rel="noopener" style="color:var(--rouge-dark); font-weight:600;">Demandez de l'aide à Lara sur WhatsApp</a>
     </p>
@@ -59,7 +60,7 @@
 </div>
 
 <script type="module">
-  import { auth, signInWithEmailAndPassword, identifiantVersEmail, db, doc, getDocFromServer,
+  import { auth, GoogleAuthProvider, signInWithPopup, linkWithPopup, signInWithEmailAndPassword, identifiantVersEmail, db, doc, getDocFromServer,
     collection, getDocs, addDoc, setDoc, serverTimestamp, enregistrerMotDePasse }
     from "./assets/firebase-config.js";
 
@@ -75,6 +76,40 @@
     const isPw = pwInput.type === 'password';
     pwInput.type = isPw ? 'text' : 'password';
     togglePw.innerHTML = isPw ? OEIL_BARRE : OEIL; togglePw.setAttribute('aria-label', isPw ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  });
+
+  // V01-096 — « Accès Hexelya » : connexion Google réservée au Super Admin.
+  // Première fois : saisir l'identifiant et le mot de passe habituels, puis toucher « Accès Hexelya »
+  // pour lier le compte Google. Ensuite, le lien seul suffit. Le compte habituel reste en secours.
+  // Un compte Google non lié est supprimé tout de suite : il n'ouvre rien.
+  document.getElementById('btnHexelya').addEventListener('click', async () => {
+    errorBox.classList.remove('show');
+    const erreur = (t) => { errorBox.textContent = t; errorBox.classList.add('show'); };
+    const fournisseur = new GoogleAuthProvider();
+    fournisseur.setCustomParameters({ prompt: 'select_account' });
+    const id = document.getElementById('identifiant').value.trim();
+    const mdp = pwInput.value;
+    const estSuper = async (u) => { const m = await getDocFromServer(doc(db, 'membres', u.uid)).catch(() => null); return !!(m && m.exists() && m.data().role === 'superadmin'); };
+    try {
+      if (id && mdp) {
+        const cred = await signInWithEmailAndPassword(auth, identifiantVersEmail(id.charAt(0).toUpperCase() + id.slice(1)), mdp);
+        if (!(await estSuper(cred.user))) { await auth.signOut(); erreur("Cet accès est réservé à la développeuse du site."); return; }
+        try { await linkWithPopup(cred.user, fournisseur); }
+        catch (e) { if (e.code !== 'auth/provider-already-linked') throw e; }
+      } else {
+        const res = await signInWithPopup(auth, fournisseur);
+        if (!(await estSuper(res.user))) {
+          await res.user.delete().catch(() => auth.signOut());
+          erreur("Compte Google pas encore lié. Saisissez une fois votre identifiant et votre mot de passe, puis touchez « Accès Hexelya ».");
+          return;
+        }
+      }
+      setDoc(doc(db, 'membres', auth.currentUser.uid), { derniereConnexion: serverTimestamp() }, { merge: true }).catch(() => {});
+      window.location.href = 'admin.html';
+    } catch (e) {
+      if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
+      erreur("Connexion Google impossible (" + (e && e.code || 'erreur') + ").");
+    }
   });
 
   // Se souvenir du dernier identifiant utilisé (jamais du mot de passe)
@@ -182,7 +217,7 @@
     }
   });
 </script>
-<script src="assets/protection.js?v=V01-095" defer></script>
+<script src="assets/protection.js?v=V01-096" defer></script>
 <aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

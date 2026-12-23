@@ -466,6 +466,12 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-096 — Accès Hexelya (connexion Google du Super Admin)
+
+- Lien discret « Accès Hexelya » sous le bouton de connexion. Première fois : saisir l'identifiant et le mot de passe du Super Admin, puis toucher « Accès Hexelya » pour lier le compte Google. Ensuite, le lien seul suffit.
+- Le compte Super Admin et son mot de passe restent en place (accès de secours, changement trimestriel). Pendant une connexion Google, la fenêtre de changement trimestriel ne s'ouvre pas.
+- Règles : une connexion Google ne compte que pour le Super Admin ; tout autre compte Google est traité comme non connecté. Un compte Google non lié est supprimé tout de suite.
+
 ## V01-095 — Bannière de fin d'année
 
 - Bannière « Joyeux Noël et bonne année 2027 » (image fournie par Hélène) sur l'accueil, sous le menu, et en haut de la page de connexion des membres. Image entière sur ordinateur, partie texte sur téléphone et dans la carte de connexion (WebP). Retrait automatique le 03/01/2027 à 23 h, heure belge (assets/fetes-2027.js).

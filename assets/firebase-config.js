@@ -15,7 +15,8 @@ import {
   reauthenticateWithCredential,
   EmailAuthProvider,
   createUserWithEmailAndPassword,
-  deleteUser
+  deleteUser,
+  GoogleAuthProvider, signInWithPopup, linkWithPopup
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import {
   getFirestore,
@@ -41,6 +42,7 @@ export {
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
   updatePassword, reauthenticateWithCredential, EmailAuthProvider,
   createUserWithEmailAndPassword, initializeApp, deleteApp, getAuth,
+  GoogleAuthProvider, signInWithPopup, linkWithPopup,
   doc, getDoc, getDocFromServer, setDoc, updateDoc, deleteDoc,
   collection, addDoc, getDocs, query, where, orderBy,
   serverTimestamp, deleteField

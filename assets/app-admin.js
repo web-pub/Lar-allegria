@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-095';
+const VERSION_SITE = 'V01-096';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -298,7 +298,9 @@ onAuthStateChanged(auth, async (user) => {
   afficherAccordCollaborationSiBesoin();
   // V01-065 : changement de mot de passe obligatoire chaque trimestre,
   // pour l'admin comme pour le super-admin.
-  if (doitChangerMdp(compteActuel)) {
+  // V01-096 : pas d'obligation pendant une connexion Google (Super Admin) ; elle reste due à la connexion par mot de passe.
+  const viaGoogle = (await auth.currentUser.getIdTokenResult().catch(() => ({}))).signInProvider === 'google.com';
+  if (!viaGoogle && doitChangerMdp(compteActuel)) {
     ouvrirChangementObligatoire(compteActuel.role === 'superadmin'
       ? 'Mot de passe actuel oublié ? Console Firebase, Authentication, Users : forcer un nouveau mot de passe sur ce compte.'
       : 'Mot de passe actuel oublié ? Hélène peut vous en attribuer un nouveau.', compteActuel.mdpAChanger === true);
