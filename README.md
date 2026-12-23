@@ -466,6 +466,11 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-092 — Vœux de Noël et chapeau de Père Noël
+
+- Carte de vœux sous le menu de l'accueil (visible jusqu'au 03/01/2027 23 h) avec guirlande lumineuse, boules et cadeaux dessinés ; chapeau de Père Noël sur le logo ; sapin flottant retiré.
+- Message : Lara et l'équipe souhaitent de belles fêtes et une belle année 2027 ; bouton « Découvrir les activités ».
+
 ## V01-091 — Noël renforcé
 
 - Noël renforcé : guirlande lumineuse qui clignote, sapin illuminé avec étoile, boules qui se balancent, plus de neige. Sapin et boules sur grand écran seulement (dans les marges, rien ne cache le texte ni les boutons) ; sur téléphone : guirlande, neige et couleurs. Arrêt automatique le 03/01/2027 à 23 h.
