@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-082)
+# Lar'Allegria by Lara Rossoux — site du club (V01-083)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -424,6 +424,16 @@ prochains stages/spectacles ouverts au public.
 - Le point s'éteint dès que le membre ouvre le blog, un article, ou clique sur la tuile.
 - Aucune règle Firebase à changer.
 
+
+## V01-083 — Menu : Activités dans Le Club, Livre d'or au premier niveau
+
+- Le Club : Lara, Nos chevaux, Activités, Partenaires.
+- Premier niveau : Accueil, Le Club, Événements, Blog, Livre d'or, Nous contacter, Connexion.
+
+## Accès Google Cloud gardé en attente (Search Console)
+
+- Projet Google Cloud `lar-allegria` : compte de service `blog-search-console@lar-allegria.iam.gserviceaccount.com` (aucun rôle sur le projet) et pool de fédération d'identité `github` / fournisseur `github-actions`, limité au dépôt `web-pub/Lar-allegria` (aucune clé).
+- But : renvoyer automatiquement le sitemap à Search Console à chaque parution. En décembre 2026, Search Console refuse d'ajouter ce compte comme utilisateur (« adresse e-mail introuvable »). Gardé pour un essai futur ; à supprimer si l'idée est abandonnée.
 
 ## V01-082 — Activités, Événements et Blog dans le menu
 
