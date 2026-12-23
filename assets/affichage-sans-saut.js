@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-085
+// Projet : Larallegria — Version V01-086
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // ==========================================================================
 // AFFICHAGE SANS « SAUT » (règle d'Hélène, en dur sur tous ses sites)
@@ -22,6 +22,7 @@
   racine.classList.add('contenu-en-attente');
   setTimeout(function () { racine.classList.remove('contenu-en-attente'); }, 1500);
 
+  var ZONE = function (el) { return el.id.indexOf('zone') === 0; };
   function marquer(el) { el.classList.add('contenu-pret'); }
   function toutMarquer(prefixe) {
     document.querySelectorAll('[id^="' + prefixe + '"]').forEach(marquer);
@@ -32,7 +33,7 @@
     var copie = {};
     document.querySelectorAll(CIBLES).forEach(function (el) {
       if (!el.classList.contains('contenu-pret')) return;
-      var estZone = el.id.indexOf('zone') === 0;
+      var estZone = ZONE(el);
       var valeur = estZone ? el.innerHTML : el.textContent;
       if (estZone && /Chargement/.test(el.textContent)) return;
       if (valeur.length < 200000) copie[el.id] = { z: estZone, v: valeur };
@@ -40,26 +41,34 @@
     try { localStorage.setItem(CLE, JSON.stringify(copie)); } catch (e) { /* stockage refusé ou plein */ }
   }
 
-  var dejaFait = false;
-  function auPlusTot() {
-    if (dejaFait || document.readyState === 'loading') return;
-    dejaFait = true;
-    var copie = lire() || {};
-    document.querySelectorAll(CIBLES).forEach(function (el) {
-      var c = copie[el.id];
-      if (c) {
-        // Copie faite par ce même site dans ce navigateur (même origine).
-        if (c.z) el.innerHTML = c.v; else el.textContent = c.v;
-        marquer(el);
-      }
-      // Une zone est prête dès que la page la remplit.
-      if (el.id.indexOf('zone') === 0) {
-        new MutationObserver(function () {
-          if (!/Chargement/.test(el.textContent)) marquer(el);
-        }).observe(el, { childList: true, subtree: true, characterData: true });
-      }
-    });
+  // Chaque élément est pris en charge dès qu'il existe, même pendant la
+  // lecture de la page (scripts Firebase qui la ralentissent).
+  var copieLue = null;
+  function preparer(el) {
+    if (el.dataset.sansSautVu) return;
+    el.dataset.sansSautVu = '1';
+    if (copieLue === null) copieLue = lire() || {};
+    var c = copieLue[el.id];
+    var estZone = ZONE(el);
+    if (c && (!estZone || /Chargement/.test(el.textContent))) {
+      // Copie faite par ce même site dans ce navigateur (même origine).
+      if (c.z) el.innerHTML = c.v; else el.textContent = c.v;
+      marquer(el);
+    } else if (estZone && !/Chargement/.test(el.textContent)) {
+      marquer(el); // déjà remplie par la page
+    }
+    if (estZone) {
+      new MutationObserver(function () {
+        if (!/Chargement/.test(el.textContent)) marquer(el);
+      }).observe(el, { childList: true, subtree: true, characterData: true });
+    }
   }
+  function balayer() { document.querySelectorAll(CIBLES).forEach(preparer); }
+  (function boucle() {
+    balayer();
+    if (document.readyState === 'loading') requestAnimationFrame(boucle);
+  })();
+  function auPlusTot() { balayer(); }
   document.addEventListener('readystatechange', auPlusTot);
   document.addEventListener('DOMContentLoaded', auPlusTot);
   window.addEventListener('pagehide', garder);

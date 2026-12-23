@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-085)
+# Lar'Allegria by Lara Rossoux — site du club (V01-086)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -461,3 +461,7 @@ prochains stages/spectacles ouverts au public.
 - Les blocs `contenu_site` des pages appellent `AffichageSansSaut.pret()` quand Firebase a répondu.
 - Tests (image par image, Firebase ralenti à 1 s) : 1re visite, zone masquée puis bonne version directement ; 2e visite, bonne version visible en 0,04 s. Accueil, Activités, Lara.
 
+
+## V01-086 — Affichage sans « saut » : prise en charge plus tôt
+
+- Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
