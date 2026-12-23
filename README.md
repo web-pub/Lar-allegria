@@ -466,6 +466,10 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-095 — Bannière de fin d'année
+
+- Bannière « Joyeux Noël et bonne année 2027 » (image fournie par Hélène) sur l'accueil, sous le menu, et en haut de la page de connexion des membres. Image entière sur ordinateur, partie texte sur téléphone et dans la carte de connexion (WebP). Retrait automatique le 03/01/2027 à 23 h, heure belge (assets/fetes-2027.js).
+
 ## V01-094 — Retour au site de base
 
 - Règle en dur : logo HL (lien vers hexelya.web.app) sur toutes les pages publiques ; contrôle automatique à chaque publication (croix rouge sur GitHub si une page publique n'a pas le logo). Nouveau : outils/controle_site.py et .github/workflows/controle-site.yml.
