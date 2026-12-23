@@ -466,6 +466,11 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-093 — Logo HL bien visible, comme sur le site des Cabots
+
+- Le logo HL (lien vers hexelya.web.app) passe à 64 px et devient net (il était à moitié transparent), 48 px sur téléphone.
+- Ajouté aussi sur les pages Tarifs et Connexion.
+
 ## V01-092 — Vœux de Noël et chapeau de Père Noël
 
 - Carte de vœux sous le menu de l'accueil (visible jusqu'au 03/01/2027 23 h) avec guirlande lumineuse, boules et cadeaux dessinés ; chapeau de Père Noël sur le logo ; sapin flottant retiré.
