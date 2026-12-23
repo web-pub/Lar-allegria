@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-087';
+const VERSION_SITE = 'V01-088';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -446,7 +446,8 @@ function libelleCalendrier(r) {
   const prenom = m ? (m.prenom || m.identifiant || '') : nomMembre(r.membreId);
   const essai = r.nomClientEssai ? ` — ${r.nomClientEssai}` : '';
   const cheval = r.type === 'cours' ? (r.chevalValideNom || '') : '';
-  const prof = (r.type === 'cours' && r.enseignant && r.enseignant !== 'lara') ? ` · ${ENSEIGNANTS[r.enseignant] || ''}` : '';
+  // V01-088 : la monitrice est toujours affichée (Lara par défaut, ou Françoise).
+  const prof = r.type === 'cours' ? ` · ${ENSEIGNANTS[r.enseignant] || ENSEIGNANTS.lara}` : '';
   return `${prenom}${essai} (${cheval})${prof}`;
 }
 function labelTypeMembre(type) {

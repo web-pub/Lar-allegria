@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-087)
+# Lar'Allegria by Lara Rossoux — site du club (V01-088)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -465,6 +465,12 @@ prochains stages/spectacles ouverts au public.
 ## V01-086 — Affichage sans « saut » : prise en charge plus tôt
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
+
+## V01-088 — La monitrice est toujours indiquée
+
+- Calendrier de l'administration : chaque cours affiche la monitrice, « · Lara » ou « · Françoise » (avant, seul Françoise apparaissait). Un cours sans monitrice choisie compte pour Lara.
+- Espace membre : « Cours avec Lara » ou « Cours avec Françoise » sur chaque réservation de cours, comme le nom du cheval, et dans le planning de la semaine.
+- Aucun changement de règles Firestore ni de données.
 
 ## V01-087 — Filtres au-dessus des colonnes dans la liste des articles
 

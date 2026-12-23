@@ -8,7 +8,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, avertissementMdp, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-087';
+const VERSION_SITE = 'V01-088';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Date lisible : « Dimanche 27/09/2026 »
@@ -774,7 +774,8 @@ async function chargerMesReservations() {
       const alerte = alerteMeteo(m);
       meteoHtml = m ? `<div class="data-sub">${iconeCode(m.code)} ${m.temperature}°C</div>${alerte ? `<div class="banner-alert" style="margin-top:6px; padding:6px 10px; background:${alerte.couleur}1a; border-color:${alerte.couleur}; color:${alerte.couleur};">${alerte.texte}</div>` : ''}` : '';
     }
-    const profMembre = (r.type === 'cours' && r.enseignant === 'francoise') ? `<div class="data-sub">${icone('diplome', 16)} Cours avec Françoise</div>` : '';
+    // V01-088 : l'élève voit toujours avec qui il a cours (Lara par défaut, ou Françoise).
+    const profMembre = r.type === 'cours' ? `<div class="data-sub">${icone('diplome', 16)} Cours avec ${r.enseignant === 'francoise' ? 'Françoise' : 'Lara'}</div>` : '';
     const badge = r.statut === 'validee' ? '<span class="badge badge-ok">Validée par Lara</span>'
       : r.statut === 'en_attente' ? '<span class="badge badge-warn">En attente de validation</span>'
       : r.statut === 'refusee' ? '<span class="badge badge-danger">Refusée</span>'
@@ -1508,12 +1509,12 @@ async function chargerPlanningChef() {
       const chefEstEnseignante = membreData.chefBenevoles === true;
       const lignes = liste.map(r => {
         const prenom = r.membrePrenom || 'Membre';
-        const profNom = r.type === 'cours' && r.enseignant === 'francoise' ? 'Françoise' : '';
+        const profNom = r.type === 'cours' ? (r.enseignant === 'francoise' ? 'Françoise' : 'Lara') : '';
         const cheval = r.type === 'cours' ? (r.chevalValideNom || '') : '';
         const detail = r.type === 'libre' ? `${escapeHtml(prenom)} (piste libre)` : `${escapeHtml(prenom)} (${escapeHtml(cheval)})`;
         const cls = r.statut === 'validee' ? 'valide' : 'attente';
         const avertFerme = fermeJour ? icone('alerte', 14) + ' ' : '';
-        const prof = profNom ? ` · ${icone('diplome', 16)} <strong>${chefEstEnseignante ? 'Vous donnez ce cours' : 'avec ' + escapeHtml(profNom)}</strong>` : '';
+        const prof = profNom ? ` · ${icone('diplome', 16)} <strong>${chefEstEnseignante && profNom === 'Françoise' ? 'Vous donnez ce cours' : 'avec ' + escapeHtml(profNom)}</strong>` : '';
         return `<div class="creneau-btn ${cls}" style="cursor:default; text-align:left; white-space:normal; line-height:1.25;">${avertFerme}${escapeHtml(r.heureDebut)} — ${detail}${prof}${r.statut === 'en_attente' ? ' <em>(en attente)</em>' : ''}${fermeJour ? ' <em>(jour fermé !)</em>' : ''}</div>`;
       }).join('');
       const titre = j.toLocaleDateString('fr-BE', {weekday:'short', day:'numeric', month:'short'});
