@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-084)
+# Lar'Allegria by Lara Rossoux — site du club (V01-085)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -453,3 +453,11 @@ prochains stages/spectacles ouverts au public.
 
 - Onglet Blog > Blog public : Modifier, Repasser en brouillon (ou Programmer), Voir et Supprimer restent sur une seule ligne sur ordinateur, comme aux Cabots. Sur téléphone, rien ne change.
 - Espaces connectés (admin, super admin, membre) : largeur maximale portée de 980 à 1440 px sur ordinateur, comme sur le site de Céline. Tablette et téléphone inchangés.
+
+## V01-085 — Affichage sans « saut »
+
+- Règle d'Hélène, en dur sur tous ses sites : jamais de version provisoire (texte d'origine, « Chargement… ») qui change sous les yeux du visiteur.
+- `assets/affichage-sans-saut.js` (dans <head> des 11 pages publiques) : masque les textes modifiables (`site-…`) et les zones Firebase (`zone…`) en gardant leur place, remet aussitôt la dernière version vue dans ce navigateur, montre dès que Firebase a répondu, et tout au plus tard après 1,5 s. En quittant la page, la version affichée est gardée (contenus publics uniquement).
+- Les blocs `contenu_site` des pages appellent `AffichageSansSaut.pret()` quand Firebase a répondu.
+- Tests (image par image, Firebase ralenti à 1 s) : 1re visite, zone masquée puis bonne version directement ; 2e visite, bonne version visible en 0,04 s. Accueil, Activités, Lara.
+
