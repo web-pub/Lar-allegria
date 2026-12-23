@@ -1,4 +1,4 @@
-# Lar'Allegria by Lara Rossoux — site du club (V01-086)
+# Lar'Allegria by Lara Rossoux — site du club (V01-087)
 
 Dépôt GitHub : **web-pub/Lar-allegria**. Projet Firebase : **Lar-allegria**.
 
@@ -465,3 +465,9 @@ prochains stages/spectacles ouverts au public.
 ## V01-086 — Affichage sans « saut » : prise en charge plus tôt
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
+
+## V01-087 — Filtres au-dessus des colonnes dans la liste des articles
+
+- Onglet Blog (admin et super admin), au-dessus des colonnes : recherche dans le titre (sans tenir compte des accents), thème, statut (non planifiés = brouillons, programmés, en ligne), mois de mise en ligne, bouton « Effacer les filtres ».
+- Compteur : articles affichés et total par statut. Le filtre reste en place quand la liste se recharge après une modification.
+- Sur téléphone, les filtres restent visibles au-dessus des fiches ; correction d'un léger débordement des fiches (5 px).

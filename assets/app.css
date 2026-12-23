@@ -782,3 +782,15 @@ a.tab-btn { text-decoration: none; }
 .stats-table td:nth-child(2){min-width:9rem}
 .stats-barre{display:inline-block;height:.6rem;width:calc(var(--l) * .5);min-width:.2rem;max-width:6rem;background:currentColor;opacity:.35;border-radius:4px;margin-right:.4rem;vertical-align:middle}
 @media (max-width:700px){.stats-table td:nth-child(2){min-width:0}.stats-barre{display:none}}
+/* V01-087 : filtres au-dessus des colonnes de la liste des articles */
+.blog-admin-table .ligne-filtres th { padding: 6px 8px; background: rgba(201,162,74,0.08); vertical-align: top; font-weight: 400; }
+.blog-admin-table .ligne-filtres input, .blog-admin-table .ligne-filtres select { width: 100%; min-width: 0; max-width: 100%; font-size: 16px; min-height: 40px; margin: 0 0 6px; box-sizing: border-box; }
+.blog-admin-table .ligne-filtres th:last-child { white-space: nowrap; }
+@media (max-width: 700px) {
+  .blog-admin-table.blog-admin-table thead { display: block; }
+  .blog-admin-table thead tr:first-child { display: none; }
+  .blog-admin-table thead tr.ligne-filtres { box-sizing: border-box; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border: 1px solid #EDE3D0; border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .blog-admin-table .ligne-filtres th { display: block; padding: 0; background: none; border: 0; }
+  .blog-admin-table .ligne-filtres th:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) { .blog-admin-table td, .blog-admin-table tr { box-sizing: border-box; } }

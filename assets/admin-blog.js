@@ -43,6 +43,28 @@ async function charger() {
   afficherListe();
 }
 
+// V01-087 : filtres au-dessus des colonnes (titre, thème, statut, mois).
+// Le filtre reste en place quand la liste se recharge après une modification.
+const FILTRE = { texte: '', theme: '', statut: '', mois: '' };
+const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const sansAccent = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const cleStatut = a => a.brouillon ? 'brouillon' : (a.date <= new Date() ? 'publie' : 'programme');
+const cleMois = a => { if (!a.date || a.date.getTime() === 0) return 'sans'; const c = versChamp(a.date); return c.slice(0, 7); };
+const libelleMois = c => c === 'sans' ? 'Sans date' : MOIS_FR[+c.slice(5, 7) - 1] + ' ' + c.slice(0, 4);
+function appliquerFiltres() {
+  const q = sansAccent(FILTRE.texte.trim());
+  let vus = 0;
+  zone.querySelectorAll('#blogListe .blog-ligne').forEach(r => {
+    const ok = (!q || r.dataset.titre.includes(q)) && (!FILTRE.theme || r.dataset.theme === FILTRE.theme) &&
+      (!FILTRE.statut || r.dataset.statut === FILTRE.statut) && (!FILTRE.mois || r.dataset.mois === FILTRE.mois);
+    r.hidden = !ok; if (ok) vus++;
+  });
+  const vide = zone.querySelector('#blogAucun'); if (vide) vide.hidden = vus > 0;
+  const n = { brouillon: 0, programme: 0, publie: 0 }; articles.forEach(a => n[cleStatut(a)]++);
+  const c = zone.querySelector('#blogCompte');
+  if (c) c.textContent = `${vus} article${vus > 1 ? 's' : ''} affiché${vus > 1 ? 's' : ''} sur ${articles.length} : ${n.publie} en ligne, ${n.programme} programmé${n.programme > 1 ? 's' : ''}, ${n.brouillon} brouillon${n.brouillon > 1 ? 's' : ''}.`;
+}
+
 function statut(a) {
   if (a.brouillon) return '<span class="badge badge-warn">Brouillon</span>';
   return a.date <= new Date() ? '<span class="badge badge-ok">En ligne</span>' : '<span class="badge badge-neutral">Programmé</span>';
@@ -65,9 +87,15 @@ function afficherListe() {
   zone.innerHTML = `<div class="section-heading" style="margin-top:0"><p class="blog-admin-info" style="margin:0">${articles.length} articles. Un article programmé se met en ligne tout seul à la date indiquée (le dimanche à 20 h 30, « Sacrés Sabots ! » le premier mercredi du mois à 14 h 30).</p>
     <button class="btn-sm primary" id="blogNouveau">+ Nouvel article</button></div>
   ${(() => { const p = [...articles].filter(x => !x.brouillon && x.date <= new Date()).sort((x, y) => y.date - x.date)[0]; return p ? carteGB(p) : ''; })()}
-  <div class="field" style="max-width:360px"><label for="blogFiltre">Rechercher</label><input id="blogFiltre" type="search" placeholder="Titre ou thème"></div>
-  <div class="table-wrap"><table class="blog-admin-table"><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr></thead><tbody id="blogListe">${tries.map(a => `
-    <tr class="blog-ligne" data-titre="${esc((a.titre + ' ' + (THEMES[a.theme] || '')).toLowerCase())}">
+  <div class="table-wrap table-filtres"><table class="blog-admin-table"><thead><tr><th>Titre</th><th>Statut</th><th>Mise en ligne</th><th></th></tr>
+    <tr class="ligne-filtres">
+      <th><input id="blogFiltre" type="search" placeholder="Chercher un titre" aria-label="Chercher un titre" value="${esc(FILTRE.texte)}">
+        <select id="blogFiltreTheme" aria-label="Filtrer par thème"><option value="">Tous les thèmes</option>${Object.entries(THEMES).map(([k, l]) => `<option value="${esc(k)}"${FILTRE.theme === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></th>
+      <th><select id="blogFiltreStatut" aria-label="Filtrer par statut">${[['', 'Tous les statuts'], ['brouillon', 'Non planifiés (brouillons)'], ['programme', 'Programmés'], ['publie', 'En ligne']].map(([v, l]) => `<option value="${v}"${FILTRE.statut === v ? ' selected' : ''}>${l}</option>`).join('')}</select></th>
+      <th><select id="blogFiltreMois" aria-label="Filtrer par mois">${[['', 'Tous les mois'], ...[...new Set(articles.map(cleMois))].sort().map(m => [m, libelleMois(m)])].map(([v, l]) => `<option value="${esc(v)}"${FILTRE.mois === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></th>
+      <th><button type="button" class="btn-sm" id="blogFiltreEffacer">Effacer les filtres</button></th>
+    </tr></thead><tbody id="blogListe">${tries.map(a => `
+    <tr class="blog-ligne" data-titre="${esc(sansAccent(a.titre + ' ' + (THEMES[a.theme] || '')))}" data-theme="${esc(a.theme || '')}" data-statut="${cleStatut(a)}" data-mois="${esc(cleMois(a))}">
       <td data-label="Titre"><strong>${esc(a.titre)}</strong><br><span class="blog-admin-info">${esc(THEMES[a.theme] || a.theme || '')}</span>
         ${(a.titreSeo || a.titre).length > TITRE_MAX ? '<span class="badge badge-warn">Titre Google trop long</span>' : ''} ${(a.description || '').length > META_MAX ? '<span class="badge badge-warn">Description trop longue</span>' : ''}</td>
       <td data-label="Statut">${statut(a)}</td>
@@ -78,11 +106,12 @@ function afficherListe() {
         ${a.date > new Date() || a.brouillon ? '' : `<a class="btn-sm" href="blog/${esc(a.id)}.html" target="_blank" rel="noopener">Voir</a>`}
         <button class="btn-sm danger" data-supprimer="${esc(a.id)}">Supprimer</button>
       </div></td>
-    </tr>`).join('')}</tbody></table></div>`;
-  zone.querySelector('#blogFiltre').addEventListener('input', e => {
-    const q = e.target.value.trim().toLowerCase();
-    zone.querySelectorAll('#blogListe .blog-ligne').forEach(r => { r.hidden = q && !r.dataset.titre.includes(q); });
-  });
+    </tr>`).join('')}<tr id="blogAucun" hidden><td colspan="4" class="blog-admin-info">Aucun article ne correspond à ces filtres.</td></tr></tbody></table></div>
+  <p class="blog-admin-info" id="blogCompte"></p>`;
+  const lier = (id, cle, evt) => zone.querySelector(id).addEventListener(evt, e => { FILTRE[cle] = e.target.value; appliquerFiltres(); });
+  lier('#blogFiltre', 'texte', 'input'); lier('#blogFiltreTheme', 'theme', 'change'); lier('#blogFiltreStatut', 'statut', 'change'); lier('#blogFiltreMois', 'mois', 'change');
+  zone.querySelector('#blogFiltreEffacer').addEventListener('click', () => { Object.keys(FILTRE).forEach(k => { FILTRE[k] = ''; }); afficherListe(); });
+  appliquerFiltres();
   zone.querySelector('#blogNouveau').addEventListener('click', () => editer(null));
   const gb = zone.querySelector('#gbCopier');
   if (gb) gb.addEventListener('click', async () => { try { await navigator.clipboard.writeText(zone.querySelector('#gbTexte').value); gb.textContent = 'Texte copié'; } catch (e) { zone.querySelector('#gbTexte').select(); } });
