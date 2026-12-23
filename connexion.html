@@ -1,9 +1,9 @@
-<!-- Projet : Larallegria — Version V01-096 -->
+<!-- Projet : Larallegria — Version V01-097 -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://api.open-meteo.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://lar-allegria.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connexion — Lar'Allegria by Lara Rossoux</title>
@@ -11,10 +11,10 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=V01-096">
-<link rel="stylesheet" href="assets/app.css?v=V01-096">
-<link rel="stylesheet" href="assets/fetes-2027.css?v=V01-096">
-<script src="assets/fetes-2027.js?v=V01-096"></script>
+<link rel="stylesheet" href="assets/style.css?v=V01-097">
+<link rel="stylesheet" href="assets/app.css?v=V01-097">
+<link rel="stylesheet" href="assets/fetes-2027.css?v=V01-097">
+<script src="assets/fetes-2027.js?v=V01-097"></script>
 </head>
 <body class="app-body">
 
@@ -78,7 +78,7 @@
     togglePw.innerHTML = isPw ? OEIL_BARRE : OEIL; togglePw.setAttribute('aria-label', isPw ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
   });
 
-  // V01-096 — « Accès Hexelya » : connexion Google réservée au Super Admin.
+  // V01-097 — « Accès Hexelya » : connexion Google réservée au Super Admin.
   // Première fois : saisir l'identifiant et le mot de passe habituels, puis toucher « Accès Hexelya »
   // pour lier le compte Google. Ensuite, le lien seul suffit. Le compte habituel reste en secours.
   // Un compte Google non lié est supprimé tout de suite : il n'ouvre rien.
@@ -217,7 +217,7 @@
     }
   });
 </script>
-<script src="assets/protection.js?v=V01-096" defer></script>
+<script src="assets/protection.js?v=V01-097" defer></script>
 <aside class="zone-badge" aria-label="Développeuse du site"><a href="https://hexelya.web.app/index.html" target="_blank" rel="noopener" aria-label="Site développé par Hélène Laruelle" title="Site développé par Hélène Laruelle"><img loading="lazy" decoding="async" src="assets/logo-helene-laruelle.webp" width="565" height="484" alt="Site développé par Hélène Laruelle" class="badge-helene"></a></aside>
 </body>
 </html>

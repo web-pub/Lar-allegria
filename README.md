@@ -466,6 +466,10 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-097
+- Correctif « Accès Hexelya » : la règle de sécurité (CSP) de la page de connexion autorise maintenant le script Google (apis.google.com) nécessaire à la fenêtre de connexion Google. Sans lui, Google répondait « auth/internal-error ».
+- Règles Firestore inchangées (en-tête toujours V01-096).
+
 ## V01-096 — Accès Hexelya (connexion Google du Super Admin)
 
 - Lien discret « Accès Hexelya » sous le bouton de connexion. Première fois : saisir l'identifiant et le mot de passe du Super Admin, puis toucher « Accès Hexelya » pour lier le compte Google. Ensuite, le lien seul suffit.

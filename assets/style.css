@@ -918,7 +918,7 @@ body:not(.app-body) textarea {
   position: fixed;
   bottom: 16px;
   right: 16px;
-  width: 64px; /* V01-096 : même taille et même netteté que sur le site des Cabots */
+  width: 64px; /* V01-097 : même taille et même netteté que sur le site des Cabots */
   height: auto;
   opacity: 0.9;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -1412,7 +1412,7 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 .contenu-en-attente [id^="site-"]:not(.contenu-pret),
 .contenu-en-attente [id^="zone"]:not(.contenu-pret) { visibility: hidden; }
 
-/* V01-096 : tableaux dans les articles du blog */
+/* V01-097 : tableaux dans les articles du blog */
 .table-article{overflow-x:auto;margin:1.2rem 0}
 .table-article table{width:100%;border-collapse:collapse;font-size:.95rem}
 .table-article th,.table-article td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
@@ -1420,7 +1420,7 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 
 @media (max-width: 600px) { .badge-helene { width: 48px; } }
 
-/* V01-096 — Lien discret « Accès Hexelya » (connexion Google du Super Admin) */
+/* V01-097 — Lien discret « Accès Hexelya » (connexion Google du Super Admin) */
 .login-google{text-align:center;margin:12px 0 0}
 .lien-discret{background:none;border:0;padding:8px;min-height:44px;color:var(--terre);font-size:.85rem;text-decoration:underline;cursor:pointer}
 .lien-discret:hover{color:var(--rouge-dark)}
