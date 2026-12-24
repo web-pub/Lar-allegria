@@ -466,6 +466,14 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-100 — Contrat : 15 jours pour lire et signer
+
+- Après la publication d'une nouvelle version du contrat, Lara a 15 jours pour la lire et la signer. Pendant ce délai, elle utilise le site normalement.
+- Un bandeau en haut de l'administration affiche le décompte (jours, puis heures le dernier jour) et la date limite, avec deux boutons : « Lire le contrat » (Paramètres > Contrat) et « Signer » (fenêtre que l'on peut fermer).
+- Après 15 jours sans signature, la fenêtre de signature devient bloquante.
+- Le texte du contrat accepte maintenant les titres (« ## »), les puces (« - ») et le gras (« ** »), comme sur les autres sites. Les anciennes versions restent lisibles.
+- Règles Firestore inchangées.
+
 ## V01-099 — Bannière de Noël avec la photo de Lara sur tout le site
 
 - La bannière « Joyeux Noël et bonne année 2027 » montre la photo de Lara et de son cheval en bonnet de Noël (`assets/fetes-2027-photo.webp`, version smartphone `assets/fetes-2027-photo-mobile.webp`).

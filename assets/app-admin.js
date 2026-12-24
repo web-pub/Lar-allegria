@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-099';
+const VERSION_SITE = 'V01-100';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -111,8 +111,64 @@ function formatDateContrat(ts) {
   const d = ts.toDate ? ts.toDate() : new Date(ts);
   return d.toLocaleDateString('fr-BE') + ' ' + d.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
 }
+// V01-100 : mise en forme sûre (tout est échappé) : "## titre", "- puce",
+// "**gras**" ; les anciens textes sans balise restent lisibles.
 function texteContratEnHtml(t) {
-  return '<p>' + escapeHtml(t).replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>') + '</p>';
+  const gras = s => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  let html = '', liste = false;
+  for (const brute of String(t || '').split('\n')) {
+    const l = brute.trimEnd();
+    if (/^- /.test(l)) { if (!liste) { html += '<ul>'; liste = true; } html += '<li>' + gras(l.slice(2)) + '</li>'; continue; }
+    if (liste) { html += '</ul>'; liste = false; }
+    if (/^#{1,3} /.test(l)) html += '<h4 style="margin:14px 0 6px;">' + gras(l.replace(/^#{1,3} /, '')) + '</h4>';
+    else if (l.trim()) html += '<p>' + gras(l) + '</p>';
+  }
+  if (liste) html += '</ul>';
+  return html;
+}
+
+// V01-100 : délai de lecture de 15 jours après la publication d'une version
+// (article 12 de la convention). Pendant ce délai : bandeau avec décompte,
+// le site reste utilisable. Ensuite : fenêtre de signature bloquante.
+const CONTRAT_DELAI_JOURS = 15;
+let contratMinuteur = null;
+function limiteSignatureContrat(c) {
+  const d = c && c.dateModification && c.dateModification.toDate ? c.dateModification.toDate() : null;
+  return d ? new Date(d.getTime() + CONTRAT_DELAI_JOURS * 86400000) : null;
+}
+function decompteContrat(limite) {
+  const reste = limite.getTime() - Date.now();
+  if (reste <= 0) return null;
+  if (reste < 86400000) { const h = Math.max(1, Math.ceil(reste / 3600000)); return h + (h > 1 ? ' heures' : ' heure'); }
+  const j = Math.ceil(reste / 86400000);
+  return j + (j > 1 ? ' jours' : ' jour');
+}
+function dateCourteContrat(d) { return d.toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function ouvrirOngletContrat() {
+  document.querySelector('.tab-btn[data-tab="reglages"]')?.click();
+  document.querySelector('.subtab-btn[data-sub="contrat"]')?.click();
+}
+function afficherBandeauContrat(c, limite) {
+  let b = document.getElementById('bandeauContrat');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'bandeauContrat';
+    b.className = 'bandeau-contrat';
+    const zone = document.querySelector('main') || document.body;
+    zone.insertBefore(b, zone.firstChild);
+  }
+  const maj = () => {
+    const reste = decompteContrat(limite);
+    if (!reste) { clearInterval(contratMinuteur); b.remove(); afficherSignatureContrat(c, true); return; }
+    b.innerHTML = `<p><strong>Nouvelle version du contrat (version ${c.version}) : il vous reste <span class="decompte-contrat">${escapeHtml(reste)}</span> pour la lire et la signer</strong> (jusqu'au ${escapeHtml(dateCourteContrat(limite))}).</p>
+      <p>Vous continuez à utiliser le site normalement. Lisez-la à votre rythme dans Paramètres &gt; Contrat ; vous pouvez aussi l'imprimer ou l'enregistrer en PDF depuis votre navigateur.</p>
+      <div class="bandeau-contrat-actions"><button class="btn-sm" type="button" id="bandeauContratLire">Lire le contrat</button><button class="btn-sm primary" type="button" id="bandeauContratSigner">Signer</button></div>`;
+    document.getElementById('bandeauContratLire').addEventListener('click', ouvrirOngletContrat);
+    document.getElementById('bandeauContratSigner').addEventListener('click', () => afficherSignatureContrat(c, false));
+  };
+  maj();
+  clearInterval(contratMinuteur);
+  contratMinuteur = setInterval(maj, 60000);
 }
 
 async function signerContrat(version) {
@@ -129,23 +185,27 @@ async function signerContrat(version) {
 }
 
 // Fenêtre bloquante pour Lara tant que la version en vigueur n'est pas signée.
-function afficherSignatureContrat(c) {
+function afficherSignatureContrat(c, bloquante = true) {
   if (document.getElementById('overlayAccordCollaboration')) return;
   const html = `
     <div class="modal-overlay" id="overlayAccordCollaboration" style="z-index:2000;">
       <div class="modal-box" style="max-width:640px;">
         <h3>Contrat de collaboration — version ${c.version} à lire et signer</h3>
-        <p style="color:var(--terre); font-size:0.85rem; margin-bottom:12px;">${c.version > 1 ? 'Le contrat a été modifié. ' : ''}Merci de le lire et de le signer électroniquement pour continuer.</p>
+        <p style="color:var(--terre); font-size:0.85rem; margin-bottom:12px;">${c.version > 1 ? 'Le contrat a été modifié. ' : ''}${bloquante ? 'Le délai de lecture de 15 jours est écoulé. Merci de le lire et de le signer électroniquement pour continuer. Une copie de vos données reste disponible sur simple demande.' : 'Prenez le temps de le lire. Vous pouvez fermer cette fenêtre et signer plus tard, avant la fin du délai.'}</p>
         <div style="max-height:360px; overflow-y:auto; border:1px solid #E9DEC8; border-radius:var(--radius); padding:14px 16px; font-size:0.9rem; line-height:1.6; background:var(--paper-warm);">${texteContratEnHtml(c.texte)}</div>
         <div class="modal-actions">
+          ${bloquante ? '' : '<button class="btn-sm" type="button" id="btnFermerAccordCollaboration">Plus tard</button>'}
           <button class="btn-sm primary" id="btnAccepterAccordCollaboration">J'ai lu et je signe la version ${c.version}</button>
         </div>
       </div>
     </div>`;
   document.body.insertAdjacentHTML('beforeend', html);
+  document.getElementById('btnFermerAccordCollaboration')?.addEventListener('click', () => document.getElementById('overlayAccordCollaboration')?.remove());
   document.getElementById('btnAccepterAccordCollaboration').addEventListener('click', async () => {
     try {
       await signerContrat(c.version);
+      clearInterval(contratMinuteur);
+      document.getElementById('bandeauContrat')?.remove();
       document.getElementById('overlayAccordCollaboration').remove();
       if (ongletsCharges.has('contrat')) renderContrat();
     } catch (err) {
@@ -164,7 +224,11 @@ async function afficherAccordCollaborationSiBesoin() {
     const versions = await chargerContratCourant();
     if (!versions.length) return;
     contratCourant = versions[0];
-    if (compteActuel.accordAccepteVersion !== labelVersionContrat(contratCourant.version)) afficherSignatureContrat(contratCourant);
+    if (compteActuel.accordAccepteVersion !== labelVersionContrat(contratCourant.version)) {
+      const limite = limiteSignatureContrat(contratCourant);
+      if (limite && decompteContrat(limite)) afficherBandeauContrat(contratCourant, limite);
+      else afficherSignatureContrat(contratCourant, true);
+    }
   } catch (err) { console.warn('Contrat :', err); }
 }
 
@@ -181,7 +245,7 @@ async function renderContrat() {
   const signe = !!c.signeLe;
   const statut = signe
     ? `<span class="badge badge-ok">Signé le ${formatDateContrat(c.signeLe)}</span>`
-    : `<span class="badge badge-warn">En attente de signature</span>`;
+    : `<span class="badge badge-warn">En attente de signature${(() => { const l = limiteSignatureContrat(c); const r = l && decompteContrat(l); return r ? ` (il reste ${escapeHtml(r)}, jusqu'au ${escapeHtml(dateCourteContrat(l))})` : ''; })()}</span>`;
   const editeur = estSuper ? `
     <div class="app-panel" style="margin-top:16px;">
       <h3>Modifier le contrat (crée la version ${c.version + 1})</h3>
@@ -209,7 +273,7 @@ async function renderContrat() {
     <div class="app-panel"><h3>Historique des versions</h3><div class="data-list">${histo}</div></div>`;
   const btnSign = document.getElementById('btnSignerContratOnglet');
   if (btnSign) btnSign.addEventListener('click', async () => {
-    try { await signerContrat(c.version); const o = document.getElementById('overlayAccordCollaboration'); if (o) o.remove(); renderContrat(); }
+    try { await signerContrat(c.version); clearInterval(contratMinuteur); document.getElementById('bandeauContrat')?.remove(); const o = document.getElementById('overlayAccordCollaboration'); if (o) o.remove(); renderContrat(); }
     catch (err) { alert('Erreur : ' + (err.code || err.message)); }
   });
   const btnPub = document.getElementById('btnPublierContrat');
