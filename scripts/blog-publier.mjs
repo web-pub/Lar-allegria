@@ -96,7 +96,10 @@ function pageArticle(modele, a, tous) {
 
 async function majSitemap(articles) {
   const xml = await readFile('sitemap.xml', 'utf8');
-  const fixes = xml.split('\n').filter(l => l.includes('<url>') && !l.includes('/blog/'));
+  // Une entrée <url> peut tenir sur plusieurs lignes : on lit les blocs entiers, pas les lignes.
+  const fixes = (xml.match(/<url>[\s\S]*?<\/url>/g) || [])
+    .filter(b => !b.includes('/blog/'))
+    .map(b => '  ' + b.replace(/\s*\n\s*/g, ''));
   const jour = d => d.toISOString().slice(0, 10);
   const lignes = articles.map(a => `  <url><loc>${SITE}blog/${a.id}.html</loc><lastmod>${jour(a.date)}</lastmod></url>`);
   const nouveau = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...fixes, ...lignes, '</urlset>', ''].join('\n');
