@@ -1,4 +1,4 @@
-// Projet : Larallegria — Version V01-098
+// Projet : Larallegria — Version V01-099
 // © 2026 Hélène Laruelle. Tous droits réservés.
 // ==========================================================================
 // AFFICHAGE SANS « SAUT » (règle d'Hélène, en dur sur tous ses sites)

@@ -466,6 +466,12 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-099 — Bannière de Noël avec la photo de Lara sur tout le site
+
+- La bannière « Joyeux Noël et bonne année 2027 » montre la photo de Lara et de son cheval en bonnet de Noël (`assets/fetes-2027-photo.webp`, version smartphone `assets/fetes-2027-photo-mobile.webp`).
+- Elle est sur toutes les pages publiques (articles du blog compris) et sur la page de connexion. Elle disparaît d'elle-même le 03/01/2027 à 23 h (`assets/fetes-2027.js`, lancé dans le `<head>` : aucun saut).
+- Après les fêtes : retirer la bannière et ses deux balises du `<head>` des pages, et les images `fetes-2027*`.
+
 ## V01-098 — Le cheval du logo galope dans l'en-tête
 
 - `assets/galop-logo.js` (chargé par `assets/nav.js` sur les pages qui ont le logo) : le cheval du logo, découpé en morceaux (`assets/galop/` : corps avec la cavalière, queue, jambes en deux segments), galope avec les jambes articulées, un léger relief (ombre au sol, reflet, inclinaison 3D) et revient exactement dans la pose du logo.
