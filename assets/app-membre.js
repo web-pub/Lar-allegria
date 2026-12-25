@@ -8,7 +8,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, avertissementMdp, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-100';
+const VERSION_SITE = 'V01-101';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Date lisible : « Dimanche 27/09/2026 »
@@ -301,8 +301,8 @@ document.getElementById('btnChangerMotDePasse').addEventListener('click', async 
     errorBox.classList.add('show');
     return;
   }
-  if (nouveau.length < 6) {
-    errorBox.textContent = 'Le nouveau mot de passe doit contenir au moins 6 caractères.';
+  if (nouveau.length < 10) {
+    errorBox.textContent = 'Le nouveau mot de passe doit contenir au moins 10 caractères.';
     errorBox.classList.add('show');
     return;
   }

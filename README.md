@@ -466,6 +466,13 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-101 — Mots de passe : 10 caractères minimum
+
+- Règle commune aux 3 sites d'Hélène : tout mot de passe de compte fait au moins 10 caractères (avant : 6).
+- Contrôlé au mot de passe temporaire d'un nouveau compte, au changement par le membre, au changement par l'admin et au changement trimestriel ; textes mis à jour.
+- Les mots de passe actuels plus courts restent valables pour se connecter ; la règle s'applique au prochain changement (1er janvier).
+- Règles Firestore inchangées.
+
 ## V01-100 — Contrat : 15 jours pour lire et signer
 
 - Après la publication d'une nouvelle version du contrat, Lara a 15 jours pour la lire et la signer. Pendant ce délai, elle utilise le site normalement.

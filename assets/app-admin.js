@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-100';
+const VERSION_SITE = 'V01-101';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -111,7 +111,7 @@ function formatDateContrat(ts) {
   const d = ts.toDate ? ts.toDate() : new Date(ts);
   return d.toLocaleDateString('fr-BE') + ' ' + d.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
 }
-// V01-100 : mise en forme sûre (tout est échappé) : "## titre", "- puce",
+// V01-101 : mise en forme sûre (tout est échappé) : "## titre", "- puce",
 // "**gras**" ; les anciens textes sans balise restent lisibles.
 function texteContratEnHtml(t) {
   const gras = s => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -127,7 +127,7 @@ function texteContratEnHtml(t) {
   return html;
 }
 
-// V01-100 : délai de lecture de 15 jours après la publication d'une version
+// V01-101 : délai de lecture de 15 jours après la publication d'une version
 // (article 12 de la convention). Pendant ce délai : bandeau avec décompte,
 // le site reste utilisable. Ensuite : fenêtre de signature bloquante.
 const CONTRAT_DELAI_JOURS = 15;
@@ -1359,7 +1359,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
     const motDePasse = estNouveau ? document.getElementById('fm-motdepasse').value.trim() : '';
     if (!identifiant) { alert('L\'identifiant est obligatoire.'); return; }
     if (!identifiantValide(identifiant)) { alert('L\'identifiant ne peut contenir que des lettres et des chiffres (pas d\'espace, pas de caractère spécial).'); return; }
-    if (estNouveau && motDePasse.length < 6) { alert('Le mot de passe temporaire doit contenir au moins 6 caractères.'); return; }
+    if (estNouveau && motDePasse.length < 10) { alert('Le mot de passe temporaire doit contenir au moins 10 caractères.'); return; }
     if (estNouveau && !motDePasseValide(motDePasse)) { alert('Le mot de passe ne peut contenir que des lettres et des chiffres (pas d\'espace, pas de caractère spécial).'); return; }
 
     const btnSave = document.getElementById('fm-save');
@@ -1375,7 +1375,7 @@ window.ouvrirModalMembre = (membre, demandeId) => {
         if (err.code === 'auth/email-already-in-use') {
           alert('Cet identifiant est déjà utilisé par un autre compte. Choisis un identifiant différent.');
         } else if (err.code === 'auth/weak-password') {
-          alert('Mot de passe trop faible (6 caractères minimum).');
+          alert('Mot de passe trop faible (10 caractères minimum).');
         } else {
           alert('Erreur lors de la création du compte : ' + (err.code || err.message));
         }
@@ -1969,8 +1969,8 @@ document.getElementById('btnChangerMotDePasse').addEventListener('click', async 
     errorBox.classList.add('show');
     return;
   }
-  if (nouveau.length < 6) {
-    errorBox.textContent = 'Le nouveau mot de passe doit contenir au moins 6 caractères.';
+  if (nouveau.length < 10) {
+    errorBox.textContent = 'Le nouveau mot de passe doit contenir au moins 10 caractères.';
     errorBox.classList.add('show');
     return;
   }
@@ -3303,7 +3303,7 @@ window.reinitialiserMotDePasse = async (uid, identifiant) => {
   }
   const nouveau = prompt(`Nouveau mot de passe PAR DÉFAUT pour "${identifiant}" (le membre devra le changer à sa prochaine connexion) :`, genererMotDePasseParDefaut());
   if (!nouveau) return;
-  if (nouveau.length < 6) { alert('Le nouveau mot de passe doit contenir au moins 6 caractères.'); return; }
+  if (nouveau.length < 10) { alert('Le nouveau mot de passe doit contenir au moins 10 caractères.'); return; }
   if (!motDePasseValide(nouveau)) { alert('Le mot de passe ne peut contenir que des lettres et des chiffres (pas d\'espace, pas de caractère spécial).'); return; }
   try {
     await reinitialiserMotDePasseCompte(identifiant, ancien, nouveau);

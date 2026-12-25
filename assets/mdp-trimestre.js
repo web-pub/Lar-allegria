@@ -79,7 +79,7 @@ export function ouvrirChangementObligatoire(aideOubli, premiereConnexion = false
           ? 'Bienvenue ! Le mot de passe reçu est un mot de passe par défaut. Pour votre sécurité, merci d\'en choisir un personnel pour continuer.'
           : 'Pour la sécurité de tous, le club demande de changer son mot de passe chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre). Merci de choisir un nouveau mot de passe pour continuer.'}</p>
         <div class="field"><label for="mdpo-actuel">${premiereConnexion ? 'Mot de passe reçu' : 'Mot de passe actuel'}</label><input type="password" id="mdpo-actuel" autocomplete="current-password"></div>
-        <div class="field"><label for="mdpo-nouveau">Nouveau mot de passe (lettres et chiffres, 6 caractères minimum)</label><input type="password" id="mdpo-nouveau" autocomplete="new-password"></div>
+        <div class="field"><label for="mdpo-nouveau">Nouveau mot de passe (lettres et chiffres, 10 caractères minimum)</label><input type="password" id="mdpo-nouveau" autocomplete="new-password"></div>
         <div class="field"><label for="mdpo-confirme">Confirmer le nouveau mot de passe</label><input type="password" id="mdpo-confirme" autocomplete="new-password"></div>
         <div class="modal-actions">
           <button class="btn-sm" type="button" id="mdpo-deconnexion">Me déconnecter</button>
@@ -101,7 +101,7 @@ export function ouvrirChangementObligatoire(aideOubli, premiereConnexion = false
     const confirme = document.getElementById('mdpo-confirme').value;
     statut.className = 'mdpo-statut erreur';
     if (!actuel || !nouveau) { statut.textContent = 'Merci de remplir tous les champs.'; return; }
-    if (nouveau.length < 6) { statut.textContent = 'Le nouveau mot de passe doit contenir au moins 6 caractères.'; return; }
+    if (nouveau.length < 10) { statut.textContent = 'Le nouveau mot de passe doit contenir au moins 10 caractères.'; return; }
     if (!motDePasseValide(nouveau)) { statut.textContent = 'Le mot de passe ne peut contenir que des lettres et des chiffres.'; return; }
     if (nouveau === actuel) { statut.textContent = 'Le nouveau mot de passe doit être différent de l\'actuel.'; return; }
     if (nouveau !== confirme) { statut.textContent = 'La confirmation ne correspond pas.'; return; }

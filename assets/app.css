@@ -795,7 +795,7 @@ a.tab-btn { text-decoration: none; }
 }
 @media (max-width: 700px) { .blog-admin-table td, .blog-admin-table tr { box-sizing: border-box; } }
 
-/* V01-100 : bandeau du contrat (délai de lecture de 15 jours) */
+/* V01-101 : bandeau du contrat (délai de lecture de 15 jours) */
 .bandeau-contrat { background: #FBEFDA; border: 1px solid #EBCB91; border-radius: var(--radius, 12px); padding: 14px 18px; margin: 0 0 18px; color: #6B4A0C; line-height: 1.5; }
 .bandeau-contrat p { margin: 0 0 6px; }
 .bandeau-contrat .decompte-contrat { white-space: nowrap; }

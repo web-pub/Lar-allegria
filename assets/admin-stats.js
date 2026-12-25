@@ -1,4 +1,4 @@
-// Projet : Lar-allegria — Version V01-100
+// Projet : Lar-allegria — Version V01-101
 // Onglet Paramètres > Statistiques (super admin) : lecture du compteur de
 // pages sans cookie (collection stats_vues, voir assets/nav.js).
 import { auth, db, doc, getDoc, getDocs, collection, query, where, onAuthStateChanged } from './firebase-config.js';
