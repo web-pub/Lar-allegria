@@ -466,6 +466,13 @@ prochains stages/spectacles ouverts au public.
 
 - Les éléments sont pris en charge dès leur apparition, même pendant la lecture de la page, et une zone déjà remplie est montrée tout de suite. 2e visite : bonne version visible en 0,04 à 0,09 s.
 
+## V01-102 — Accessibilité (lecteurs d'écran)
+
+- Titre principal de l'accueil (H1) : il n'est plus caché pendant le chargement. Seul son texte reste transparent le temps de recevoir la bonne version (règle « sans saut » respectée, H1 toujours lu par Google et les lecteurs d'écran).
+- Espace membre, encart « Nouveau sur le blog » : titre en H2 (au lieu de H3), pour suivre l'ordre des titres.
+- Bannière des fêtes : zone nommée « Fêtes de fin d'année » (role="region"), sur les 24 pages.
+- Aucun changement dans Firestore ni dans les règles.
+
 ## V01-101 — Mots de passe : 10 caractères minimum
 
 - Règle commune aux 3 sites d'Hélène : tout mot de passe de compte fait au moins 10 caractères (avant : 6).

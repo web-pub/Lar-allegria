@@ -753,7 +753,7 @@ a.tab-btn { text-decoration: none; }
   margin: 0 0 16px; padding: 16px 18px 16px 22px;
   background: #FFF7EC; border: 1px solid #E9CFA6; border-left: 5px solid #C0392B; border-radius: 12px;
 }
-.encart-nouveau-blog h3 { font-size: 1.1rem; margin: 6px 0; }
+.encart-nouveau-blog h2 { font-size: 1.1rem; margin: 6px 0; }
 .encart-nouveau-blog p { margin: 0 0 10px; overflow-wrap: anywhere; }
 .encart-nouveau-blog .btn-sm { display: inline-block; text-decoration: none; }
 .encart-nouveau-blog .encart-autres { margin: 10px 0 0; font-size: .9rem; }
@@ -795,7 +795,7 @@ a.tab-btn { text-decoration: none; }
 }
 @media (max-width: 700px) { .blog-admin-table td, .blog-admin-table tr { box-sizing: border-box; } }
 
-/* V01-101 : bandeau du contrat (délai de lecture de 15 jours) */
+/* V01-102 : bandeau du contrat (délai de lecture de 15 jours) */
 .bandeau-contrat { background: #FBEFDA; border: 1px solid #EBCB91; border-radius: var(--radius, 12px); padding: 14px 18px; margin: 0 0 18px; color: #6B4A0C; line-height: 1.5; }
 .bandeau-contrat p { margin: 0 0 6px; }
 .bandeau-contrat .decompte-contrat { white-space: nowrap; }

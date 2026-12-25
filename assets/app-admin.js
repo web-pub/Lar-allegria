@@ -10,7 +10,7 @@ import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
 
-const VERSION_SITE = 'V01-101';
+const VERSION_SITE = 'V01-102';
 document.getElementById('versionTag').textContent = VERSION_SITE;
 
 // Arrondi monétaire au centime (évite les dérives de virgule flottante : 0,1 + 0,2 = 0,30000000000000004)
@@ -111,7 +111,7 @@ function formatDateContrat(ts) {
   const d = ts.toDate ? ts.toDate() : new Date(ts);
   return d.toLocaleDateString('fr-BE') + ' ' + d.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' });
 }
-// V01-101 : mise en forme sûre (tout est échappé) : "## titre", "- puce",
+// V01-102 : mise en forme sûre (tout est échappé) : "## titre", "- puce",
 // "**gras**" ; les anciens textes sans balise restent lisibles.
 function texteContratEnHtml(t) {
   const gras = s => escapeHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -127,7 +127,7 @@ function texteContratEnHtml(t) {
   return html;
 }
 
-// V01-101 : délai de lecture de 15 jours après la publication d'une version
+// V01-102 : délai de lecture de 15 jours après la publication d'une version
 // (article 12 de la convention). Pendant ce délai : bandeau avec décompte,
 // le site reste utilisable. Ensuite : fenêtre de signature bloquante.
 const CONTRAT_DELAI_JOURS = 15;

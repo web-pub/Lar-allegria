@@ -43,7 +43,7 @@
     encart.className = 'encart-nouveau-blog';
     encart.innerHTML = `
       <span class="etiquette-nouveau">Nouveau sur le blog</span>
-      <h3>${esc(premier.titre)}</h3>
+      <h2>${esc(premier.titre)}</h2>
       <p>${esc(premier.enBref || '')}</p>
       <a class="btn-sm primary" href="blog/${premier.id}.html">Lire l'article</a>
       ${autres.length ? `<p class="encart-autres">Aussi paru depuis votre dernière visite : ${autres.slice(0, 3).map(a => `<a href="blog/${a.id}.html">${esc(a.titre)}</a>`).join(', ')}</p>` : ''}`;

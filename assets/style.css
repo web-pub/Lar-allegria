@@ -1409,8 +1409,12 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
 /* V01-085 — Affichage sans « saut » : textes modifiables et zones Firebase
    masqués (place gardée) jusqu'à la bonne version, 1,5 s au plus
    (voir assets/affichage-sans-saut.js). */
-.contenu-en-attente [id^="site-"]:not(.contenu-pret),
+.contenu-en-attente [id^="site-"]:not(.contenu-pret):not(h1),
 .contenu-en-attente [id^="zone"]:not(.contenu-pret) { visibility: hidden; }
+/* V01-102 : le titre principal (H1) n'est jamais caché pour les lecteurs
+   d'écran ni pour Google. Pendant l'attente, seul son texte est rendu
+   transparent : même place, aucun saut visible. */
+.contenu-en-attente h1[id^="site-"]:not(.contenu-pret) { color: transparent; text-shadow: none; }
 
 /* V01-097 : tableaux dans les articles du blog */
 .table-article{overflow-x:auto;margin:1.2rem 0}
