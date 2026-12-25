@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-104
+// Site : Lar'Allegria by Lara Rossoux — V01-105
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -441,7 +441,7 @@ service cloud.firestore {
     // toujours "en_attente" à la création, pas de champ superflu) ; seul un
     // message au statut "publie" est visible publiquement ; la modération
     // (publier/supprimer) est réservée à l'admin.
-    // V01-104 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de l'admin ou du
+    // V01-105 — RÈGLE FIXE D'HÉLÈNE : date de la dernière connexion de l'admin ou du
     // super admin, lisible par tous (une date, rien d'autre) pour la veille GitHub :
     // sans connexion admin pendant 6 mois, le site est mis hors ligne (rien n'est supprimé).
     match /public/{id} {

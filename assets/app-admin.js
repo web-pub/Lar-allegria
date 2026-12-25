@@ -254,6 +254,7 @@ async function renderContrat() {
       <textarea id="contratTexteEdition" rows="16" style="width:100%; font-family:inherit; line-height:1.5;">${escapeHtml(c.texte)}</textarea>
       <input type="text" id="contratMotif" placeholder="Motif de la modification (visible dans l'historique)" style="width:100%; margin-top:8px;">
       <div class="modal-actions" style="margin-top:10px;"><button class="btn-sm primary" id="btnPublierContrat">Publier la version ${c.version + 1}</button></div>
+      <p id="contratPublicationStatut" style="font-size:0.85rem; color:var(--terre); margin-top:6px;"></p>
     </div>` : '';
   const histo = versions.map(v => `
     <div class="data-row">
@@ -278,18 +279,31 @@ async function renderContrat() {
     catch (err) { alert('Erreur : ' + (err.code || err.message)); }
   });
   const btnPub = document.getElementById('btnPublierContrat');
+  // V01-105 : messages et confirmation dans la page (pas de fenêtre du
+  // navigateur) : un 2e clic dans les 30 secondes publie.
+  const statutPub = document.getElementById('contratPublicationStatut');
+  const direPub = (m) => { if (statutPub) statutPub.textContent = m; };
   if (btnPub) btnPub.addEventListener('click', async () => {
     const texte = document.getElementById('contratTexteEdition').value.trim();
     const motif = document.getElementById('contratMotif').value.trim();
-    if (!texte) { alert('Le texte est vide.'); return; }
-    if (texte === c.texte.trim()) { alert('Aucune modification du texte.'); return; }
-    if (!motif) { alert('Indique un motif de modification.'); return; }
-    if (!confirm(`Publier la version ${c.version + 1} ? La Gérante devra la signer.`)) return;
+    if (!texte) { direPub('Le texte est vide.'); return; }
+    if (texte === c.texte.trim()) { direPub('Aucune modification du texte.'); return; }
+    if (!motif) { direPub('Indiquez un motif de modification.'); return; }
+    const n = c.version + 1;
+    if (btnPub.dataset.confirmation !== String(n)) {
+      btnPub.dataset.confirmation = String(n);
+      btnPub.textContent = `Confirmer la publication de la version ${n}`;
+      direPub(`La version ${n} sera définitive. Lara aura 15 jours pour la signer. Cliquez à nouveau pour confirmer.`);
+      setTimeout(() => { if (btnPub.dataset.confirmation === String(n)) { delete btnPub.dataset.confirmation; btnPub.textContent = `Publier la version ${n}`; direPub(''); } }, 30000);
+      return;
+    }
+    delete btnPub.dataset.confirmation;
+    btnPub.disabled = true;
     try {
-      const n = c.version + 1;
       await setDoc(doc(db, 'contrat_versions', labelVersionContrat(n)), { version: n, texte, motif, dateModification: serverTimestamp() });
+      direPub(`Version ${n} publiée.`);
       renderContrat();
-    } catch (err) { alert('Erreur : ' + (err.code || err.message)); }
+    } catch (err) { direPub('Erreur : ' + (err.code || err.message)); btnPub.disabled = false; }
   });
   zone.querySelectorAll('[data-voir-contrat]').forEach(b => b.addEventListener('click', () => {
     const v = versions.find(x => x.version === Number(b.dataset.voirContrat));
@@ -353,7 +367,7 @@ onAuthStateChanged(auth, async (user) => {
   }
   compteActuel = mDoc.data();
   document.getElementById('adminNom').textContent = compteActuel.prenom || 'Lara';
-  // V01-104 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
+  // V01-105 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
   setDoc(doc(db, 'public', 'activite_admin'), { derniere: serverTimestamp() }).catch(() => {});
   if (compteActuel.role === 'superadmin') {
     document.getElementById('tabMotsDePasseBtn').classList.remove('hidden');

@@ -9,6 +9,10 @@ statique (HTML/CSS/JS, sans framework ni étape de build) hébergé sur
 pour tout ce qui est dynamique (espace membre, espace admin, réservations,
 boutique...).
 
+## V01-105 — Publication du contrat : confirmation dans la page
+
+- Le bouton « Publier la version N » ne passe plus par une fenêtre du navigateur : un premier clic affiche le message de confirmation sous le bouton, un 2e clic dans les 30 secondes publie. Les messages d'erreur s'affichent au même endroit.
+
 ## V01-104
 - Règle fixe d'Hélène : si ni Lara ni le super admin ne se sont connectés depuis 6 mois, le site est mis hors ligne sur GitHub (GitHub Pages désactivé, rien n'est supprimé). Alerte (ticket GitHub) à 5 mois.
 - Date écrite dans public/activite_admin à chaque ouverture de l'admin (une date, rien d'autre). Automate mensuel veille-admin.yml + outils/veille_admin.py. Secret PAGES_TOKEN (jeton du compte web-pub) nécessaire pour la désactivation.
