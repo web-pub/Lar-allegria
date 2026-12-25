@@ -9,6 +9,7 @@ import {
 import { meteoPour, alerteMeteo, iconeCode } from "./meteo.js";
 import { icone } from "./icones.js";
 import { doitChangerMdp, ouvrirChangementObligatoire, noterChangementMdp } from "./mdp-trimestre.js";
+import { aArchiverPourInactivite, MOTIF_ARCHIVAGE_AUTO } from "./inactivite.js";
 
 const VERSION_SITE = 'V01-102';
 document.getElementById('versionTag').textContent = VERSION_SITE;
@@ -448,8 +449,16 @@ async function chargerMembres(uidUnique) {
     : await getDocs(query(collection(db, 'membres'), where('role', '!=', 'superadmin')));
   membresCache = [];
   membresParUid = {};
+  const maintenant = new Date();
+  const protege = (m) => m.role === 'admin' || m.role === 'superadmin' || m.compteDemo === true;
   snap.forEach(d => {
     const m = { ...d.data(), id: d.id };
+    // Règle fixe d'Hélène : 3 mois sans connexion = archivage automatique (jamais de suppression).
+    if (aArchiverPourInactivite(m, protege, maintenant)) {
+      Object.assign(m, { archive: true, archiveAuto: true, dateArchivage: maintenant.toISOString() });
+      updateDoc(doc(db, 'membres', m.id), { archive: true, archiveAuto: true, dateArchivage: maintenant.toISOString(), motifArchivage: MOTIF_ARCHIVAGE_AUTO })
+        .catch(err => console.error('Archivage automatique impossible :', m.id, err));
+    }
     if (m.role !== 'admin' && m.role !== 'superadmin') membresCache.push(m);
     membresParUid[d.id] = m;
   });
@@ -1092,7 +1101,7 @@ function renderMembresArchives() {
   const archives = membresCache.filter(m => m.archive);
   wrap.innerHTML = archives.length ? archives.map(m => `
     <div class="data-row">
-      <div class="data-main"><div class="data-title">${escapeHtml(m.prenom)} ${escapeHtml(m.nom)}</div></div>
+      <div class="data-main"><div class="data-title">${escapeHtml(m.prenom)} ${escapeHtml(m.nom)}</div>${m.archiveAuto ? `<div class="data-sub">Archivé automatiquement le ${escapeHtml(new Date(m.dateArchivage).toLocaleDateString('fr-BE'))} : aucune connexion depuis 3 mois</div>` : ''}</div>
       <div class="data-actions"><button class="btn-sm" onclick="window.reactiverMembre('${m.id}')">Réactiver</button></div>
     </div>`).join('') : '<div class="empty-state">Aucun membre archivé.</div>';
 }
@@ -1191,7 +1200,7 @@ window.archiverMembre = async (id) => {
   await chargerMembres(id); renderMembres();
 };
 window.reactiverMembre = async (id) => {
-  await updateDoc(doc(db, 'membres', id), { archive: false });
+  await updateDoc(doc(db, 'membres', id), { archive: false, archiveAuto: false, dateReactivation: new Date().toISOString() });
   await chargerMembres(id); renderMembres();
 };
 

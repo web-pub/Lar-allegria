@@ -9,6 +9,10 @@ statique (HTML/CSS/JS, sans framework ni étape de build) hébergé sur
 pour tout ce qui est dynamique (espace membre, espace admin, réservations,
 boutique...).
 
+## V01-103
+- Règle fixe d'Hélène : un membre (jamais Lara, le super admin ni le compte démo) sans connexion depuis 3 mois est archivé automatiquement à l'ouverture de l'administration. Archivage seulement, aucune suppression. « Réactiver » note la date pour éviter un réarchivage immédiat.
+- Module assets/inactivite.js, test outils/test_inactivite.mjs (12 cas, contre-épreuve faite). Règles Firestore inchangées.
+
 ## V01-102
 - Règles Firestore : une fiche bénévole sans champ « chefBenevoles » bloquait le bénévole simple (stock). Champs lus avec une valeur par défaut. Trouvé par les nouveaux tests automatiques des règles (outils/regles, GitHub Actions).
 
