@@ -1411,7 +1411,7 @@ section:has(> .container > .activity-grid) { background: var(--paper-warm); clip
    (voir assets/affichage-sans-saut.js). */
 .contenu-en-attente [id^="site-"]:not(.contenu-pret):not(h1),
 .contenu-en-attente [id^="zone"]:not(.contenu-pret) { visibility: hidden; }
-/* V01-102 : le titre principal (H1) n'est jamais caché pour les lecteurs
+/* V01-105 : le titre principal (H1) n'est jamais caché pour les lecteurs
    d'écran ni pour Google. Pendant l'attente, seul son texte est rendu
    transparent : même place, aucun saut visible. */
 .contenu-en-attente h1[id^="site-"]:not(.contenu-pret) { color: transparent; text-shadow: none; }

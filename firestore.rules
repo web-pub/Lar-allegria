@@ -21,7 +21,7 @@ service cloud.firestore {
     function monMembre() {
       return get(/databases/$(database)/documents/membres/$(request.auth.uid)).data;
     }
-    // V01-102 : champs lus avec .get() — une fiche bénévole sans champ
+    // V01-105 : champs lus avec .get() — une fiche bénévole sans champ
     // « chefBenevoles » faisait échouer la règle (bénévole simple bloqué).
     function estChefBenevoles() {
       return estConnecte() && monMembre().get('typeMembre', '') == 'benevole' && monMembre().get('chefBenevoles', false) == true;

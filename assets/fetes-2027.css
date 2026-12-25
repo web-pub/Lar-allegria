@@ -6,5 +6,5 @@
 @media (max-width:699px){.banniere-fetes{margin:12px auto;padding:0 12px}.banniere-fetes--carte{margin:0 0 14px;padding:0}}
 html.fin-fetes .banniere-fetes{display:none}
 @media print{.banniere-fetes{display:none}}
-/* V01-102 : photo de Lara dans la bannière, sur toutes les pages publiques */
+/* V01-105 : photo de Lara dans la bannière, sur toutes les pages publiques */
 @media (max-width:699px){.banniere-fetes img{max-width:460px;margin:0 auto}}
