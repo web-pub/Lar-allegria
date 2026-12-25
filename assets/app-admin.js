@@ -353,6 +353,8 @@ onAuthStateChanged(auth, async (user) => {
   }
   compteActuel = mDoc.data();
   document.getElementById('adminNom').textContent = compteActuel.prenom || 'Lara';
+  // V01-104 : trace publique (date seule) pour la veille GitHub des 6 mois sans connexion admin.
+  setDoc(doc(db, 'public', 'activite_admin'), { derniere: serverTimestamp() }).catch(() => {});
   if (compteActuel.role === 'superadmin') {
     document.getElementById('tabMotsDePasseBtn').classList.remove('hidden');
     document.getElementById('tabMaintenanceBtn').classList.remove('hidden');

@@ -1,7 +1,7 @@
 // Lar'Allegria — tests automatiques des règles Firestore (émulateur, aucune vraie donnée).
 import { initializeTestEnvironment, assertSucceeds as ok, assertFails as non } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
-import { doc, getDoc, setDoc, updateDoc, getDocs, collection, addDoc, deleteDoc, Timestamp, setLogLevel } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, getDocs, collection, addDoc, deleteDoc, Timestamp, serverTimestamp, setLogLevel } from 'firebase/firestore';
 setLogLevel('silent');
 const env = await initializeTestEnvironment({ projectId:'demo-lar-allegria', firestore:{ host:'127.0.0.1', port:8080, rules: readFileSync('firestore.rules','utf8') } });
 const ctx=(id,prov='password')=>env.authenticatedContext(id,{ firebase:{sign_in_provider:prov} }).firestore();
@@ -71,6 +71,11 @@ const T=[
 ['messagerie : le membre ne se fait pas passer pour l’admin',()=>non(addDoc(collection(m1,'conversations/m1/messages'),{texte:'x',expediteur:'admin',dateEnvoi:'x',lu:false}))],
 ['messagerie : lecture d’une autre conversation refusée',()=>non(getDoc(doc(ctx('m2'),'conversations/m1/messages/a')))],
 ['demande d’inscription : visiteur peut écrire mais pas lire',async()=>{await ok(addDoc(collection(pub,'demandes_inscription'),{statut:'en_attente',nom:'x'})); await non(getDocs(collection(pub,'demandes_inscription')));}],
+['veille admin : date lisible par tous',async()=>{await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'public/activite_admin'),{derniere:hier});}); await ok(getDoc(doc(pub,'public/activite_admin')));}],
+['veille admin : Lara note sa connexion',()=>ok(setDoc(doc(adm,'public/activite_admin'),{derniere:serverTimestamp()}))],
+['veille admin : un membre ne peut pas la changer',()=>non(setDoc(doc(m1,'public/activite_admin'),{derniere:serverTimestamp()}))],
+['veille admin : date choisie à la main refusée',()=>non(setDoc(doc(adm,'public/activite_admin'),{derniere:demain}))],
+['veille admin : autre document public refusé',()=>non(getDoc(doc(pub,'public/autre')))],
 ];
 let ko=0; for(const [n,f] of T){ try{ await f(); console.log('OK   ',n);}catch(e){ko++;console.log('ECHEC',n,e.message.slice(0,120)); console.log('::error::'+n);} }
 console.log(ko?'GLOBAL ECHEC '+ko:'GLOBAL OK '+T.length); await env.cleanup(); process.exit(ko?1:0);

@@ -9,6 +9,11 @@ statique (HTML/CSS/JS, sans framework ni étape de build) hébergé sur
 pour tout ce qui est dynamique (espace membre, espace admin, réservations,
 boutique...).
 
+## V01-104
+- Règle fixe d'Hélène : si ni Lara ni le super admin ne se sont connectés depuis 6 mois, le site est mis hors ligne sur GitHub (GitHub Pages désactivé, rien n'est supprimé). Alerte (ticket GitHub) à 5 mois.
+- Date écrite dans public/activite_admin à chaque ouverture de l'admin (une date, rien d'autre). Automate mensuel veille-admin.yml + outils/veille_admin.py. Secret PAGES_TOKEN (jeton du compte web-pub) nécessaire pour la désactivation.
+- Règles : bloc public/activite_admin (5 tests).
+
 ## V01-103
 - Règle fixe d'Hélène : un membre (jamais Lara, le super admin ni le compte démo) sans connexion depuis 3 mois est archivé automatiquement à l'ouverture de l'administration. Archivage seulement, aucune suppression. « Réactiver » note la date pour éviter un réarchivage immédiat.
 - Module assets/inactivite.js, test outils/test_inactivite.mjs (12 cas, contre-épreuve faite). Règles Firestore inchangées.
