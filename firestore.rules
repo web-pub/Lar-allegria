@@ -1,5 +1,5 @@
 // Projet : Lar-allegria
-// Site : Lar'Allegria by Lara Rossoux — V01-084
+// Site : Lar'Allegria by Lara Rossoux — V01-102
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -21,11 +21,13 @@ service cloud.firestore {
     function monMembre() {
       return get(/databases/$(database)/documents/membres/$(request.auth.uid)).data;
     }
+    // V01-102 : champs lus avec .get() — une fiche bénévole sans champ
+    // « chefBenevoles » faisait échouer la règle (bénévole simple bloqué).
     function estChefBenevoles() {
-      return estConnecte() && monMembre().typeMembre == 'benevole' && monMembre().chefBenevoles == true;
+      return estConnecte() && monMembre().get('typeMembre', '') == 'benevole' && monMembre().get('chefBenevoles', false) == true;
     }
     function estBenevoleSimple() {
-      return estConnecte() && monMembre().typeMembre == 'benevole' && monMembre().chefBenevoles != true;
+      return estConnecte() && monMembre().get('typeMembre', '') == 'benevole' && monMembre().get('chefBenevoles', false) != true;
     }
 
     // Vrai tant qu'il reste plus de 24 h avant le cours (date AAAA-MM-JJ, heure HH:MM

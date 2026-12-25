@@ -9,6 +9,9 @@ statique (HTML/CSS/JS, sans framework ni étape de build) hébergé sur
 pour tout ce qui est dynamique (espace membre, espace admin, réservations,
 boutique...).
 
+## V01-102
+- Règles Firestore : une fiche bénévole sans champ « chefBenevoles » bloquait le bénévole simple (stock). Champs lus avec une valeur par défaut. Trouvé par les nouveaux tests automatiques des règles (outils/regles, GitHub Actions).
+
 ## 1. Ce que fait le site
 
 - Pages publiques : Accueil, Le Club, Activités, **Nos chevaux**, Lara,
